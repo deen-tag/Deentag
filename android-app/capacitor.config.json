@@ -1,0 +1,10 @@
+{
+  "appId": "com.deentag.app",
+  "appName": "Deentag",
+  "webDir": "www",
+  "server": {
+    "url": "https://deentag.vercel.app",
+    "cleartext": false,
+    "errorPath": "index.html"
+  }
+}
