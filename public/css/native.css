@@ -1,0 +1,34 @@
+/* ============================================================
+   Styles réservés à l'application Android (classe html.is-app)
+   ============================================================ */
+
+/* Fondu entre les pages (annulé sur le web par le script de layout.js) */
+@view-transition { navigation: auto; }
+
+/* Splash : même fond sombre que l'écran de démarrage, une seule fois */
+html.is-app .app-splash {
+  background: radial-gradient(circle at 50% 50%, #0d2226 0%, #050f12 70%, #030a0c 100%);
+}
+html.is-app .app-splash-logo {
+  width: 120px; height: 120px;
+  background-image: url('/images/logo-night.webp');
+  opacity: 1; animation: none;
+}
+html.is-app.splash-seen .app-splash,
+html.is-app.splash-seen .kids-splash { display: none; }
+
+/* En-tête compact */
+html.is-app .app-topbar { height: 52px; }
+html.is-app .app-topbar-logo { width: 40px; height: 40px; }
+html.is-app .index-brand,
+html.is-app .index-ornament { display: none; }
+html.is-app .index-header { padding-top: 2px; }
+html.is-app .index-header .section-title { font-size: 21px; margin: 2px 0 10px; }
+
+/* Barre d'onglets stable d'une page à l'autre */
+html.is-app .app-tabbar { opacity: 1; view-transition-name: dt-tabbar; }
+
+/* Comportement d'application */
+html.is-app, html.is-app body { overscroll-behavior: none; }
+html.is-app * { -webkit-touch-callout: none; scrollbar-width: none; }
+html.is-app *::-webkit-scrollbar { display: none; }

@@ -8,6 +8,15 @@
     "errorPath": "index.html"
   },
   "android": {
-    "adjustMarginsForEdgeToEdge": "auto"
+    "adjustMarginsForEdgeToEdge": "auto",
+    "backgroundColor": "#050F12"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 4000,
+      "launchAutoHide": true,
+      "backgroundColor": "#050F12",
+      "showSpinner": false
+    }
   }
 }

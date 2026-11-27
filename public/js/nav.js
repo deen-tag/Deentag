@@ -135,14 +135,19 @@
     ];
   }
 
+  var IS_APP = document.documentElement.classList.contains('is-app');
+
   function buildPages(locale) {
-    return {
+    var pages = {
       'invocations':{ mode: 'adult', active: 'duas',     tabs: adultTabs(locale) },
       'quran':      { mode: 'adult', active: 'coran',    tabs: adultTabs(locale) },
       'shop':       { mode: 'adult', active: 'boutique', tabs: adultTabs(locale) },
       'kids':       { mode: 'kids',  active: 'duas',     tabs: kidsTabs(locale, '/' + locale) },
       'quran-kids': { mode: 'kids',  active: 'coran',    tabs: kidsTabs(locale, '/' + locale + '/quran') }
     };
+    // Application : la barre d'onglets est aussi présente sur l'accueil
+    if (IS_APP) pages.accueil = { mode: 'adult', active: null, tabs: adultTabs(locale) };
+    return pages;
   }
 
   var _builtCfg = null, _builtTabbar = null;
@@ -253,6 +258,11 @@
   }
 
   function init() {
+    // Application : évite d'empiler plusieurs barres d'une page à l'autre
+    if (IS_APP) {
+      document.querySelectorAll('.app-tabbar').forEach(function (el) { el.remove(); });
+      document.body.classList.remove('has-tabbar');
+    }
     var page = document.body.getAttribute('data-page');
     var cfg = page && buildPages(navGetLocale())[page];
     if (!cfg) return;
@@ -274,6 +284,7 @@
 
   }
 
-  window.DT_registerInit(init);
+  // Application : on attend que la page ait indiqué son nom (data-page)
+  window.DT_registerInit(IS_APP ? function () { setTimeout(init, 0); } : init);
 
 })();

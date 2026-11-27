@@ -132,6 +132,7 @@ export default async function HomePage({ params }) {
       <Script src="/js/home.js" strategy="afterInteractive" />
       <Script src="/js/home-flip.js" strategy="afterInteractive" />
       <Script src="/js/wheel.js" strategy="afterInteractive" />
+      <Script src="/js/nav.js" strategy="afterInteractive" />
     </>
   );
 }

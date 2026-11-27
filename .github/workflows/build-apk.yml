@@ -71,6 +71,25 @@ jobs:
           </resources>
           XML
 
+      - name: Thème sombre et écran de démarrage
+        working-directory: android-app/android/app/src/main/res
+        run: |
+          sudo apt-get install -y webp
+          NUIT="$RUNNER_TEMP/nuit.png"
+          dwebp "$GITHUB_WORKSPACE/public/images/logo-night.webp" -o "$NUIT"
+          mkdir -p drawable-nodpi
+          convert -size 600x600 xc:none \( "$NUIT" -trim +repage -resize 300x300 \) \
+            -gravity center -composite PNG32:drawable-nodpi/deentag_splash_icon.png
+          for f in drawable*/splash.png; do
+            read -r W H < <(identify -format '%w %h\n' "$f")
+            M=$(( W < H ? W : H )); S=$((M * 35 / 100))
+            convert -size ${W}x${H} 'xc:#050F12' \( "$NUIT" -trim +repage -resize ${S}x${S} \) -gravity center -composite "PNG32:$f"
+          done
+          sed -i '/<style name="AppTheme.NoActionBar" /a\        <item name="android:windowBackground">#0B2530</item>\n        <item name="android:windowLightStatusBar">false</item>\n        <item name="android:windowLightNavigationBar">false</item>\n        <item name="android:enforceNavigationBarContrast">false</item>' values/styles.xml
+          sed -i '/<style name="AppTheme.NoActionBarLaunch" /a\        <item name="windowSplashScreenBackground">#050F12</item>\n        <item name="windowSplashScreenAnimatedIcon">@drawable/deentag_splash_icon</item>' values/styles.xml
+          grep -q windowLightStatusBar values/styles.xml
+          grep -q windowSplashScreenAnimatedIcon values/styles.xml
+
       - name: Signature fixe et numéro de version
         working-directory: android-app/android
         env:

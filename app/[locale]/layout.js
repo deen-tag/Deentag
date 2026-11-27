@@ -103,6 +103,30 @@ export default async function LocaleLayout({ children, params }) {
         <link rel="stylesheet" href="/css/wheel.css" />
         <link rel="stylesheet" href="/css/kids.css" />
         <link rel="stylesheet" href="/css/shop.css" />
+        <link rel="stylesheet" href="/css/native.css" />
+        {/* Détecte l'application Android (Capacitor) : les styles "is-app" de
+            native.css ne s'appliquent que là, le site web garde son apparence.
+            Le splash n'est montré qu'à la première page de la session. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                var C = window.Capacitor;
+                var app = !!(C && C.isNativePlatform && C.isNativePlatform());
+                window.addEventListener('pagereveal', function (e) {
+                  if (!app && e.viewTransition) e.viewTransition.skipTransition();
+                });
+                if (!app) return;
+                var d = document.documentElement;
+                d.classList.add('is-app');
+                try {
+                  if (sessionStorage.getItem('dt_splash')) d.classList.add('splash-seen');
+                  else sessionStorage.setItem('dt_splash', '1');
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -131,10 +155,12 @@ export default async function LocaleLayout({ children, params }) {
           dangerouslySetInnerHTML={{
             __html: `
               window.DT_registerInit(function(){
+                var cap = window.Capacitor;
+                if (cap && cap.Plugins && cap.Plugins.SplashScreen) cap.Plugins.SplashScreen.hide();
                 var el = document.getElementById('appSplash');
                 if (!el) return;
                 var t0 = performance.now();
-                var MIN_VISIBLE = 350;
+                var MIN_VISIBLE = document.documentElement.classList.contains('is-app') ? 1600 : 350;
                 var MAX_VISIBLE = 2500;
                 var hidden = false;
                 function hideSplash(){
@@ -144,7 +170,11 @@ export default async function LocaleLayout({ children, params }) {
                   var wait = Math.max(0, MIN_VISIBLE - elapsed);
                   setTimeout(function(){
                     el.classList.add('hide');
-                    setTimeout(function(){ el.style.display = 'none'; }, 400);
+                    setTimeout(function(){
+                      el.style.display = 'none';
+                      var root = document.documentElement;
+                      if (root.classList.contains('is-app')) root.classList.add('splash-seen');
+                    }, 400);
                   }, wait);
                 }
                 if (document.readyState === 'complete') {
