@@ -103,6 +103,7 @@ export default async function LocaleLayout({ children, params }) {
         <link rel="stylesheet" href="/css/wheel.css" />
         <link rel="stylesheet" href="/css/kids.css" />
         <link rel="stylesheet" href="/css/shop.css" />
+        <link rel="stylesheet" href="/css/polish.css" />
         <link rel="stylesheet" href="/css/native.css" />
         {/* Détecte l'application Android (Capacitor) : les styles "is-app" de
             native.css ne s'appliquent que là, le site web garde son apparence.
