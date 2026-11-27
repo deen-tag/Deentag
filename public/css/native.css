@@ -5,17 +5,9 @@
 /* Fondu entre les pages (annulé sur le web par le script de layout.js) */
 @view-transition { navigation: auto; }
 
-/* Splash : même fond sombre que l'écran de démarrage, une seule fois */
-html.is-app .app-splash {
-  background: radial-gradient(circle at 50% 50%, #0d2226 0%, #050f12 70%, #030a0c 100%);
-}
-html.is-app .app-splash-logo {
-  width: 120px; height: 120px;
-  background-image: url('/images/logo-night.webp');
-  opacity: 1; animation: none;
-}
-html.is-app.splash-seen .app-splash,
-html.is-app.splash-seen .kids-splash { display: none; }
+/* Un seul écran de démarrage : celui d'Android. Le splash du site est masqué. */
+html.is-app .app-splash,
+html.is-app .kids-splash { display: none; }
 
 /* En-tête compact */
 html.is-app .app-topbar { height: 52px; }

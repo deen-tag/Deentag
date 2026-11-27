@@ -9,13 +9,13 @@
   },
   "android": {
     "adjustMarginsForEdgeToEdge": "auto",
-    "backgroundColor": "#050F12"
+    "backgroundColor": "#0F3B45"
   },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 4000,
       "launchAutoHide": true,
-      "backgroundColor": "#050F12",
+      "backgroundColor": "#0F3B45",
       "showSpinner": false
     }
   }

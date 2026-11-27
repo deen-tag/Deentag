@@ -156,7 +156,12 @@ export default async function LocaleLayout({ children, params }) {
             __html: `
               window.DT_registerInit(function(){
                 var cap = window.Capacitor;
-                if (cap && cap.Plugins && cap.Plugins.SplashScreen) cap.Plugins.SplashScreen.hide();
+                if (cap && cap.Plugins && cap.Plugins.SplashScreen) {
+                  // L'écran de démarrage reste jusqu'à ce que la page soit prête
+                  var closeNative = function () { cap.Plugins.SplashScreen.hide(); };
+                  if (document.readyState === 'complete') closeNative();
+                  else window.addEventListener('load', closeNative, { once: true });
+                }
                 var el = document.getElementById('appSplash');
                 if (!el) return;
                 var t0 = performance.now();
