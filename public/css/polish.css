@@ -60,3 +60,35 @@ body.night:not(.kids) .prayer-gauge {
   border-color: rgba(221, 176, 92, 0.35);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
+
+
+/* ---------- Accueil : cartes plus compactes ----------
+   Les 4 cartes tiennent maintenant sur un écran sans scroll. */
+.home-nav-grid { gap: 8px 10px; padding: 4px 14px 16px; }
+.home-nav-grid .cat-card { height: 140px; }
+.home-nav-grid .cat-icon-circle .cat-icon { max-height: 104px; }
+.home-nav-grid .cat-label { font-size: 9px; padding: 3px 9px; }
+
+/* ---------- Horaires de prière : fine ligne lumineuse qui fait le tour du cadre ----------
+   La vitesse dépend de data-pg-state (posé par prayer-times.js) :
+   calm = plus d'1 h avant la prière, soon = moins d'1 h, close = moins de 15 min. */
+@property --pg-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.prayer-gauge { position: relative; --pg-speed: 9s; --pg-glow: rgba(221, 176, 92, 0.75); }
+.prayer-gauge[data-pg-state="soon"]  { --pg-speed: 5s; }
+.prayer-gauge[data-pg-state="close"] { --pg-speed: 2.4s; --pg-glow: rgba(255, 214, 120, 1); }
+.prayer-gauge::before {
+  content: '';
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--pg-angle),
+    transparent 0 74%, var(--pg-glow) 94%, #fff8dc 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: pgSpin var(--pg-speed) linear infinite;
+}
+body.day:not(.kids) .prayer-gauge { --pg-glow: rgba(176, 130, 40, 0.85); }
+body.day:not(.kids) .prayer-gauge[data-pg-state="close"] { --pg-glow: rgba(214, 160, 40, 1); }
+@keyframes pgSpin { to { --pg-angle: 360deg; } }

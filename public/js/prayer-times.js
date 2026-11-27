@@ -253,7 +253,14 @@
   function tickCountdown() {
     var cdEl = document.getElementById('pgCountdownText') || document.getElementById('pgCountdown');
     if (!cdEl || !nextPrayerTarget) return;
-    cdEl.textContent = formatCountdown(nextPrayerTarget - new Date(), lang());
+    var diff = nextPrayerTarget - new Date();
+    cdEl.textContent = formatCountdown(diff, lang());
+    // Ligne lumineuse autour de la jauge : plus la prière approche, plus elle tourne vite.
+    var gauge = document.getElementById('prayerGauge');
+    if (gauge) {
+      var state = diff <= 15 * 60000 ? 'close' : (diff <= 60 * 60000 ? 'soon' : 'calm');
+      if (gauge.getAttribute('data-pg-state') !== state) gauge.setAttribute('data-pg-state', state);
+    }
   }
 
   // Planification adaptative : tick chaque seconde seulement sous 1h restante,
