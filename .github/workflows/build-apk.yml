@@ -37,6 +37,61 @@ jobs:
           sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n</manifest>#' "$MANIFEST"
           grep -c "ACCESS_FINE_LOCATION" "$MANIFEST"
 
+      - name: Mettre le logo (icône et écran de démarrage)
+        working-directory: android-app/android/app/src/main/res
+        run: |
+          FOND='#F7F3E7'
+          LOGO="$RUNNER_TEMP/logo.png"
+          convert "$GITHUB_WORKSPACE/public/images/logo.png" -trim +repage "PNG32:$LOGO"
+          # poser FICHIER LARGEUR HAUTEUR TAILLE_LOGO FOND
+          poser() {
+            convert -size $2x$3 "xc:$5" \( "$LOGO" -resize $4x$4 \) -gravity center -composite "PNG32:$1"
+          }
+          for f in mipmap-*/ic_launcher_foreground.png; do
+            W=$(identify -format '%w' "$f"); poser "$f" $W $W $((W * 56 / 100)) none
+          done
+          for f in mipmap-*/ic_launcher.png; do
+            W=$(identify -format '%w' "$f"); poser "$f" $W $W $((W * 86 / 100)) "$FOND"
+          done
+          for f in mipmap-*/ic_launcher_round.png; do
+            W=$(identify -format '%w' "$f"); C=$((W / 2))
+            poser "$f" $W $W $((W * 78 / 100)) "$FOND"
+            convert "$f" \( -size ${W}x${W} xc:none -fill white -draw "circle $C,$C $C,0" \) \
+              -compose DstIn -composite "PNG32:$f"
+          done
+          for f in drawable*/splash.png; do
+            read -r W H < <(identify -format '%w %h\n' "$f")
+            M=$(( W < H ? W : H )); poser "$f" $W $H $((M * 35 / 100)) "$FOND"
+          done
+          cat > values/ic_launcher_background.xml <<XML
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">$FOND</color>
+          </resources>
+          XML
+
+      - name: Signature fixe et numéro de version
+        working-directory: android-app/android
+        env:
+          KEYSTORE_B64: ${{ secrets.DEENTAG_KEYSTORE }}
+        run: |
+          test -n "$KEYSTORE_B64" || { echo "Secret DEENTAG_KEYSTORE manquant"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/deentag.keystore"
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" app/build.gradle
+          cat >> app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  debug {
+                      storeFile file(System.getenv("RUNNER_TEMP") + "/deentag.keystore")
+                      storePassword "android"
+                      keyAlias "androiddebugkey"
+                      keyPassword "android"
+                  }
+              }
+          }
+          GRADLE
+
       - name: Compiler l'APK
         working-directory: android-app/android
         run: |
