@@ -40,6 +40,7 @@ jobs:
       - name: Mettre le logo (icône et écran de démarrage)
         working-directory: android-app/android/app/src/main/res
         run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
           FOND='#F7F3E7'
           LOGO="$RUNNER_TEMP/logo.png"
           convert "$GITHUB_WORKSPACE/public/images/logo.png" -trim +repage "PNG32:$LOGO"
