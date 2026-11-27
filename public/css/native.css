@@ -24,3 +24,13 @@ html.is-app .app-tabbar { opacity: 1; view-transition-name: dt-tabbar; }
 html.is-app, html.is-app body { overscroll-behavior: none; }
 html.is-app * { -webkit-touch-callout: none; scrollbar-width: none; }
 html.is-app *::-webkit-scrollbar { display: none; }
+
+/* Barre d'onglets : suit le thème sombre.
+   kids.css impose un fond crème fixe (chargé après adult.css) ; en mode nuit
+   on remet les couleurs du thème. L'espace Enfants (body.kids) reste inchangé. */
+html.is-app body.night:not(.kids) .app-tabbar {
+  background-color: var(--bg2);
+  background-image: var(--bg-gradient);
+  border-top: 1px solid var(--card-border);
+  box-shadow: 0 -8px 32px var(--shadow);
+}
