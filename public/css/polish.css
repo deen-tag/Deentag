@@ -131,4 +131,4 @@ body.night:not(.kids) .qnav-label {
 }
 
 /* ---------- Bandeau de section nuit : même fond transparent qu'en jour ---------- */
-body.night .cat-section-header { background: var(--bg-translucent); }
+body.night .cat-section-header { background: transparent; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
