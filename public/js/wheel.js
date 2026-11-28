@@ -581,9 +581,9 @@
     // Coran : roue autonome (5 catégories). L'accueil reste une grille
     // statique de 4 cartes, plus lisible pour un nouveau visiteur.
     initStandaloneWheel(document.getElementById('quranNavGrid'), 'qnav-card', {
-      rxBase: 40, rxStep: 17, ryRatio: 0.87, pop: 16,
-      scaleMin: 0.86, scaleAmp: 0.43, frontBoost: 1.15,
-      opMin: 0.80, dragSens: 0.53, curve: 1
+      rxBase: 73, rxStep: 13, ryRatio: 0.68, pop: 47,
+      scaleMin: 0.96, scaleAmp: 0.40, frontBoost: 1.15,
+      opMin: 0.81, dragSens: 0.53, curve: 0.5
     });
   }
 
