@@ -26,8 +26,8 @@
   // Une catégorie à 4 cartes n'a pas besoin du même arc / zoom / sensibilité
   // qu'une catégorie à 6+ cartes : "default" couvre tout le reste (5, 6, 8...).
   var WHEEL_PROFILES = {
-    4: { rxBase: 100, rxStep: 4, ryRatio: 0.62, pop: 54, scaleMin: 1.00, scaleAmp: 0.26, frontBoost: 1.23, dragSens: 0.35 },
-    default: { rxBase: 30, rxStep: 19, ryRatio: 0.75, pop: 0, scaleMin: 0.96, scaleAmp: 0.21, frontBoost: 1.40, dragSens: 0.37 }
+    4: { rxBase: 100, rxStep: 4, ryRatio: 0.62, pop: 54, scaleMin: 1.00, scaleAmp: 0.26, frontBoost: 1.23, dragSens: 0.53 },
+    default: { rxBase: 30, rxStep: 19, ryRatio: 0.75, pop: 0, scaleMin: 0.96, scaleAmp: 0.21, frontBoost: 1.40, dragSens: 0.53 }
   };
   function profileFor(n) {
     return WHEEL_PROFILES[n] || WHEEL_PROFILES.default;
@@ -140,7 +140,8 @@
     // tourniquet Invocations (buildWheel fournit w.section). Les roues
     // autonomes d'Accueil et Coran (buildGridWheel, sans w.section) gardent
     // l'ancien rendu simple : ne pas les modifier ici.
-    var skewed = !!w.section;
+    var skewed = !!w.section || !!w.depthEffect;
+    var curve = w.curve || 0.5; // 0.5 = piste (Invocations), 1 = ellipse pure (Coran)
 
     // Premier passage : juste repérer quelle carte est à l'avant, avant de
     // positionner quoi que ce soit (nécessaire pour lui appliquer un
@@ -160,8 +161,8 @@
       // Tracé "piste / stade" (superellipse, exposant 0.5), réglé via l'outil de test.
       var s = Math.sin(rad);
       var c = Math.cos(rad);
-      var x = w.rx * (s < 0 ? -1 : s > 0 ? 1 : 0) * Math.pow(Math.abs(s), 0.5);
-      var y = w.ry * (c < 0 ? -1 : c > 0 ? 1 : 0) * Math.pow(Math.abs(c), 0.5); // avant en bas, arrière en haut
+      var x = w.rx * (s < 0 ? -1 : s > 0 ? 1 : 0) * Math.pow(Math.abs(s), curve);
+      var y = w.ry * (c < 0 ? -1 : c > 0 ? 1 : 0) * Math.pow(Math.abs(c), curve); // avant en bas, arrière en haut
       // Invocations (skewed) garde l'effet de profondeur (cartes qui
       // grossissent/s'estompent). Accueil/Coran : vue plate, de face, comme
       // une horloge — toutes les cartes ont la même taille et opacité, sans
@@ -181,7 +182,7 @@
       // quelle que soit la profondeur (réglé via l'outil de test).
       if (skewed) {
         var iconEl = item.querySelector('.cat-icon-circle') || item.querySelector('.qnav-icon');
-        if (iconEl) iconEl.style.opacity = '1';
+        if (iconEl) iconEl.style.opacity = (w.opMin != null) ? String(w.opMin + (1 - w.opMin) * ((depth + 1) / 2)) : '1';
       }
     });
     w.items.forEach(function (item, i) {
@@ -438,7 +439,8 @@
   // seulement les .cat-section d'invocations.html) en roue autonome, a
   // taille fixe (pas de mise a l'echelle liee au scroll, il n'y a qu'une
   // seule roue sur ces pages).
-  function buildGridWheel(grid, cardClass) {
+  function buildGridWheel(grid, cardClass, opts) {
+    opts = opts || null;
     var cards = Array.prototype.slice.call(grid.children).filter(function (c) {
       return c.classList.contains(cardClass);
     });
@@ -458,6 +460,7 @@
     // hauteur), ici on veut un vrai cercle qui tourne "comme une horloge" :
     // pas besoin d'économiser de la hauteur sur Accueil/Coran.
     var ry = rx;
+    if (opts) { rx = Math.round(opts.rxBase + (n - 1) * opts.rxStep); ry = Math.round(rx * opts.ryRatio); }
     stage.dataset.rx = String(rx);
     stage.dataset.ry = String(ry);
     // Le conteneur .orbit-stage (190px fixes en CSS) est calé sur l'ancien
@@ -466,6 +469,11 @@
     // taille de carte (marge de sécurité pour le petit pulse d'arrivée).
     var cardHalf = cardClass === 'qnav-card' ? 88 : 82;
     var neededHeight = Math.round(ry * 2 + cardHalf * 1.1 * 2 + 16);
+    if (opts) {
+      // cartes qui grossissent vers l'avant : on réserve la place de la plus grande
+      var maxScale = (opts.scaleMin + opts.scaleAmp) * opts.frontBoost;
+      neededHeight = Math.round(ry * 2 + 73 * maxScale * 2 + 16 + opts.pop);
+    }
     stage.style.height = neededHeight + 'px';
 
     cards.forEach(function (card, i) {
@@ -485,16 +493,20 @@
       ring: ring,
       items: Array.prototype.slice.call(ring.children),
       n: n, rx: rx, ry: ry, angle: 0,
-      popOffset: 0, scaleMin: 1, scaleAmp: 0, frontBoost: 1,
-      dragSens: WHEEL_PROFILES.default.dragSens,
+      popOffset: opts ? opts.pop : 0,
+      scaleMin: opts ? opts.scaleMin : 1,
+      scaleAmp: opts ? opts.scaleAmp : 0,
+      frontBoost: opts ? opts.frontBoost : 1,
+      depthEffect: !!opts, curve: opts ? opts.curve : 0.5, opMin: opts ? opts.opMin : null,
+      dragSens: opts ? opts.dragSens : WHEEL_PROFILES.default.dragSens,
       dragging: false, moved: 0, startX: 0, startAngle: 0,
       animId: null, suppressClick: false, frontIndex: 0
     };
   }
 
-  function initStandaloneWheel(grid, cardClass) {
+  function initStandaloneWheel(grid, cardClass, opts) {
     if (!grid) return;
-    var w = buildGridWheel(grid, cardClass);
+    var w = buildGridWheel(grid, cardClass, opts);
     if (!w) return;
     renderRing(w);
     attachDrag(w);
@@ -568,7 +580,11 @@
 
     // Coran : roue autonome (5 catégories). L'accueil reste une grille
     // statique de 4 cartes, plus lisible pour un nouveau visiteur.
-    initStandaloneWheel(document.getElementById('quranNavGrid'), 'qnav-card');
+    initStandaloneWheel(document.getElementById('quranNavGrid'), 'qnav-card', {
+      rxBase: 40, rxStep: 17, ryRatio: 0.87, pop: 16,
+      scaleMin: 0.86, scaleAmp: 0.43, frontBoost: 1.15,
+      opMin: 0.80, dragSens: 0.53, curve: 1
+    });
   }
 
   window.DT_registerInit(init);
