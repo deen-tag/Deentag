@@ -153,3 +153,13 @@ body.night .inv-search-toggle {
   background: linear-gradient(rgba(221, 176, 92, 0.14), rgba(221, 176, 92, 0.14)), var(--bg);
 }
 .inv-search-toggle.is-open { background: var(--gold); color: var(--bg); }
+
+/* ---------- Loupe dans l'en-tête (à droite du titre) : remplace la loupe de la barre d'onglets ---------- */
+.index-header { position: relative; }
+.inv-search-toggle {
+  position: absolute; left: auto; right: 16px; bottom: 3px; z-index: 5;
+  flex: none; width: 34px; height: 34px; scroll-snap-align: none;
+  background: rgba(var(--gold-rgb), 0.14);
+}
+body.night .inv-search-toggle { background: rgba(221, 176, 92, 0.14); }
+.inv-search-toggle.is-open, body.night .inv-search-toggle.is-open { background: var(--gold); color: var(--bg); }
