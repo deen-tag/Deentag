@@ -566,12 +566,9 @@
       }
     }
 
-    // Accueil et Coran : retour à une grille statique classique (plus de
-    // roue interactive ici, cf. discussion — gardé uniquement pour
-    // Invocations, seule page où le nombre d'icônes justifie de faire
-    // défiler). Les deux lignes ci-dessous restent commentées volontairement.
-    // initStandaloneWheel(document.querySelector('.home-nav-grid'), 'cat-card');
-    // initStandaloneWheel(document.getElementById('quranNavGrid'), 'qnav-card');
+    // Coran : roue autonome (5 catégories). L'accueil reste une grille
+    // statique de 4 cartes, plus lisible pour un nouveau visiteur.
+    initStandaloneWheel(document.getElementById('quranNavGrid'), 'qnav-card');
   }
 
   window.DT_registerInit(init);
