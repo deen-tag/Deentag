@@ -472,7 +472,11 @@
     if (opts) {
       // cartes qui grossissent vers l'avant : on réserve la place de la plus grande
       var maxScale = (opts.scaleMin + opts.scaleAmp) * opts.frontBoost;
-      neededHeight = Math.round(ry * 2 + 73 * maxScale * 2 + 16 + opts.pop);
+      var topExt = ry + cardHalf * opts.scaleMin;                 // jusqu'où montent les cartes du fond
+      var botExt = ry + opts.pop + cardHalf * maxScale;           // jusqu'où descend la carte avant
+      neededHeight = Math.round(topExt + botExt + 24);
+      // Le centre de l'anneau est descendu pour ne pas laisser de vide en haut.
+      ring.style.top = Math.round(topExt + 12) + 'px';
     }
     stage.style.height = neededHeight + 'px';
 
@@ -581,7 +585,7 @@
     // Coran : roue autonome (5 catégories). L'accueil reste une grille
     // statique de 4 cartes, plus lisible pour un nouveau visiteur.
     initStandaloneWheel(document.getElementById('quranNavGrid'), 'qnav-card', {
-      rxBase: 73, rxStep: 13, ryRatio: 0.68, pop: 47,
+      rxBase: 50, rxStep: 13, ryRatio: 0.68, pop: 47,
       scaleMin: 0.96, scaleAmp: 0.40, frontBoost: 1.15,
       opMin: 0.81, dragSens: 0.53, curve: 0.5
     });
