@@ -116,11 +116,11 @@ body.night:not(.kids) .qnav-label {
   background-repeat: no-repeat; background-position: center; background-size: contain;
   background-origin: content-box;
 }
-#sectionNav .section-chip:nth-child(1)::before { background-image: url(/images/tab-quotidien.webp); }
-#sectionNav .section-chip:nth-child(2)::before { background-image: url(/images/tab-adorations.webp); }
-#sectionNav .section-chip:nth-child(3)::before { background-image: url(/images/tab-epreuves.webp); }
-#sectionNav .section-chip:nth-child(4)::before { background-image: url(/images/tab-vie-perso.webp); }
-#sectionNav .section-chip:nth-child(5)::before { background-image: url(/images/tab-circonstances.webp); }
+#sectionNav .section-chip[data-jump="Quotidien"]::before { background-image: url(/images/tab-quotidien.webp); }
+#sectionNav .section-chip[data-jump="Adorations"]::before { background-image: url(/images/tab-adorations.webp); }
+#sectionNav .section-chip[data-jump="Épreuves & Émotions"]::before { background-image: url(/images/tab-epreuves.webp); }
+#sectionNav .section-chip[data-jump="Vie personnelle"]::before { background-image: url(/images/tab-vie-perso.webp); }
+#sectionNav .section-chip[data-jump="Circonstances"]::before { background-image: url(/images/tab-circonstances.webp); }
 /* Onglet actif : petit disque clair derrière l'icône pour qu'elle reste lisible */
 #sectionNav .section-chip.active::before { background-color: rgba(255, 250, 236, 0.95); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
 
@@ -136,3 +136,20 @@ body.night .cat-section-header { background: transparent; backdrop-filter: blur(
 /* ---------- Espace au-dessus des roues d'Invocations : réduit ---------- */
 .cat-pager--wheel .cat-section-header { padding: 14px 14px 4px; }
 .cat-pager--wheel .orbit-stage { margin-top: -6px; }
+
+/* ---------- Recherche repliée (loupe dans la barre des onglets) ---------- */
+.inv-search-wrap { display: none; }
+.inv-search-wrap.is-open { display: block; }
+.inv-search-toggle {
+  flex: 0 0 36px; width: 36px; height: 36px; align-self: center; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid rgba(var(--gold-rgb), 0.40);
+  color: var(--gold-dark); cursor: pointer;
+  background: linear-gradient(rgba(var(--gold-rgb), 0.14), rgba(var(--gold-rgb), 0.14)), var(--bg);
+  position: sticky; left: 0; z-index: 2; scroll-snap-align: start;
+}
+body.night .inv-search-toggle {
+  color: var(--gold); border-color: rgba(221, 176, 92, 0.40);
+  background: linear-gradient(rgba(221, 176, 92, 0.14), rgba(221, 176, 92, 0.14)), var(--bg);
+}
+.inv-search-toggle.is-open { background: var(--gold); color: var(--bg); }

@@ -1013,3 +1013,21 @@ document.addEventListener('click', (e) => {
   if (!wrap || !box) return;
   if (!wrap.contains(e.target)) box.classList.remove('open');
 });
+
+/* Recherche repliée : la loupe de la barre d'onglets ouvre / ferme la barre de recherche */
+function toggleInvSearch() {
+  const wrap = document.querySelector('.inv-search-wrap');
+  const input = document.getElementById('invSearchInput');
+  const btn = document.getElementById('invSearchToggle');
+  if (!wrap || !input) return;
+  const open = wrap.classList.toggle('is-open');
+  if (btn) { btn.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  if (open) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function () { input.focus(); }, 250);
+  } else {
+    input.value = '';
+    if (typeof handleInvSearch === 'function') handleInvSearch('');
+    input.blur();
+  }
+}
