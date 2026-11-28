@@ -145,7 +145,7 @@
       'kids':       { mode: 'kids',  active: 'duas',     tabs: kidsTabs(locale, '/' + locale) },
       'quran-kids': { mode: 'kids',  active: 'coran',    tabs: kidsTabs(locale, '/' + locale + '/quran') }
     };
-    // Accueil : volontairement sans barre d'onglets (cartes pleine page)
+    // Application : la barre d'onglets est aussi présente sur l'accueil
     return pages;
   }
 
