@@ -65,9 +65,6 @@ body.night:not(.kids) .prayer-gauge {
 /* ---------- Accueil : cartes plus compactes ----------
    Les 4 cartes tiennent maintenant sur un écran sans scroll. */
 .home-nav-grid { gap: 8px 10px; padding: 4px 14px 16px; }
-.home-nav-grid .cat-card { height: 140px; }
-.home-nav-grid .cat-icon-circle .cat-icon { max-height: 104px; }
-.home-nav-grid .cat-label { font-size: 9px; padding: 3px 9px; }
 
 /* ---------- Horaires de prière : fine ligne lumineuse qui fait le tour du cadre ----------
    La vitesse dépend de data-pg-state (posé par prayer-times.js) :
@@ -92,3 +89,9 @@ body.night:not(.kids) .prayer-gauge {
 body.day:not(.kids) .prayer-gauge { --pg-glow: rgba(176, 130, 40, 0.85); }
 body.day:not(.kids) .prayer-gauge[data-pg-state="close"] { --pg-glow: rgba(214, 160, 40, 1); }
 @keyframes pgSpin { to { --pg-angle: 360deg; } }
+
+/* ---------- Roue Coran : icônes à la même taille que celles des Invocations ---------- */
+.item .qnav-card { top: -82px; height: 164px; }
+.item .qnav-card .qnav-icon { height: 86px; flex: 0 0 86px; }
+.item .qnav-card .qnav-icon .qnav-img { max-height: 78px; }
+.item.is-front .qnav-card .qnav-icon .qnav-img { max-height: 92px; }

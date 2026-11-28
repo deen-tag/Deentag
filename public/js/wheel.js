@@ -475,7 +475,7 @@
       // Même gabarit de carte que les Invocations (100x146) : l'ancien gabarit
       // "nav" (120x176) est trop grand pour un arc aplati et les cartes se chevauchent.
       stage.classList.remove('orbit-stage--nav');
-      cardHalf = 73;
+      cardHalf = 82;
       var topExt = ry + cardHalf * opts.scaleMin;                 // jusqu'où montent les cartes du fond
       var botExt = ry + opts.pop + cardHalf * maxScale;           // jusqu'où descend la carte avant
       neededHeight = Math.round(topExt + botExt + 24);
@@ -589,7 +589,7 @@
     // Coran : roue autonome (5 catégories). L'accueil reste une grille
     // statique de 4 cartes, plus lisible pour un nouveau visiteur.
     initStandaloneWheel(document.getElementById('quranNavGrid'), 'qnav-card', {
-      rxBase: 64, rxStep: 13, ryRatio: 0.80, pop: 47,
+      rxBase: 64, rxStep: 13, ryRatio: 0.86, pop: 47,
       scaleMin: 0.96, scaleAmp: 0.40, frontBoost: 1.15,
       opMin: 0.81, dragSens: 0.53, curve: 0.5
     });
