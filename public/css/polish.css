@@ -202,3 +202,14 @@ body.day .prayer-gauge .pg-col.now {
 .prayer-gauge .pg-icon { width: 34px; height: 27px; }
 .prayer-gauge .pg-col.now { border-radius: 18px; }
 .prayer-gauge .pg-col + .pg-col::before { top: 18px; bottom: 10px; }
+
+/* ---------- Grands écrans : tout rangé dans une colonne centrée (le téléphone ne change pas) ---------- */
+@media (min-width: 700px) {
+  body { max-width: 560px; margin-left: auto !important; margin-right: auto !important; }
+  body .app-tabbar, body .kids-tabbar, body .bottom-sheet, body .dt-sticky, body::before {
+    left: calc(50% - 280px) !important; right: calc(50% - 280px) !important;
+  }
+  body.sheet-locked { width: 560px; left: calc(50% - 280px); }
+  body.page-kids::after, body.page-quran-kids::after { right: calc(50% - 254px); }
+  body .settings-panel:is(body.kids .settings-panel) { right: calc(50% - 262px); }
+}
