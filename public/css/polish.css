@@ -214,11 +214,12 @@ body.day .prayer-gauge .pg-col.now {
   body .settings-panel:is(body.kids .settings-panel) { right: calc(50% - 262px); }
 }
 
+
 /* ---------- En-tête d'accueil compact (≈ -34 % de hauteur, logo conservé) : même identité, moins d'air ---------- */
 .app-topbar { height: 50px; }
 .app-topbar-logo { width: 48px; height: 48px; }
 .index-header { padding: 0 20px 0; }
-.index-brand { font-size: 16px; line-height: 1.1; }
+.index-brand { font-size: 16px; line-height: 1.1; margin-top: 3px; }
 .index-ornament { margin: 1px 0 0; }
 .index-header .section-title { font-size: 16px; line-height: 1.1; margin: 0 0 4px; }
 .index-header .home-greeting-wrap { margin: 0 auto; gap: 3px; }
