@@ -68,22 +68,22 @@ export default async function HomePage({ params }) {
         <div className="pg-top">
           <span className="pg-next">
             <span className="pg-next-name" id="pgNextName">—</span>
-            <span className="pg-next-sep">·</span>
-            <span className="pg-countdown"><span id="pgCountdownText">--</span></span>
+            <span className="pg-next-time" id="pgNextTime"></span>
+            <span className="pg-countdown">
+              <svg width="11" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4"/></svg>
+              <span id="pgCountdownText">--</span>
+            </span>
+          </span>
+          <span className="pg-city" id="pgCity">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.5 7 13 7 13s7-7.5 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.2"/></svg>
+            <span id="pgCityName"></span>
           </span>
           <button className="pg-cal-btn" id="pgCalBtn" aria-label="Calendrier">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
           </button>
         </div>
 
         <div className="pg-track" id="pgTrack"></div>
-
-        <div className="pg-bottom">
-          <span className="pg-city" id="pgCity">
-            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2C8 2 5 5 5 9c0 5.5 7 13 7 13s7-7.5 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.2"/></svg>
-            <span id="pgCityName"></span>
-          </span>
-        </div>
 
         <button className="prayer-locate-btn" id="prayerLocateBtn" style={{ display: 'none' }}>
           {t.home.enableLocation}

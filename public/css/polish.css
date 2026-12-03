@@ -53,12 +53,12 @@ body.night:not(.kids) .cat-label {
 }
 /* Carte des horaires de prière */
 body.day:not(.kids) .prayer-gauge {
-  border-color: rgba(199, 160, 74, 0.45);
-  box-shadow: 0 4px 16px rgba(150, 115, 30, 0.14);
+  border-color: rgba(168, 127, 44, 0.8);
+  box-shadow: 0 4px 16px rgba(120, 90, 20, 0.2);
 }
 body.night:not(.kids) .prayer-gauge {
-  border-color: rgba(221, 176, 92, 0.35);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  border-color: rgba(221, 176, 92, 0.6);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
 }
 
 

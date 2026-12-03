@@ -107,31 +107,24 @@
     if (btn) btn.style.display = show ? 'inline-flex' : 'none';
   }
 
-  // ---------- jauge segmentée ----------
+  // ---------- colonnes des 5 prières ----------
+  var ARCH_SVG = '<svg class="pg-arch" viewBox="0 0 64 88" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M2 86V28C2 15 12 12 22 9C28 7 30 5 32 1C34 5 36 7 42 9C52 12 62 15 62 28V86Z" vector-effect="non-scaling-stroke"/></svg>';
+
   function buildTrackSkeleton() {
     var track = document.getElementById('pgTrack');
     if (!track) return;
     track.innerHTML = '';
     PRAYER_ORDER.forEach(function (key) {
-      var seg = document.createElement('div');
-      seg.className = 'pg-seg';
-      seg.setAttribute('data-key', key);
-      var fill = document.createElement('div');
-      fill.className = 'pg-seg-fill';
-      fill.style.width = '0%';
-      var pt = document.createElement('div');
-      pt.className = 'pg-pt';
-      var label = document.createElement('div');
-      label.className = 'pg-label';
-      label.textContent = prayerLabel(key, lang());
-      var time = document.createElement('div');
-      time.className = 'pg-label-time';
-      time.textContent = '--:--';
-      seg.appendChild(fill);
-      seg.appendChild(pt);
-      seg.appendChild(label);
-      seg.appendChild(time);
-      track.appendChild(seg);
+      var col = document.createElement('div');
+      col.className = 'pg-col';
+      col.setAttribute('data-key', key);
+      col.innerHTML = ARCH_SVG +
+        '<img class="pg-icon" src="/images/prieres/' + key.toLowerCase() + '.webp" alt="" width="38" height="32">' +
+        '<div class="pg-label"></div>' +
+        '<div class="pg-label-time">--:--</div>';
+      col.querySelector('.pg-label').textContent = prayerLabel(key, lang());
+      track.appendChild(col);
     });
   }
 
@@ -156,74 +149,46 @@
 
   function updateGauge(timings) {
     if (!document.getElementById('pgTrack')) return;
-    if (!document.querySelector('.pg-seg')) buildTrackSkeleton();
+    if (!document.querySelector('.pg-col')) buildTrackSkeleton();
 
     var now = new Date();
     var nowMin = now.getHours() * 60 + now.getMinutes();
     var bounds = PRAYER_ORDER.map(function (k) { return minutesFromTime(timings[k]); });
 
-    // On travaille sur une timeline relative au Fajr du jour (0 = Fajr, 1440 = Fajr du lendemain).
-    // Ça évite de confondre "avant Isha ce midi" et "après minuit, avant Fajr" — les deux cas où
-    // l'heure actuelle est "avant" l'heure d'Isha en minutes brutes, mais qui sont très différents.
+    // Timeline relative au Fajr (0 = Fajr). rel[] est rendu strictement croissant :
+    // en été, Isha peut tomber après minuit.
     var fajrAbs = bounds[0];
-    // On rend rel[] strictement croissant : en été aux latitudes élevées (ex. Bretagne),
-    // Isha (et parfois Maghrib) peut tomber après minuit, donc numériquement AVANT Fajr.
-    // Sans ce "déroulement", les segments Maghrib/Isha se cassent et s'affichent comme
-    // "en cours" n'importe quand dans la journée.
     var rel = [0];
     for (var ri = 1; ri < bounds.length; ri++) {
       var diff = bounds[ri] - fajrAbs;
       while (diff <= rel[ri - 1]) diff += 24 * 60;
       rel.push(diff);
     }
-    var nowRel = nowMin - fajrAbs;
-    if (nowRel < 0) nowRel += 24 * 60;
+    var nowRel = (nowMin - fajrAbs + 24 * 60) % (24 * 60);
 
-    var segs = document.querySelectorAll('.pg-seg');
-    var nextKey = null;
+    // Dernière prière dont l'heure est passée.
+    var current = 0;
+    for (var i = 1; i < rel.length; i++) {
+      if (nowRel >= rel[i]) current = i;
+    }
+    // Le temps de Fajr s'arrête au lever du soleil : plus rien d'allumé jusqu'à Dhuhr.
+    var lit = current;
+    if (current === 0 && timings.Sunrise) {
+      var sunRel = (minutesFromTime(timings.Sunrise) - fajrAbs + 24 * 60) % (24 * 60);
+      if (nowRel >= sunRel) lit = -1;
+    }
+
     var L = lang();
-
-    segs.forEach(function (seg, i) {
-      var key = PRAYER_ORDER[i];
-      var start = rel[i];
-      var end = (i < rel.length - 1) ? rel[i + 1] : 24 * 60; // Isha -> Fajr du lendemain
-      var fill = seg.querySelector('.pg-seg-fill');
-      var pt = seg.querySelector('.pg-pt');
-      var label = seg.querySelector('.pg-label');
-      var timeEl = seg.querySelector('.pg-label-time');
-
-      var pct;
-      if (nowRel >= end) { pct = 100; }
-      else if (nowRel <= start) { pct = 0; }
-      else { pct = Math.round(((nowRel - start) / (end - start)) * 100); }
-
-      fill.style.width = pct + '%';
-      pt.classList.toggle('done', pct >= 100);
-      seg.classList.toggle('done-last', i === segs.length - 1 && pct >= 100);
-
-      var isNow = pct > 0 && pct < 100;
-      pt.classList.toggle('now', isNow);
-      if (label) {
-        label.classList.toggle('now-label', isNow);
-        label.textContent = prayerLabel(key, L);
-      }
-      if (timeEl) {
-        timeEl.classList.toggle('now-label', isNow);
-        timeEl.textContent = cleanTime(timings[key]);
-      }
-      if (isNow && !nextKey) {
-        // la prière "prochaine" est celle qui MARQUE LA FIN de ce segment,
-        // pas celle qui l'a commencé — donc l'élément suivant (avec retour à Fajr après Isha).
-        var nextIdx = (i + 1) % PRAYER_ORDER.length;
-        nextKey = PRAYER_ORDER[nextIdx];
-      }
+    document.querySelectorAll('.pg-col').forEach(function (col, n) {
+      var key = PRAYER_ORDER[n];
+      col.classList.toggle('now', n === lit);
+      col.querySelector('.pg-label').textContent = prayerLabel(key, L);
+      col.querySelector('.pg-label-time').textContent = cleanTime(timings[key]);
     });
 
-    if (!nextKey) nextKey = 'Fajr'; // toutes les prières du jour sont passées
+    var nextKey = PRAYER_ORDER[(current + 1) % PRAYER_ORDER.length];
 
-    var idx = PRAYER_ORDER.indexOf(nextKey);
-    // Cible précise (avec secondes) pour le compte à rebours : l'heure de la prochaine
-    // prière aujourd'hui, ou demain si elle est déjà passée.
+    // Cible précise pour le compte à rebours : aujourd'hui, ou demain si déjà passée.
     var targetParts = cleanTime(timings[nextKey]).split(':');
     var target = new Date();
     target.setHours(+targetParts[0], +targetParts[1], 0, 0);
@@ -232,6 +197,8 @@
 
     var nameEl = document.getElementById('pgNextName');
     if (nameEl) nameEl.textContent = prayerLabel(nextKey, L);
+    var timeEl = document.getElementById('pgNextTime');
+    if (timeEl) timeEl.textContent = cleanTime(timings[nextKey]);
     scheduleCountdown();
   }
 
