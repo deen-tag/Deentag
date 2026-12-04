@@ -38,6 +38,8 @@
   z-index: 0;          /* garde les médaillons sous les barres fixes */
   height: 390px;       /* recalculée par js/wheel.js selon la largeur */
   margin: 4px 0 0;
+  overflow: hidden;    /* rien ne dépasse de l'écran pendant la rotation */
+  overflow: clip;
   touch-action: pan-y; /* vertical = défilement natif, horizontal = rotation */
   user-select: none;
   -webkit-user-select: none;

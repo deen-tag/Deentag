@@ -95,9 +95,9 @@
   function layout(w) {
     var width = w.stage.clientWidth;
     if (!width) return;
-    var size = Math.round(Math.min(width * 0.62, 236));
+    var size = Math.round(Math.min(width * 0.57, 218));
     w.width = width;
-    w.rx = Math.min(width * 0.36, 170);
+    w.rx = Math.min(width * 0.35, 160);
     w.ry = size * 0.48;
     w.cy = w.ry + size * 0.2 + 8; // place pour le médaillon du fond
     var height = Math.round(w.cy + w.ry + size / 2 + 6);
