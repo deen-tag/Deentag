@@ -87,16 +87,26 @@
   object-fit: contain;
   -webkit-user-drag: none;
 }
-/* Profondeur (--depth : 1 devant, 0 au fond). Appliquée au conteneur de la carte. */
+/* Profondeur (--depth : 1 devant, 0 au fond). Le filter est désormais FIXE
+   (ombre portée seule) : seule l'opacité du calque .orbit-shade suit la
+   profondeur, ce qui évite de repeindre chaque médaillon à chaque image. */
 body.night .orbit-stage .item .cat-card,
 body.night .orbit-stage .item .qnav-card {
-  filter: brightness(calc(0.5 + 0.5 * var(--depth, 1))) saturate(calc(0.6 + 0.4 * var(--depth, 1)))
-          drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5));
 }
 body:not(.night) .orbit-stage .item .cat-card,
 body:not(.night) .orbit-stage .item .qnav-card {
-  filter: saturate(calc(0.55 + 0.45 * var(--depth, 1))) drop-shadow(0 10px 10px rgba(90, 65, 10, 0.22));
-  opacity: calc(0.55 + 0.45 * var(--depth, 1));
+  filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.22));
+}
+.orbit-shade {
+  position: absolute; left: calc(var(--medal) / -2); top: calc(var(--medal) / -2);
+  width: var(--medal); height: var(--medal);
+  pointer-events: none; background: #03141b; will-change: opacity;
+  opacity: calc((1 - var(--depth, 1)) * 0.6);
+}
+body:not(.night) .orbit-shade {
+  background: var(--bg);
+  opacity: calc((1 - var(--depth, 1)) * 0.5);
 }
 
 /* Reflet qui traverse le médaillon arrivé devant */
@@ -136,6 +146,53 @@ body:not(.night) .wheel-name { color: var(--gold-dark); }
   .item.is-front .orbit-shine,
   .item.is-front .orbit-shine::before,
   .wheel-name.is-changing { animation: none; }
+}
+
+/* ===== Circonstances (2 médaillons seulement, donc pas de roue) =====
+   Avant : deux icônes + des pilules noires à texte blanc, d'un style à part.
+   Maintenant : même langage que la roue — médaillon avec halo, ombre portée,
+   reflet à l'arrivée, nom en Cinzel doré sous un filet. Les cartes d'origine
+   restent en place (onclick intact) : tout passe par le style. */
+.cat-pager--wheel .cat-grid--static-pair { gap: 6px; padding: 10px 10px 14px; align-items: start; overflow-x: clip; }
+.cat-grid--static-pair .cat-card {
+  height: auto; overflow: visible; padding: 0 0 2px; gap: 0; justify-content: flex-start;
+}
+.cat-grid--static-pair .cat-icon-circle { flex: none; width: 100%; height: 172px; margin: 0; }
+.cat-grid--static-pair .cat-icon-circle::before {
+  content: ''; position: absolute; left: 50%; top: 54%; z-index: 0;
+  width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(rgba(255, 211, 107, 0.30), rgba(255, 211, 107, 0.08) 42%, transparent 68%);
+}
+.cat-grid--static-pair .cat-icon-circle .cat-icon { max-height: 172px; }
+body.night .cat-grid--static-pair .cat-icon-circle .cat-icon { filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5)); }
+body:not(.night) .cat-grid--static-pair .cat-icon-circle .cat-icon { filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.22)); }
+body:not(.night) .cat-grid--static-pair .cat-icon-circle::before { opacity: 0.55; }
+
+/* Le nom devient une « plaque » comme sous la roue : plus de pilule. */
+body:not(.kids) .cat-grid--static-pair .cat-card .cat-label {
+  width: auto; padding: 8px 4px 0; margin: 0;
+  background: none; border: none; border-radius: 0; box-shadow: none;
+  font-size: 15px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.3;
+  color: var(--gold);
+}
+body:not(.night):not(.kids) .cat-grid--static-pair .cat-card .cat-label { color: var(--gold-dark); }
+body:not(.kids) .cat-grid--static-pair .cat-card .cat-label::after {
+  content: ''; display: block; width: 96px; height: 1px; margin: 8px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb), 0.8), transparent);
+}
+
+/* Reflet qui traverse chaque médaillon quand la paire arrive à l'écran */
+.cat-grid--static-pair .orbit-shine {
+  left: 50%; top: auto; bottom: 0; z-index: 3;
+  width: 100%; height: 100%; max-height: 172px; transform: translate(-50%, 0);
+}
+.cat-grid--static-pair.pair-in .orbit-shine { animation: orbitShineShow 1.1s 0.1s ease-out; }
+.cat-grid--static-pair.pair-in .orbit-shine::before { animation: orbitShine 1.1s 0.1s ease-out; }
+.cat-grid--static-pair.pair-in .cat-card + .cat-card .orbit-shine,
+.cat-grid--static-pair.pair-in .cat-card + .cat-card .orbit-shine::before { animation-delay: 0.45s; }
+@media (prefers-reduced-motion: reduce) {
+  .cat-grid--static-pair.pair-in .orbit-shine,
+  .cat-grid--static-pair.pair-in .orbit-shine::before { animation: none; }
 }
 
 /* ============================================================
@@ -188,13 +245,15 @@ body:not(.night) .wheel-name { color: var(--gold-dark); }
 }
 .radial-line.draw { transition: stroke-dashoffset 0.22s cubic-bezier(0.65,0,0.35,1); stroke-dashoffset: 0; }
 
-/* Fiche de sous-catégorie — capsule premium : fond parchemin en dégradé,
-   double liseré doré, petits losanges dorés aux coins (même esprit que
-   les écussons de l'app). */
+/* Fiche de sous-catégorie — capsule premium. Jour : parchemin, double liseré
+   doré, petits losanges aux coins. Nuit : même verre teal sombre que les
+   cartes du thème (--card-bg), liseré or, texte crème. Avant, le parchemin
+   clair s'affichait aussi la nuit, avec un texte gris-vert pâle presque
+   illisible dessus. */
 .radial-bubble {
   position: absolute; top: 50%; left: 50%; z-index: 2;
-  width: auto; max-width: 126px; min-height: 0;
-  border-radius: 12px;
+  width: auto; max-width: 126px; min-height: 44px; /* cible tactile mini */
+  border-radius: 14px;
   background: linear-gradient(160deg, rgba(253,248,236,0.98) 0%, rgba(243,233,208,0.95) 100%);
   border: 1.5px solid rgba(var(--gold-rgb, 201,168,76), 0.7);
   box-shadow:
@@ -202,7 +261,7 @@ body:not(.night) .wheel-name { color: var(--gold-dark); }
     inset 0 1px 0 rgba(255,255,255,0.75),
     inset 0 0 0 1px rgba(var(--gold-rgb, 201,168,76), 0.18);
   display: flex; align-items: center; justify-content: center;
-  padding: 12px 15px;
+  padding: 10px 14px;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
   transform: translate(calc(-50% + var(--tx-start, 0px)), calc(-50% + var(--ty-start, 0px))) scale(0.9);
   opacity: 0.6;
@@ -210,13 +269,13 @@ body:not(.night) .wheel-name { color: var(--gold-dark); }
 }
 .radial-bubble::before,
 .radial-bubble::after {
-  content: ''; position: absolute; width: 6px; height: 6px;
+  content: ''; position: absolute; width: 7px; height: 7px;
   background: linear-gradient(135deg, #f0dc93, #b3852a);
   transform: rotate(45deg);
   box-shadow: 0 1px 2px rgba(60,40,5,0.35);
 }
-.radial-bubble::before { top: -3px; left: 11px; }
-.radial-bubble::after  { bottom: -3px; right: 11px; }
+.radial-bubble::before { top: -4px; left: 12px; }
+.radial-bubble::after  { bottom: -4px; right: 12px; }
 
 .radial-bubble.show {
   transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1);
@@ -228,14 +287,39 @@ body:not(.night) .wheel-name { color: var(--gold-dark); }
 .radial-bubble:active { box-shadow: 0 1px 4px rgba(150,115,30,0.22); }
 
 .radial-bubble-title {
-  font-family: 'Cinzel', serif; font-size: 8.5px; font-weight: 600;
-  letter-spacing: 0.06em; color: var(--text3, #4a3d1a); text-align: center;
-  text-transform: uppercase; line-height: 1.35;
+  font-family: 'Spectral', serif; font-size: 12.5px; font-weight: 600;
+  letter-spacing: 0.01em; line-height: 1.3;
+  color: #2B463F; text-align: center;
+  overflow-wrap: anywhere;
 }
 .radial-bubble.is-sunnah { border-color: rgba(var(--gold-rgb, 201,168,76), 0.85); }
 
+/* ----- Nuit ----- */
+body.night .radial-overlay { background: rgba(2, 10, 14, 0.78); }
+body.night .radial-bubble {
+  background: linear-gradient(160deg, rgba(24, 68, 77, 0.97) 0%, rgba(7, 24, 31, 0.98) 100%);
+  border-color: rgba(232, 188, 104, 0.62);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 236, 190, 0.14),
+    inset 0 0 0 1px rgba(232, 188, 104, 0.14);
+}
+body.night .radial-bubble::before,
+body.night .radial-bubble::after { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }
+body.night .radial-bubble:active {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(232, 188, 104, 0.5);
+}
+body.night .radial-bubble-title { color: #F2EEE2; }
+/* Les sunnahs se distinguent par l'or, pas seulement par le liseré */
+body.night .radial-bubble.is-sunnah {
+  border-color: rgba(242, 206, 133, 0.9);
+  background: linear-gradient(160deg, rgba(58, 62, 52, 0.97) 0%, rgba(14, 28, 30, 0.98) 100%);
+}
+body.night .radial-bubble.is-sunnah .radial-bubble-title { color: #F2CE85; }
+body:not(.night) .radial-bubble.is-sunnah .radial-bubble-title { color: #7A5A12; }
+
 .radial-hint {
   position: absolute; bottom: 6%; left: 0; right: 0;
-  text-align: center; font-family: system-ui, sans-serif; font-size: 11px;
+  text-align: center; font-family: system-ui, sans-serif; font-size: 12px;
   color: rgba(255,255,255,0.75);
 }

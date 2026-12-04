@@ -12,7 +12,7 @@ let radialStartRect = null; // position/taille d'origine de l'icône
 
 // Largeur cible de l'icône une fois centrée. Valeur fixe (pas un % de
 // l'écran) pour un agrandissement identique sur tous les appareils.
-const RADIAL_ICON_TARGET_WIDTH = 155;
+const RADIAL_ICON_TARGET_WIDTH = 140;
 
 // object-fit:contain : getBoundingClientRect() sur l'<img> donne la boîte,
 // pas le dessin réel (letterboxing possible). On calcule le rectangle
@@ -94,100 +94,92 @@ function openRadial(cardEl) {
   radialLayoutBubbles(stage, cat, items);
 }
 
-// Calcule la position de chaque fiche autour de l'icône, en tenant compte
-// de leur HAUTEUR réelle une fois le texte posé (pas seulement la largeur) :
-// un titre long sur 3-4 lignes peut chevaucher sa voisine verticalement
-// même quand les largeurs sont correctement espacées.
+// Place les fiches AUTOUR de l'icône, en rangées au-dessus et au-dessous.
+// Sur un téléphone la largeur manque (≈ 360 px) mais la hauteur abonde : avec
+// des fiches lisibles (12,5 px), l'ancienne ellipse les faisait passer SOUS le
+// laurier de l'icône sur les côtés (texte coupé). Ici, aucune fiche n'est
+// posée à gauche ou à droite de l'icône : par rangées de 2 au maximum, la
+// moitié au-dessus, l'autre au-dessous, positions calculées sur la taille
+// réelle mesurée de chaque fiche (un titre sur 4 lignes ne gêne personne).
 function radialLayoutBubbles(stage, cat, items) {
   const n = Math.min(items.length, 8);
-  const SCREEN_MARGIN = 16;
+  const SCREEN_MARGIN = 14;
+  const GAP_X = 10;
   const viewportW = document.documentElement.clientWidth || window.innerWidth;
   const viewportH = window.innerHeight;
 
-  let bubbleMaxWidth;
-  if (n <= 3)       bubbleMaxWidth = 126;
-  else if (n === 4) bubbleMaxWidth = 120;
-  else if (n === 5) bubbleMaxWidth = 106;
-  else               bubbleMaxWidth = 94;
-  const BUBBLE_HALF = bubbleMaxWidth / 2 + 8;
+  // Largeur max d'une fiche : deux fiches côte à côte doivent tenir à l'écran.
+  const bubbleMaxWidth = Math.max(96, Math.min(156, Math.floor((viewportW - 2 * SCREEN_MARGIN - GAP_X) / 2)));
 
-  const baseRadius = RADIAL_ICON_TARGET_WIDTH * 0.55 + 45 + 15;
-  let RADIUS_X = Math.min(baseRadius * 1.05, viewportW / 2 - BUBBLE_HALF - SCREEN_MARGIN);
-  let RADIUS_Y = Math.min(baseRadius * 0.95, viewportH / 2 - BUBBLE_HALF - SCREEN_MARGIN);
-  RADIUS_X = Math.max(66, RADIUS_X);
-  RADIUS_Y = Math.max(66, RADIUS_Y);
+  // Hauteur réelle de l'icône une fois agrandie (arche + laurier).
+  const iconH = radialStartRect
+    ? radialStartRect.height * (RADIAL_ICON_TARGET_WIDTH / radialStartRect.width)
+    : RADIAL_ICON_TARGET_WIDTH;
+  const iconHalf = iconH / 2;
 
-  // Marge supplémentaire sur les diagonales basses (où 2 fiches proches
-  // du bas peuvent se toucher entre elles / avec le laurier de l'icône).
-  const BOTTOM_EXTRA = 34;
-  function orbitPoint(theta) {
-    const s = Math.sin(theta), c = Math.cos(theta);
-    const diagonalLowFactor = s > 0 ? 2 * s * Math.abs(c) : 0;
-    const extra = BOTTOM_EXTRA * diagonalLowFactor;
-    return { tx: c * (RADIUS_X + extra), ty: s * (RADIUS_Y + extra) };
-  }
-
-  const positions = items.slice(0, n).map((item, i) => {
-    const thetaDeg = (360 / n) * i - 90; // -90° = démarre en haut, sens horaire
-    const theta = thetaDeg * Math.PI / 180;
-    const p = orbitPoint(theta);
-    return { item, tx: p.tx, ty: p.ty, angle: theta };
-  });
-
-  // --- Fiches créées tout de suite (invisibles, non "show") pour mesurer
-  // leur vraie hauteur une fois le texte posé par le navigateur. ---
+  // Fiches créées tout de suite (invisibles, non "show") pour mesurer
+  // leur vraie taille une fois le texte posé par le navigateur.
+  const positions = items.slice(0, n).map((item, i) => ({ item, tx: 0, ty: 0, i }));
   const bubbleEls = positions.map(pos => {
     const b = radialMakeBubble(pos, cat, bubbleMaxWidth);
     stage.appendChild(b);
     return b;
   });
-  // force le layout puis mesure
+  // offsetWidth/Height : taille de mise en page, insensible au scale(0.9) de
+  // départ (getBoundingClientRect aurait mesuré les fiches 10 % trop petites).
   bubbleEls.forEach((b, i) => {
-    const rect = b.getBoundingClientRect();
-    positions[i].w = rect.width;
-    positions[i].h = rect.height;
+    positions[i].w = b.offsetWidth;
+    positions[i].h = b.offsetHeight;
   });
 
-  // Anti-collision : distance entre CENTRES comparée à un MIN_GAP calculé
-  // par PAIRE à partir de leur plus grande dimension réelle (largeur OU
-  // hauteur) — pas juste la largeur fixe. Ça absorbe les titres qui
-  // wrappent sur 3-4 lignes sans casser les cas simples.
-  const PADDING = 20;
-  const MAX_PASSES = 10;
-  for (let pass = 0; pass < MAX_PASSES; pass++) {
-    let hadCollision = false;
-    for (let i = 0; i < positions.length; i++) {
-      for (let j = i + 1; j < positions.length; j++) {
-        const a = positions[i], b = positions[j];
-        const minGap = Math.max(a.w, a.h) / 2 + Math.max(b.w, b.h) / 2 + PADDING;
-        const dx = b.tx - a.tx, dy = b.ty - a.ty;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 0 && dist < minGap) {
-          hadCollision = true;
-          const push = (minGap - dist) / 2;
-          const nx = dx / dist, ny = dy / dist;
-          a.tx -= nx * push; a.ty -= ny * push;
-          b.tx += nx * push; b.ty += ny * push;
-        }
+  // Moitié du haut (la plus petite s'il y a un nombre impair), moitié du bas.
+  const aboveIdx = [], belowIdx = [];
+  positions.forEach(p => (p.i < Math.floor(n / 2) ? aboveIdx : belowIdx).push(p.i));
+
+  // Rangées de 2 ; l'éventuelle fiche seule est la plus éloignée de l'icône.
+  // above : seule en haut, puis les paires vers l'icône (ordre de lecture).
+  // below : les paires depuis l'icône, la fiche seule tout en bas.
+  function toRows(idx, singleFirst) {
+    const rows = [];
+    let rest = idx.slice();
+    if (singleFirst && rest.length % 2) rows.push([rest.shift()]);
+    while (rest.length > 1) rows.push(rest.splice(0, 2));
+    if (rest.length) rows.push(rest);
+    return rows;
+  }
+  const aboveRows = toRows(aboveIdx, true).reverse();  // la plus proche de l'icône en premier
+  const belowRows = toRows(belowIdx, false);
+
+  function place(rows, dir, gapY) {
+    let cursor = iconHalf + gapY;
+    rows.forEach(row => {
+      const rowH = Math.max.apply(null, row.map(i => positions[i].h));
+      const cy = dir * (cursor + rowH / 2);
+      if (row.length === 1) {
+        positions[row[0]].tx = 0;
+      } else {
+        const l = positions[row[0]], r = positions[row[1]];
+        l.tx = -(GAP_X / 2 + l.w / 2);
+        r.tx =  (GAP_X / 2 + r.w / 2);
       }
-    }
-    if (!hadCollision) break;
+      row.forEach(i => { positions[i].ty = cy; });
+      cursor += rowH + gapY;
+    });
+    return cursor - gapY; // distance du centre au bord le plus éloigné
+  }
+  const limit = viewportH / 2 - SCREEN_MARGIN;
+  let gapY = 12;
+  let top = place(aboveRows, -1, gapY), bottom = place(belowRows, 1, gapY);
+  if (Math.max(top, bottom) > limit) { // écran très bas : on resserre
+    gapY = 5;
+    top = place(aboveRows, -1, gapY); bottom = place(belowRows, 1, gapY);
   }
 
-  // Re-projection sur l'ellipse d'origine : seul l'angle gagné pendant la
-  // résolution de collision est conservé, la distance au centre revient
-  // exactement sur le rayon prévu pour cette direction -> silhouette
-  // toujours propre, même sur 7-8 fiches.
-  positions.forEach(p => {
-    const angle = Math.atan2(p.ty / RADIUS_Y, p.tx / RADIUS_X);
-    const corrected = orbitPoint(angle);
-    p.tx = corrected.tx;
-    p.ty = corrected.ty;
-  });
   positions.forEach(p => { p.tx = Math.round(p.tx); p.ty = Math.round(p.ty); });
 
-  // Applique les positions finales aux fiches déjà créées, puis lance l'effet.
-  radialPlayEffectWave(stage, cat, positions, bubbleEls, Math.max(RADIUS_X, RADIUS_Y), bubbleMaxWidth);
+  // Rayon de l'onde = distance moyenne des fiches au centre.
+  const meanR = positions.reduce((sum, p) => sum + Math.hypot(p.tx, p.ty), 0) / positions.length;
+  radialPlayEffectWave(stage, cat, positions, bubbleEls, meanR, bubbleMaxWidth);
 }
 
 // Onde dorée qui grandit jusqu'au rayon des fiches puis s'efface aussitôt
@@ -245,8 +237,8 @@ function radialMakeBubble(pos, cat, bubbleMaxWidth) {
   b.style.setProperty('--ty', '0px');
   b.style.setProperty('--tx-start', '0px');
   b.style.setProperty('--ty-start', '0px');
-  const titleFontSize = bubbleMaxWidth && bubbleMaxWidth < 110 ? '7.8px' : '8.5px';
-  b.innerHTML = '<div class="radial-bubble-title" style="font-size:' + titleFontSize + '">' + item.titre + '</div>';
+  // La taille du texte vient du CSS (.radial-bubble-title), plus d'inline.
+  b.innerHTML = '<div class="radial-bubble-title">' + item.titre + '</div>';
   b.onclick = (e) => {
     e.stopPropagation();
     b.classList.add('pop');

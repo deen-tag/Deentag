@@ -18,6 +18,19 @@
   var wheels = [];
   var allSections = [];
 
+  /* Position de chaque roue retenue pendant la session : revenir sur la page
+     (autre onglet, retour depuis une dua) ne ramène plus au premier médaillon. */
+  var STORE_KEY = 'dt.wheel';
+  function readStore() {
+    try { return JSON.parse(sessionStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveFront(w) {
+    if (!w.key || w.front < 0) return;
+    var store = readStore();
+    store[w.key] = w.front;
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
   function el(tag, cls, parent) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -35,7 +48,7 @@
     return node ? node.textContent.replace(/\s+/g, ' ').trim() : '';
   }
 
-  function buildWheel(grid, cardClass) {
+  function buildWheel(grid, cardClass, key) {
     var cards = Array.prototype.slice.call(grid.children).filter(function (c) {
       return c.classList.contains(cardClass);
     });
@@ -62,9 +75,16 @@
       item.appendChild(card);
       var img = card.querySelector('img');
       if (img) {
+        var mask = 'url("' + img.getAttribute('src') + '") center / contain no-repeat';
+        // Profondeur : calque assombrissant découpé à la forme du médaillon.
+        // Il remplace l'ancien filter brightness/saturate qui était recalculé
+        // (avec son drop-shadow) à CHAQUE image de la rotation : ici seule
+        // l'opacité du calque varie, ce que le GPU fait sans repeindre.
+        var shade = el('div', 'orbit-shade', item);
+        shade.style.webkitMask = mask;
+        shade.style.mask = mask;
         // reflet découpé à la forme du médaillon
         var shine = el('div', 'orbit-shine', item);
-        var mask = 'url("' + img.getAttribute('src') + '") center / contain no-repeat';
         shine.style.webkitMask = mask;
         shine.style.mask = mask;
       }
@@ -86,8 +106,15 @@
       cards: cards, items: items, n: n, step: 2 * Math.PI / n,
       name: name, sub: sub,
       angle: 0, front: -1, animId: null, width: 0, rx: 0, ry: 0, cy: 0,
-      suppressClick: false, introDone: false
+      suppressClick: false, introDone: false,
+      key: key || '', dragFrame: 0, restored: false
     };
+    // Retour sur la page : on reprend là où la roue était restée.
+    var saved = readStore()[w.key];
+    if (w.key && typeof saved === 'number' && saved >= 0 && saved < n) {
+      w.angle = -saved * w.step;
+      w.restored = true;
+    }
     plate.addEventListener('click', function () { if (w.front >= 0) w.cards[w.front].click(); });
     return w;
   }
@@ -127,7 +154,8 @@
       var y = w.cy + c * w.ry;
       var scale = 0.4 + 0.6 * Math.pow(depth, power);
       item.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
-      item.style.zIndex = String(Math.round(depth * 100) + 1);
+      var z = String(Math.round(depth * 100) + 1);
+      if (item.style.zIndex !== z) item.style.zIndex = z;
       item.style.setProperty('--depth', depth.toFixed(3));
       if (c > best) { best = c; front = i; }
     });
@@ -151,13 +179,14 @@
 
   function animateTo(w, target, duration) {
     cancelAnimationFrame(w.animId);
-    if (reduceMotion) { w.angle = target; render(w); return; }
+    if (reduceMotion) { w.angle = target; render(w); saveFront(w); return; }
     var from = w.angle, t0 = performance.now();
     function step(t) {
       var p = Math.min(1, Math.max(0, (t - t0) / duration));
       w.angle = from + (target - from) * (1 - Math.pow(1 - p, 4));
       render(w);
       if (p < 1) w.animId = requestAnimationFrame(step);
+      else saveFront(w);
     }
     w.animId = requestAnimationFrame(step);
   }
@@ -190,12 +219,15 @@
       drag.last = e.clientX;
       drag.time = e.timeStamp;
       w.angle = drag.angle + dx / 150;
-      render(w);
+      if (!w.dragFrame) {
+        w.dragFrame = requestAnimationFrame(function () { w.dragFrame = 0; render(w); });
+      }
     });
     function end(e) {
       if (!drag) return;
       var d = drag;
       drag = null;
+      if (w.dragFrame) { cancelAnimationFrame(w.dragFrame); w.dragFrame = 0; }
       if (!d.axis) { // simple toucher : le clic s'en charge, on recale juste la roue
         animateTo(w, Math.round(w.angle / w.step) * w.step, 300);
         return;
@@ -235,7 +267,7 @@
         if (w.stage.clientWidth !== w.width) layout(w);
       }).observe(w.stage);
     }
-    if (reduceMotion) return;
+    if (reduceMotion || w.restored) return;
     var intro = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting || w.introDone) return;
       w.introDone = true;
@@ -322,6 +354,27 @@
     target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
   };
 
+  /* Paire (Circonstances) : même reflet que les roues, joué une fois quand la
+     paire arrive à l'écran. Les cartes d'origine ne bougent pas. */
+  function decoratePair(grid) {
+    Array.prototype.forEach.call(grid.querySelectorAll('.cat-card'), function (card) {
+      var img = card.querySelector('.cat-icon');
+      var circle = card.querySelector('.cat-icon-circle');
+      if (!img || !circle || circle.querySelector('.orbit-shine')) return;
+      var shine = el('div', 'orbit-shine', circle);
+      var mask = 'url("' + img.getAttribute('src') + '") center / contain no-repeat';
+      shine.style.webkitMask = mask;
+      shine.style.mask = mask;
+    });
+    if (reduceMotion) return;
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      grid.classList.add('pair-in');
+    }, { threshold: 0.6 });
+    seen.observe(grid);
+  }
+
   function init() {
     // tableaux partagés : remis à zéro à chaque navigation SPA
     wheels = [];
@@ -337,9 +390,10 @@
         // 2 cartes (Circonstances) : pas de roue, elles restent côte à côte
         if (grid.querySelectorAll('.cat-card').length <= 2) {
           grid.classList.add('cat-grid--static-pair');
+          decoratePair(grid);
           return;
         }
-        var w = buildWheel(grid, 'cat-card');
+        var w = buildWheel(grid, 'cat-card', section.getAttribute('data-section'));
         if (!w) return;
         mount(w);
         wheels.push(w);
@@ -355,7 +409,7 @@
 
     var quran = document.getElementById('quranNavGrid');
     if (quran) {
-      var q = buildWheel(quran, 'qnav-card');
+      var q = buildWheel(quran, 'qnav-card', 'quran');
       if (q) mount(q);
     }
   }
