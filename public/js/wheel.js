@@ -72,6 +72,10 @@
     var n = cards.length;
     var items = cards.map(function (card, i) {
       var item = el('div', 'item', ring);
+      // Fond plein dans l'arche, SOUS l'illustration : les médaillons sont
+      // transparents à l'intérieur, l'ellipse et ses perles se voyaient à
+      // travers. Tous les médaillons ont la même silhouette : un seul masque.
+      el('div', 'orbit-back', item);
       item.appendChild(card);
       var img = card.querySelector('img');
       if (img) {

@@ -98,6 +98,19 @@ body:not(.night) .orbit-stage .item .cat-card,
 body:not(.night) .orbit-stage .item .qnav-card {
   filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.22));
 }
+/* Fond plein de l'arche (forme = /images/medal-fill.png, commune à tous les
+   médaillons). Masque l'ellipse et les perles qui passaient à travers
+   l'intérieur transparent des médaillons. */
+.orbit-back {
+  position: absolute; left: calc(var(--medal) / -2); top: calc(var(--medal) / -2);
+  width: var(--medal); height: var(--medal); pointer-events: none;
+  -webkit-mask: url("/images/medal-fill.png") center / contain no-repeat;
+  mask: url("/images/medal-fill.png") center / contain no-repeat;
+  background: radial-gradient(ellipse at 50% 56%, #2A5557 0%, #11353B 55%, #08181E 100%);
+}
+body:not(.night) .orbit-back {
+  background: radial-gradient(ellipse at 50% 56%, #FBF7EA 0%, #F1EBD7 60%, #E7DFC6 100%);
+}
 .orbit-shade {
   position: absolute; left: calc(var(--medal) / -2); top: calc(var(--medal) / -2);
   width: var(--medal); height: var(--medal);
