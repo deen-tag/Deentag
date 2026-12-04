@@ -90,13 +90,6 @@ body.day:not(.kids) .prayer-gauge { --pg-glow: rgba(176, 130, 40, 0.85); }
 body.day:not(.kids) .prayer-gauge[data-pg-state="close"] { --pg-glow: rgba(214, 160, 40, 1); }
 @keyframes pgSpin { to { --pg-angle: 360deg; } }
 
-/* ---------- Roue Coran : icônes à la même taille que celles des Invocations ---------- */
-.item .qnav-card { top: -82px; height: 164px; }
-.item .qnav-card .qnav-icon { height: 86px; flex: 0 0 86px; }
-.item .qnav-card .qnav-icon .qnav-img { max-height: 78px; }
-.item.is-front .qnav-card .qnav-icon .qnav-img { max-height: 92px; }
-
-/* ---------- Pastilles Coran : même style que celles des Invocations (jour et nuit) ---------- */
 body.day:not(.kids) .qnav-label {
   border-color: rgba(199, 160, 74, 0.55);
   box-shadow: 0 2px 8px rgba(150, 115, 30, 0.14);
@@ -135,7 +128,6 @@ body.night .cat-section-header { background: transparent; backdrop-filter: blur(
 
 /* ---------- Espace au-dessus des roues d'Invocations : réduit ---------- */
 .cat-pager--wheel .cat-section-header { padding: 14px 14px 4px; }
-.cat-pager--wheel .orbit-stage { margin-top: -6px; }
 
 /* ---------- Recherche repliée (loupe dans la barre des onglets) ---------- */
 .inv-search-wrap { display: none; }
