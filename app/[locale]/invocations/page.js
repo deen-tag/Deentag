@@ -21,7 +21,7 @@ export default async function InvocationsPage({ params }) {
   return (
     <>
       <SetBodyMeta page="invocations"  />
-      <Topbar locale={locale} />
+      <Topbar locale={locale} back />
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <Script src="/js/duas.js" strategy="afterInteractive" />
       <Script src="/js/app.js" strategy="afterInteractive" />

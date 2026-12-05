@@ -139,6 +139,18 @@
     return GREETING_WORDS[lang] || GREETING_WORDS.fr;
   }
 
+  // Salutation sur deux lignes : la formule, puis le prénom (ou l'invitation
+  // à créer un profil) en doré avec un chevron.
+  function setGreeting(el, word, name) {
+    el.textContent = '';
+    [['hg-word', word], ['hg-name', name]].forEach(function (part) {
+      var span = document.createElement('span');
+      span.className = part[0];
+      span.textContent = part[1];
+      el.appendChild(span);
+    });
+  }
+
   function renderGreeting() {
     if (!window.DT) return;
     var textEl = document.getElementById('homeGreetingText');
@@ -151,7 +163,7 @@
     var GREETING_WORD = getGreetingWord();
 
     if (profile && profile.name) {
-      textEl.textContent = GREETING_WORD + ' · ' + profile.name;
+      setGreeting(textEl, GREETING_WORD, profile.name);
       if (dotEl) dotEl.style.background = profile.color || '#C9A84C';
       if (phraseEl) {
         phraseEl.textContent = getDailyGreetingPhrase();
@@ -159,19 +171,12 @@
       }
     } else {
       var createProfileLabel = (window.DT.t ? window.DT.t('greetingCreateProfile') : 'Crée ton profil');
-      textEl.textContent = GREETING_WORD + ' · ' + createProfileLabel;
+      setGreeting(textEl, GREETING_WORD, createProfileLabel);
       if (dotEl) dotEl.style.background = '#C9A84C';
       if (phraseEl) {
         phraseEl.textContent = getNoProfilePhrase();
         phraseEl.classList.add('visible');
       }
-    }
-
-    // Réduit la police si le texte devient trop long pour tenir sur une ligne
-    var btnEl = document.getElementById('homeGreetingBtn');
-    if (btnEl) {
-      if (textEl.textContent.length > 26) btnEl.classList.add('compact-text');
-      else btnEl.classList.remove('compact-text');
     }
   }
 

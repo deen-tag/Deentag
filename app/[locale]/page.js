@@ -24,7 +24,7 @@ export default async function HomePage({ params }) {
       </div>
 
       {/* TOPBAR */}
-      <div className="app-topbar">
+      <div className="app-topbar app-topbar--home">
         <div className="night-stars" id="nightStars"></div>
         <div className="app-topbar-left">
           <LangMenu currentLocale={locale} />
