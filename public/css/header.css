@@ -104,3 +104,32 @@ body.night .app-topbar--page ~ div .index-header .inv-search-toggle.is-open { --
 .app-topbar--home .lang-btn:active, .app-topbar .hd-circle:active, .app-topbar .theme-knob-btn:active { transform: scale(0.92); }
 .app-topbar .theme-knob-btn-inner { width: 30px; height: 30px; }
 .app-topbar .theme-knob-btn-inner svg { width: 19px; height: 19px; }
+
+/* ---------- Jour : encadrés crème et or (au lieu du gris-vert) ---------- */
+body.day #sectionNav .section-chip:not(.active) {
+  background: linear-gradient(180deg, #fffcf3, #f6eed8); border-color: rgba(168,127,44,0.55); color: #6E5215;
+}
+body.day #sectionNav { border-bottom-color: rgba(168,127,44,0.28); }
+body.day .resume-reading-card {
+  background: linear-gradient(180deg, #fffcf3, #f7f0dc); border-color: rgba(168,127,44,0.55);
+  box-shadow: 0 4px 12px rgba(110,78,15,0.10);
+}
+body.day .resume-reading-icon { background: rgba(200,150,45,0.16); color: #8B6914; }
+body.day .resume-reading-label { color: #7A5A14; }
+body.day .resume-reading-arrow { color: #8B6914; }
+
+/* ---------- Jour : lignes ornementales en or dégradé ---------- */
+body.day:not(.kids) .index-ornament-line,
+body.day.page-quran .ornament-row-line {
+  background: linear-gradient(90deg, transparent, #b8902f 35%, #b8902f 65%, transparent);
+}
+body.day:not(.kids) .index-ornament .ornament-star,
+body.day.page-quran .ornament-row .ornament-star { color: #b8862a; }
+body.day:not(.kids) .wheel-rule,
+body.day:not(.kids) .home-nav-grid .cat-card .cat-label::after,
+body.day:not(.kids) .cat-grid--static-pair .cat-card .cat-label::after {
+  background: linear-gradient(90deg, transparent, #b8902f, transparent);
+}
+
+/* ---------- Accueil : la salutation respire au-dessus du bloc prière ---------- */
+.app-topbar--home ~ .index-header .home-greeting-wrap { margin-bottom: 11px; }
