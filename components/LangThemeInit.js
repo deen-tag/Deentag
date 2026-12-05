@@ -9,14 +9,22 @@ import { useEffect } from 'react';
 // (prayer-times.js, home.js, wheel.js...) qui lisent encore cette valeur
 // pour du contenu généré dynamiquement continuent de fonctionner sans
 // modification.
+function safeStorageGet(key) {
+  try { return window.localStorage.getItem(key); } catch { return null; }
+}
+
+function safeStorageSet(key, value) {
+  try { window.localStorage.setItem(key, value); } catch {}
+}
+
 export default function LangThemeInit({ locale }) {
   useEffect(() => {
-    const theme = localStorage.getItem('deentag_theme') || 'day';
-    const kids = localStorage.getItem('deentag_kids') === 'on';
+    const theme = safeStorageGet('deentag_theme') || 'day';
+    const kids = safeStorageGet('deentag_kids') === 'on';
 
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('data-lang', locale);
-    localStorage.setItem('deentag_lang', locale);
+    safeStorageSet('deentag_lang', locale);
     document.cookie = `deentag_locale=${locale}; path=/; max-age=31536000`;
 
     document.body.classList.remove('day', 'night');
