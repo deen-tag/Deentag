@@ -512,11 +512,10 @@ function renderSurahList(surahIds, filter) {
     item.innerHTML = `
       <div class="surah-num">${surah.id}</div>
       <div class="surah-info">
-        <div class="surah-name-ar">${surah.ar}</div>
         <div class="surah-name-fr">${surah.fr}</div>
-        <div class="surah-meta">${typeLabel}</div>
+        <div class="surah-meta">${typeLabel} · ${surah.verses} ${vLabel}</div>
       </div>
-      <div class="surah-versets">${surah.verses}<br>${vLabel}</div>
+      <div class="surah-name-ar">${surah.ar}</div>
     `;
     item.addEventListener('click', () => {
       const startVerse = filter ? 1 : getJuzStartVerse(currentJuz, surah.id);
@@ -1728,11 +1727,10 @@ function renderNavSurahs(surahIds, filter, container, lang) {
     item.innerHTML = `
       <div class="surah-num">${surah.id}</div>
       <div class="surah-info">
-        <div class="surah-name-ar">${surah.ar}</div>
         <div class="surah-name-fr">${surah.fr}</div>
-        <div class="surah-meta">${typeLabel}</div>
+        <div class="surah-meta">${typeLabel} · ${surah.verses} ${vLabel}</div>
       </div>
-      <div class="surah-versets">${surah.verses}<br>${vLabel}</div>
+      <div class="surah-name-ar">${surah.ar}</div>
     `;
     item.onclick = () => openSurah(surah.id, 1);
     container.appendChild(item);

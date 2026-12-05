@@ -1,0 +1,79 @@
+/* ============================================================
+   Pages de détail : liste des sourates, lecture, invocation.
+   Chargé après polish.css. L'espace Enfants (body.kids)
+   n'est jamais touché.
+   ============================================================ */
+body.day:not(.kids) {
+  --dt-or:#a98228; --dt-filet:rgba(169,130,40,.30); --dt-carte:linear-gradient(170deg,#FFFDF8 0%,#F8F2E3 100%);
+  --dt-ombre:0 1px 2px rgba(80,60,20,.06), 0 8px 22px -10px rgba(110,80,20,.28);
+  --dt-arche:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%2040%27%20fill%3D%27none%27%20stroke%3D%27%23a98228%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20stroke-width%3D%271.4%27%20d%3D%27M4%2037H62C80%2037%2078%2019%2097%2017C110%2015%20117%2010%20120%203C123%2010%20130%2015%20143%2017C162%2019%20160%2037%20178%2037H236%27/%3E%3Cpath%20stroke-width%3D%27.7%27%20opacity%3D%27.6%27%20d%3D%27M70%2037C86%2036%2084%2024%20100%2022C111%2021%20117%2017%20120%2012C123%2017%20129%2021%20140%2022C156%2024%20154%2036%20170%2037%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2728%27%20r%3D%272.4%27%20fill%3D%27%23a98228%27%20stroke%3D%27none%27/%3E%3C/svg%3E");
+}
+body.night:not(.kids) {
+  --dt-or:#DDB05C; --dt-filet:rgba(221,176,92,.24); --dt-carte:linear-gradient(170deg,#143A43 0%,#0C262E 100%);
+  --dt-ombre:0 1px 2px rgba(0,0,0,.30), 0 10px 24px -10px rgba(0,0,0,.65);
+  --dt-arche:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%2040%27%20fill%3D%27none%27%20stroke%3D%27%23DDB05C%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20stroke-width%3D%271.4%27%20d%3D%27M4%2037H62C80%2037%2078%2019%2097%2017C110%2015%20117%2010%20120%203C123%2010%20130%2015%20143%2017C162%2019%20160%2037%20178%2037H236%27/%3E%3Cpath%20stroke-width%3D%27.7%27%20opacity%3D%27.6%27%20d%3D%27M70%2037C86%2036%2084%2024%20100%2022C111%2021%20117%2017%20120%2012C123%2017%20129%2021%20140%2022C156%2024%20154%2036%20170%2037%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2728%27%20r%3D%272.4%27%20fill%3D%27%23DDB05C%27%20stroke%3D%27none%27/%3E%3C/svg%3E");
+}
+
+/* ---------- Liste des sourates ---------- */
+body:not(.kids) .surah-item {
+  display:grid; grid-template-columns:46px minmax(0,1fr) auto; column-gap:14px; align-items:center;
+  margin:0 4px 8px; padding:9px 18px 9px 12px; min-height:74px;
+  background:var(--dt-carte); border:1px solid var(--dt-filet); border-radius:16px; box-shadow:var(--dt-ombre);
+}
+body:not(.kids) .surah-info { min-width:0; }
+body:not(.kids) .surah-num {
+  width:46px; height:54px; padding-bottom:4px;
+  border:0; border-radius:0; box-shadow:none;
+  background:url('/images/cadre/cadre.webp') center / contain no-repeat;
+  font-size:12px; font-weight:600;
+}
+body:not(.kids) .surah-name-fr { margin:0; font-size:14px; font-weight:600; letter-spacing:.05em; }
+body:not(.kids) .surah-meta    { margin-top:3px; font-size:13px; }
+body:not(.kids) .surah-name-ar { font-size:25px; line-height:1.4; white-space:nowrap; }
+body:not(.kids) .surah-separator { display:none; }
+body:not(.kids).page-quran .bs-search-input { border:1px solid var(--dt-filet); border-radius:999px; padding:12px 20px; }
+
+/* ---------- Lecture d'une sourate ---------- */
+body:not(.kids) .surah-topbar { border-bottom:1px solid var(--dt-filet); }
+body:not(.kids) .surah-topbar-name-ar { font-size:24px; }
+body:not(.kids) #surahScroll .surah-view-divider { display:none; }
+body:not(.kids) .basmala-block {
+  margin:0 4px 20px; padding:56px 12px 14px; font-size:29px; line-height:1.9;
+  background:var(--dt-arche) center 10px / 250px auto no-repeat;
+  border-bottom:0;
+}
+body:not(.kids) #surahScroll > .verse-block:first-child { margin-top:16px; }
+body:not(.kids) .verse-block,
+body:not(.kids) .verse-block.playing {
+  margin-left:4px; margin-right:4px; margin-bottom:14px; padding:0 18px 16px;
+  background:var(--dt-carte); border:1px solid var(--dt-filet); border-radius:20px; box-shadow:var(--dt-ombre);
+}
+body:not(.kids) .verse-block.playing { border-color:var(--dt-or); box-shadow:0 0 0 1.5px var(--dt-or), var(--dt-ombre); }
+body:not(.kids) .verse-number { margin:0 0 14px; padding:10px 0 8px; border-bottom:1px solid var(--dt-filet); }
+body:not(.kids) .verse-num-badge {
+  width:40px; height:47px; padding-bottom:3px; border:0; border-radius:0; box-shadow:none;
+  background:url('/images/cadre/cadre.webp') center / contain no-repeat;
+  font-size:10px; font-weight:600;
+}
+body:not(.kids) .verse-copy-btn { width:36px; height:36px; border:1px solid var(--dt-filet); }
+body:not(.kids) .verse-arabic { font-size:29px; line-height:2.1; margin-bottom:12px; }
+body:not(.kids) .verse-phonetic { margin-bottom:10px; }
+body:not(.kids) .verse-memorize-btn { margin-top:14px; }
+body:not(.kids) .surah-audio-bar { border-top:1px solid var(--dt-or); border-radius:22px 22px 0 0; box-shadow:0 -8px 20px -8px rgba(0,0,0,.22); }
+
+/* ---------- Fiche d'invocation ---------- */
+body:not(.kids) #duaScroll .accordion.open { border:1px solid var(--dt-filet); border-radius:24px; background:var(--dt-carte); box-shadow:var(--dt-ombre); }
+body:not(.kids) #duaScroll .accordion-header::after { display:none; }
+body:not(.kids) #duaScroll .accordion-header { background:var(--dt-arche) center bottom / 230px auto no-repeat; padding-bottom:48px; border:0; }
+body:not(.kids) #duaScroll .accordion-title { width:100%; text-align:center; line-height:1.6; }
+body:not(.kids) #duaScroll .accordion-inner { display:flex; flex-direction:column; }
+/* L'arabe d'abord, puis la phonétique, puis le sens */
+body:not(.kids) #duaScroll .arabic-block      { order:1; margin:0 0 14px; font-size:30px; line-height:2.1; }
+body:not(.kids) #duaScroll .phonetic-block    { order:2; margin:0 0 12px; background:none; }
+body:not(.kids) #duaScroll .translation-block { order:3; margin:0; padding-top:14px; border-top:1px solid var(--dt-filet); border-radius:0; }
+body:not(.kids) #duaScroll .audio-solo-bar    { order:4; }
+body:not(.kids) #duaScroll .hadith-block      { order:5; border:1px solid var(--dt-filet); border-radius:16px; padding:16px; line-height:1.75; }
+body:not(.kids) #duaScroll .hadith-block::before { display:none; }
+body:not(.kids) #duaScroll .authentic-badge   { opacity:1; border-color:var(--dt-or); color:var(--dt-or); }
+body:not(.kids) #duaScroll .dua-action-bar    { order:6; justify-content:space-evenly; margin-top:16px; }
+body:not(.kids) #duaScroll .dua-action-icon   { width:46px; height:46px; border-radius:50%; border:1px solid var(--dt-filet); opacity:1; }
