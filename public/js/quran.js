@@ -1280,7 +1280,8 @@ function handleNfcParams() {
     if (juzForSurah) {
       setTimeout(() => {
         openJuzSheet(juzForSurah.juz);
-        setTimeout(() => openSurah(surah), 200);
+        const verse = parseInt(params.get('verset')) || undefined;
+        setTimeout(() => openSurah(surah, verse), 200);
       }, 300);
     }
   } else if (juz && juz >= 1 && juz <= 30) {

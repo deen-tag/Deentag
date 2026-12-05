@@ -199,7 +199,7 @@
   var PROFILE_COLORS = ['#C9A84C','#2C4A3E','#4A3728','#3A3060','#5C3A4A'];
 
   var TRANSLATIONS = {
-    fr: { memorized:'Mémorisé',      toMemorize:'Mémoriser', toMemorizeSurah:'Mémoriser la sourate', toMemorizeVerseTitle:'Mémoriser ce verset', profiles:'Profils',    addProfile:'Ajouter un profil', editProfile:'Modifier', deleteProfile:'Supprimer', chooseProfile:'Changer de profil', name:'Prénom', save:'Enregistrer', cancel:'Annuler', progress:'Progression', surasMemorized:'Sourates mémorisées', confirmDelete:'Supprimer ce profil ?', confirmDeleteText:'Toute la progression de {name} — sourates, versets, invocations — sera définitivement perdue.', detail:'Détail', close:'Fermer', activeSince:'Membre depuis', activeProfile:'Profil actif', juzCompleted:'Juz complétés', duasMemorized:'Invocations mémorisées', noDuaMemorized:'Aucune invocation mémorisée', me:'Moi', onboardTitle:'Créez votre profil', onboardText:'Démarrez votre progression personnelle : sourates, invocations, tout ce que vous apprenez sera suivi ici. Comment souhaitez-vous être appelé ?', onboardCta:'Commencer ✓' , thisWeek:'Cette semaine', activeDaysLabel:'jours actifs', itemsLearned:'appris', currentFocus:'En cours', continueLabel:'Continuer', recentActivity:'Activité récente', noRecentActivity:'Vos prochaines mémorisations apparaîtront ici', today:"Aujourd'hui", yesterday:'Hier', surahMemorizedEvent:'Sourate mémorisée', duaMemorizedEvent:'Invocation apprise', activeDayLabel:'jour actif', verseMemorizedEvent:'Verset mémorisé', nextVerse:'Prochain : v.', noSurahMemorized:'Aucune sourate mémorisée', profileSingular:'Profil', greetingCreateProfile:'Créez votre profil' },
+    fr: { memorized:'Mémorisé',      toMemorize:'Mémoriser', toMemorizeSurah:'Mémoriser la sourate', toMemorizeVerseTitle:'Mémoriser ce verset', profiles:'Profils',    addProfile:'Ajouter un profil', editProfile:'Modifier', deleteProfile:'Supprimer', chooseProfile:'Changer de profil', name:'Prénom', save:'Enregistrer', cancel:'Annuler', progress:'Progression', surasMemorized:'Sourates mémorisées', confirmDelete:'Supprimer ce profil ?', confirmDeleteText:'Toute la progression de {name} — sourates, versets, invocations — sera définitivement perdue.', detail:'Détail', close:'Fermer', activeSince:'Membre depuis', activeProfile:'Profil actif', juzCompleted:'Jouz complétés', duasMemorized:'Invocations mémorisées', noDuaMemorized:'Aucune invocation mémorisée', me:'Moi', onboardTitle:'Créez votre profil', onboardText:'Démarrez votre progression personnelle : sourates, invocations, tout ce que vous apprenez sera suivi ici. Comment souhaitez-vous être appelé ?', onboardCta:'Commencer ✓' , thisWeek:'Cette semaine', activeDaysLabel:'jours actifs', itemsLearned:'appris', currentFocus:'En cours', continueLabel:'Continuer', recentActivity:'Activité récente', noRecentActivity:'Vos prochaines mémorisations apparaîtront ici', today:"Aujourd'hui", yesterday:'Hier', surahMemorizedEvent:'Sourate mémorisée', duaMemorizedEvent:'Invocation apprise', activeDayLabel:'jour actif', verseMemorizedEvent:'Verset mémorisé', nextVerse:'Prochain : v.', noSurahMemorized:'Aucune sourate mémorisée', profileSingular:'Profil', greetingCreateProfile:'Créez votre profil' },
     en: { memorized:'Memorized',     toMemorize:'Memorize', toMemorizeSurah:'Memorize surah', toMemorizeVerseTitle:'Memorize this verse', profiles:'Profiles',   addProfile:'Add profile',        editProfile:'Edit',     deleteProfile:'Delete',    chooseProfile:'Switch profile',     name:'Name',   save:'Save',        cancel:'Cancel',  progress:'Progress',     surasMemorized:'Memorized surahs',    confirmDelete:'Delete this profile?', confirmDeleteText:'All progress for {name} — surahs, verses, supplications — will be permanently lost.', detail:'Detail', close:'Close', activeSince:'Member since', activeProfile:'Active profile', juzCompleted:'Completed Juz', duasMemorized:'Memorized supplications', noDuaMemorized:'No supplication memorized yet', me:'Me', onboardTitle:'Create your profile', onboardText:'Start tracking your personal progress: surahs, supplications, and more. What would you like to be called?', onboardCta:'Get started ✓' , thisWeek:'This week', activeDaysLabel:'active days', itemsLearned:'learned', currentFocus:'In progress', continueLabel:'Continue', recentActivity:'Recent activity', noRecentActivity:'Your next milestones will appear here', today:'Today', yesterday:'Yesterday', surahMemorizedEvent:'Surah memorized', duaMemorizedEvent:'Supplication learned', activeDayLabel:'active day', verseMemorizedEvent:'Verse memorized', nextVerse:'Next: v.', noSurahMemorized:'No surah memorized yet', profileSingular:'Profile', greetingCreateProfile:'Create your profile' },
     es: { memorized:'Memorizado',    toMemorize:'Memorizar', toMemorizeSurah:'Memorizar la sura', toMemorizeVerseTitle:'Memorizar este versículo', profiles:'Perfiles',   addProfile:'Añadir perfil',      editProfile:'Editar',   deleteProfile:'Eliminar',  chooseProfile:'Cambiar de perfil',     name:'Nombre', save:'Guardar',     cancel:'Cancelar',progress:'Progreso',     surasMemorized:'Suras memorizadas',   confirmDelete:'¿Eliminar este perfil?', confirmDeleteText:'Todo el progreso de {name} — suras, versículos, súplicas — se perderá permanentemente.',detail:'Detalle',close:'Cerrar',activeSince:'Miembro desde',activeProfile:'Perfil activo',juzCompleted:'Juz completados', duasMemorized:'Invocaciones memorizadas', noDuaMemorized:'Ninguna invocación memorizada', me:'Yo', onboardTitle:'Cree su perfil', onboardText:'Este es su espacio para seguir su progreso personal: suras, súplicas, progreso... ¿Cómo desea que le llamemos?', onboardCta:'Empezar ✓' , thisWeek:'Esta semana', activeDaysLabel:'días activos', itemsLearned:'aprendido', currentFocus:'En curso', continueLabel:'Continuar', recentActivity:'Actividad reciente', noRecentActivity:'Tus próximos hitos aparecerán aquí', today:'Hoy', yesterday:'Ayer', surahMemorizedEvent:'Sura memorizada', duaMemorizedEvent:'Súplica aprendida', activeDayLabel:'día activo', verseMemorizedEvent:'Versículo memorizado', nextVerse:'Sig.: v.', noSurahMemorized:'Ninguna sura memorizada', profileSingular:'Perfil', greetingCreateProfile:'Crea tu perfil' },
     de: { memorized:'Auswendig',     toMemorize:'Auswendig lernen', toMemorizeSurah:'Sure auswendig lernen', toMemorizeVerseTitle:'Diesen Vers auswendig lernen', profiles:'Profile',    addProfile:'Profil hinzufügen',  editProfile:'Bearbeiten',deleteProfile:'Löschen',  chooseProfile:'Profil wechseln',      name:'Name',   save:'Speichern',   cancel:'Abbrechen',progress:'Fortschritt',  surasMemorized:'Gelernte Suren',      confirmDelete:'Profil löschen?', confirmDeleteText:'Der gesamte Fortschritt von {name} — Suren, Verse, Bittgebete — geht endgültig verloren.',       detail:'Detail', close:'Schließen',activeSince:'Mitglied seit',activeProfile:'Aktives Profil',juzCompleted:'Abgeschlossene Juz', duasMemorized:'Gelernte Bittgebete', noDuaMemorized:'Noch kein Bittgebet gelernt', me:'Ich', onboardTitle:'Erstellen Sie Ihr Profil', onboardText:'Dies ist Ihr Bereich, um Ihren persönlichen Fortschritt zu verfolgen: Suren, Bittgebete, Fortschritt... Wie möchten Sie genannt werden?', onboardCta:'Loslegen ✓' , thisWeek:'Diese Woche', activeDaysLabel:'aktive Tage', itemsLearned:'gelernt', currentFocus:'In Arbeit', continueLabel:'Weiter', recentActivity:'Letzte Aktivität', noRecentActivity:'Deine nächsten Meilensteine erscheinen hier', today:'Heute', yesterday:'Gestern', surahMemorizedEvent:'Sure gelernt', duaMemorizedEvent:'Bittgebet gelernt', activeDayLabel:'aktiver Tag', verseMemorizedEvent:'Vers gelernt', nextVerse:'Nächster: V.', noSurahMemorized:'Noch keine Sure gelernt', profileSingular:'Profil', greetingCreateProfile:'Erstelle dein Profil' },
@@ -568,6 +568,54 @@
       .dt-cancel-btn { flex:1;padding:12px;border-radius:12px;border:1.5px solid rgba(var(--gold-rgb),0.2);background:transparent;color:rgba(var(--gold-rgb),0.75);font-family:'Cinzel',serif;font-size:13px;cursor:pointer; }
       .dt-delete-btn { flex:0 0 auto;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(220,80,80,0.3);background:transparent;color:#E05555;font-family:'Cinzel',serif;font-size:12px;cursor:pointer; }
 
+      /* ── Vue profil « écrin » ── */
+      .dt-pro { --ink:#10433F; --soft:#5B665E; --gold-line:#B8953F; --hair:#DDCB98; --gold-ink:#7A5A14; --case:#FCF8EC; --core:radial-gradient(circle at 50% 38%,#1E6A61,#0B312E 80%); --cta:linear-gradient(160deg,#17524C,#0C3431); --cta-edge:#C9A84C; padding:0 22px; }
+      body.night .dt-pro { --ink:#E8C06A; --soft:#B4CCC5; --gold-line:#A97D34; --hair:#46432F; --gold-ink:#E8C06A; --case:#102A33; --core:radial-gradient(circle at 50% 38%,#24626B,#0A252D 80%); --cta:linear-gradient(160deg,#1A5058,#103842); --cta-edge:#E8C06A; }
+      .dtp-hero { position:relative;text-align:center;padding-top:4px; }
+      .dtp-hero-edit { position:absolute;right:-6px;top:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-line);background:transparent;color:var(--gold-ink);display:flex;align-items:center;justify-content:center;cursor:pointer; }
+      .dtp-frame { position:relative;width:132px;height:159px;margin:0 auto; }
+      .dtp-frame-core { position:absolute;inset:0;clip-path:polygon(50% 7%,57% 12%,68% 15.5%,76% 20%,79% 26%,84.5% 30%,84.5% 66%,77% 78%,62% 85%,38% 85%,23% 78%,15.5% 66%,15.5% 30%,21% 26%,24% 20%,32% 15.5%,43% 12%);background:var(--core); }
+      .dtp-frame-core img { position:absolute;left:15%;top:7%;width:70%;height:78%;object-fit:cover; }
+      .dtp-frame-gold { position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
+      .dtp-frame-initial { position:absolute;left:0;right:0;top:48px;font-family:'Cinzel',serif;font-size:42px;font-weight:600;line-height:1.3;color:#F4D57C; }
+      .dtp-hero-name { font-family:'Cinzel',serif;font-size:23px;font-weight:600;letter-spacing:0.06em;color:var(--ink);overflow-wrap:anywhere; }
+      .dtp-hero-sub { font-family:'Spectral',serif;font-style:italic;font-size:15px;color:var(--soft); }
+      .dtp-ecrin { margin-top:16px;padding:4px;border:1px solid var(--gold-line);border-radius:18px;background:var(--case);box-shadow:0 8px 20px rgba(60,45,10,0.12); }
+      .dtp-ecrin-in { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0;border:1px solid var(--hair);border-radius:14px;text-align:center;font-family:'Spectral',serif;color:var(--text); }
+      .dtp-fig { display:flex;flex-direction:column; }
+      .dtp-fig + .dtp-fig { border-left:1px solid var(--hair); }
+      .dtp-fig b { font-family:'Cinzel',serif;font-size:24px;font-weight:600;color:var(--ink); }
+      .dtp-fig span { font-size:14px; }
+      .dtp-fig small { font-size:12px;color:var(--soft); }
+      .dtp-resume { display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;margin-top:14px;padding:10px 20px;border:2px solid var(--cta-edge);border-radius:18px;background:var(--cta);box-shadow:0 8px 18px rgba(0,30,28,0.22);color:#F4D57C;text-decoration:none; }
+      .dtp-resume > span { display:flex;flex-direction:column; }
+      .dtp-resume em { font-family:'Cinzel',serif;font-style:normal;font-size:13px;letter-spacing:0.12em;text-transform:uppercase; }
+      .dtp-resume span span { font-family:'Spectral',serif;font-style:italic;font-size:16px;color:#F5F0E3; }
+      .dt-pro .dt-focus-section { margin:12px 0 0; }
+      .dtp-rows { margin-top:8px; }
+      .dtp-row { display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 4px;background:transparent;border:0;border-top:1px solid var(--hair);font-family:'Spectral',serif;font-size:16px;color:var(--text);text-align:left;cursor:pointer; }
+      .dtp-row:first-child { border-top:0; }
+      .dtp-row-label { flex:1; }
+      .dtp-row-count, .dtp-row .dtp-chev { color:var(--gold-ink); }
+      .dtp-row .dtp-chev { transition:transform 0.3s ease; }
+      .dtp-row.open .dtp-chev { transform:rotate(90deg); }
+      .dt-pro .dt-collapsible { visibility:hidden; }
+      .dt-pro .dt-collapsible.open { visibility:visible;max-height:6000px; }
+      .dt-pro .dt-mem-list { margin:0 0 12px; }
+      .dt-pro .dt-juz-grid { margin:0 0 12px; }
+      .dt-pro .dt-mem-name, .dt-pro .dt-activity-label { font-size:14px; }
+      .dt-pro .dt-mem-sub, .dt-pro .dt-activity-sub, .dt-pro .dt-activity-date { font-size:13px;color:var(--soft); }
+      .dt-pro .dt-activity-empty { margin:0;color:var(--soft); }
+      body.day .dt-standalone-title { color:#10433F; }
+
+      body.day #dtStandaloneSheet { border-top-color:#B8953F; }
+      body.day #dtStandaloneSheet .dt-handle { background:#C9A84C; }
+      body.day #dtStandaloneSheet .dt-mem-item, body.day #dtStandaloneSheet .dt-activity-item { background:#FCF8EC;border-color:#DDCB98; }
+      body.day #dtStandaloneSheet .dt-mem-num, body.day #dtStandaloneSheet .dt-mem-check { background:transparent;border-color:#B8953F; }
+      body.day #dtStandaloneSheet .dt-orn-line { background:linear-gradient(90deg,transparent,#C9A84C,transparent); }
+      body.day #dtStandaloneSheet .dt-orn-star { color:#B8953F; }
+      body.day #dtStandaloneSheet .dt-add-btn { background:transparent;border-color:#B8953F;color:#10433F; }
+
       /* Tabbar avatar */
       #profile-tab-btn .tab-icon { border-radius:0 !important;background:transparent !important;overflow:visible !important; }
 
@@ -747,9 +795,20 @@
     if (!col) return;
     var isOpen = col.classList.contains('open');
     col.classList.toggle('open', !isOpen);
-    if (btn) btn.classList.toggle('open', !isOpen);
+    if (btn) { btn.classList.toggle('open', !isOpen); btn.setAttribute('aria-expanded', String(!isOpen)); }
   }
   window.DT._toggleSection = toggleSection;
+
+  var PROFILE_VIEW = {
+    fr: { surahs:'Sourates', verses:'Versets',   juz:'Jouz', of:'sur {n}',  resume:'Reprendre ma lecture',  verse:'verset' },
+    en: { surahs:'Surahs',   verses:'Verses',    juz:'Juz',  of:'of {n}',   resume:'Resume reading',        verse:'verse' },
+    es: { surahs:'Suras',    verses:'Versículos',juz:'Yuz',  of:'de {n}',   resume:'Continuar mi lectura',  verse:'versículo' },
+    de: { surahs:'Suren',    verses:'Verse',     juz:'Juz',  of:'von {n}',  resume:'Weiterlesen',           verse:'Vers' },
+    it: { surahs:'Sure',     verses:'Versetti',  juz:'Juz',  of:'su {n}',   resume:'Riprendi la lettura',   verse:'versetto' },
+    nl: { surahs:"Soera's",  verses:'Verzen',    juz:'Juz',  of:'van {n}',  resume:'Verder lezen',          verse:'vers' },
+    pt: { surahs:'Suras',    verses:'Versículos',juz:'Juz',  of:'de {n}',   resume:'Retomar a leitura',     verse:'versículo' },
+    tr: { surahs:'Sureler',  verses:'Ayetler',   juz:'Cüz',  of:'/ {n}',    resume:'Okumaya devam et',      verse:'ayet' }
+  };
 
   /* ── Build modal HTML ── */
   function buildModalHTML() {
@@ -795,146 +854,110 @@
 
     var html = '';
 
-    // Header
-    html += '<div class="dt-profile-header">';
     var weekStats = getWeekStats(prog);
     var focus     = getCurrentFocus(prog);
     var activity  = getRecentActivity(prog);
+    var L = PROFILE_VIEW[getLang()] || PROFILE_VIEW.fr;
+    var chevron = '<svg class="dtp-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    var check = '<div class="dt-mem-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>';
+    function rowStart(id, label, count) {
+      return '<button type="button" class="dtp-row" id="dt-btn-'+id+'" aria-expanded="false" onclick="window.DT._toggleSection(\''+id+'\')">'
+        + '<span class="dtp-row-label">'+label+'</span>'
+        + (count === null ? '' : '<span class="dtp-row-count">'+count+'</span>')
+        + chevron + '</button>'
+        + '<div class="dt-collapsible" id="dt-collapse-'+id+'">';
+    }
 
+    html += '<div class="dt-pro">';
+
+    // En-tête : initiale ou photo dans le cadre à lauriers
     if (profile) {
-      var color   = profile.color || PROFILE_COLORS[0];
-      var initial = (profile.name || '?').charAt(0).toUpperCase();
-      html += profile.photo
-        ? '<div style="position:relative;width:56px;height:68px;flex-shrink:0;"><div style="width:56px;height:68px;overflow:hidden;clip-path:path(\''+archClipPath(56,68)+'\');"><img src="'+profile.photo+'" style="width:56px;height:68px;object-fit:cover;"></div>'+archBorderSVG(56,68)+'</div>'
-        : '<div style="flex-shrink:0;">'+domeHTML(initial, color, 56)+'</div>';
-      html += '<div style="flex:1;">';
-      html += '<div class="dt-active-name">'+escapeHtml(profile.name)+'</div>';
+      var initial = escapeHtml((profile.name || '?').charAt(0).toUpperCase());
+      html += '<div class="dtp-hero">';
+      if (profiles.length <= 1) {
+        html += '<button type="button" class="dtp-hero-edit" aria-label="'+t('editProfile')+'" onclick="window.DT.editProfile(\''+profile.id+'\')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>';
+      }
+      html += '<div class="dtp-frame"><div class="dtp-frame-core">'
+        + (profile.photo ? '<img src="'+profile.photo+'" alt="">' : '')
+        + '</div><img class="dtp-frame-gold" src="/images/cadre/cadre.webp" alt="">'
+        + (profile.photo ? '' : '<span class="dtp-frame-initial">'+initial+'</span>')
+        + '</div>';
+      html += '<div class="dtp-hero-name">'+escapeHtml(profile.name)+'</div>';
       if (weekStats.activeDays > 0) {
         var dayLabel = weekStats.activeDays === 1 ? t('activeDayLabel') : t('activeDaysLabel');
-        html += '<div class="dt-active-since">'+t('thisWeek')+' · '+weekStats.activeDays+' '+dayLabel+(weekStats.items > 0 ? ' · '+weekStats.items+' '+t('itemsLearned') : '')+'</div>';
+        html += '<div class="dtp-hero-sub">'+t('thisWeek')+' · '+weekStats.activeDays+' '+dayLabel+'</div>';
       } else if (created) {
-        html += '<div class="dt-active-since">'+t('activeSince')+' '+created+'</div>';
+        html += '<div class="dtp-hero-sub">'+t('activeSince')+' '+created+'</div>';
       }
       html += '</div>';
-      if (profiles.length <= 1) {
-        html += '<button class="dt-edit-btn" title="'+t('editProfile')+' — '+escapeHtml(profile.name)+'" aria-label="'+t('editProfile')+'" onclick="window.DT.editProfile(\''+profile.id+'\')">✎</button>';
-      }
     }
-    html += '</div>';
 
-    // Switch profils : déplacé en bas de la modale (voir fin de fonction) —
-    // c'est une action utilitaire ("changer de profil"), pas une étape du récit
-    // de progression qui doit rester ininterrompu entre le header et l'activité.
+    // Progression : trois chiffres dans un seul écrin
+    var st = window.DT.getStats();
+    function figure(value, label, total) {
+      return '<div class="dtp-fig"><b>'+value+'</b><span>'+label+'</span><small>'+L.of.replace('{n}', total)+'</small></div>';
+    }
+    html += '<div class="dtp-ecrin"><div class="dtp-ecrin-in">'
+      + figure(st.surahs, L.surahs, 114)
+      + figure(st.verses, L.verses, 6236)
+      + figure(juzDone.length, L.juz, 30)
+      + '</div></div>';
 
-    // Ornement
-    html += '<div class="dt-ornament"><div class="dt-orn-line"></div><span class="dt-orn-star">✦</span><div class="dt-orn-line"></div></div>';
+    // Action principale : reprendre la lecture
+    var last = null;
+    try { last = JSON.parse(localStorage.getItem('deentag_last_read')); } catch (e) {}
+    if (last && SURAH_NAMES[last.surahId]) {
+      var verseNo = parseInt(last.verse, 10) || 1;
+      html += '<a class="dtp-resume" href="/'+getLang()+'/quran?sourate='+parseInt(last.surahId, 10)+'&verset='+verseNo+'">'
+        + '<span><em>'+L.resume+'</em><span>'+SURAH_NAMES[last.surahId]+' · '+L.verse+' '+verseNo+'</span></span>' + chevron + '</a>';
+    }
 
-    // Objectif en cours
+    // Mémorisation en cours
     if (focus) {
       html += '<div class="dt-focus-section" onclick="window.location.href=\'/'+getLang()+'/quran?sourate='+focus.id+'\'">';
-      html += '<div class="dt-focus-top"><div class="dt-section-title" style="margin-bottom:0;">'+t('currentFocus')+'</div><div class="dt-focus-cta">'+t('continueLabel')+' <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg></div></div>';
+      html += '<div class="dt-focus-top"><div class="dt-section-title" style="margin-bottom:0;">'+t('currentFocus')+'</div><div class="dt-focus-cta">'+t('continueLabel')+' '+chevron+'</div></div>';
       html += '<div class="dt-focus-name">'+focus.name+'</div>';
       html += '<div class="dt-focus-bar-track"><div class="dt-focus-bar-fill" style="width:'+focus.pct+'%;"></div></div>';
       html += '<div class="dt-focus-sub">'+focus.done+' / '+focus.total+' · '+focus.pct+'%'+(focus.next ? ' · '+t('nextVerse')+' '+focus.next : '')+'</div>';
       html += '</div>';
     }
 
-    // Sourates mémorisées — remonté juste après "en cours" : c'est le contenu
-    // concret que l'utilisateur vient chercher en premier sur son profil.
-    // Ouvert automatiquement s'il y a du contenu, replié sinon (inutile d'étaler un vide).
-    html += '<div class="dt-mem-section">';
-    html += '<div class="dt-section-header" onclick="window.DT._toggleSection(\'mem\')">';
-    html += '<div class="dt-section-title">'+t('surasMemorized')+'</div>';
-    html += '<button class="dt-detail-btn'+(memSurahs.length>0?' open':'')+'" id="dt-btn-mem">'+t('detail')+' <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>';
-    html += '</div>';
-    html += '<div class="dt-collapsible'+(memSurahs.length>0?' open':'')+'" id="dt-collapse-mem"><div class="dt-mem-list">';
-    if (memSurahs.length === 0) {
-      html += '<div style="font-family:Spectral,serif;font-style:italic;font-size:13px;color:rgba(var(--gold-rgb),0.65);text-align:center;padding:16px;">'+t('noSurahMemorized')+'</div>';
-    } else {
-      memSurahs.forEach(function(s, i) {
-        html += '<div class="dt-mem-item" style="animation-delay:'+(i*0.06)+'s">';
-        html += '<div class="dt-mem-num">'+s.id+'</div>';
-        html += '<div style="flex:1;"><div class="dt-mem-name">'+(SURAH_NAMES[s.id]||'Sourate '+s.id)+'</div><div class="dt-mem-sub">'+s.date+'</div></div>';
-        html += '<div class="dt-mem-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>';
-        html += '</div>';
-      });
-    }
-    html += '</div></div></div>';
+    html += '<div class="dtp-rows">';
 
-    // Invocations mémorisées — même logique, juste après les sourates
-    html += '<div class="dt-mem-section">';
-    html += '<div class="dt-section-header" onclick="window.DT._toggleSection(\'duas\')">';
-    html += '<div style="display:flex;align-items:center;gap:8px;"><div class="dt-section-title">'+t('duasMemorized')+'</div><div class="dt-section-count">'+memDuas.length+'</div></div>';
-    html += '<button class="dt-detail-btn'+(memDuas.length>0?' open':'')+'" id="dt-btn-duas">'+t('detail')+' <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>';
-    html += '</div>';
-    html += '<div class="dt-collapsible'+(memDuas.length>0?' open':'')+'" id="dt-collapse-duas"><div class="dt-mem-list">';
-    if (memDuas.length === 0) {
-      html += '<div style="font-family:Spectral,serif;font-style:italic;font-size:13px;color:rgba(var(--gold-rgb),0.65);text-align:center;padding:16px;">'+t('noDuaMemorized')+'</div>';
-    } else {
-      memDuas.forEach(function(d, i) {
-        html += '<div class="dt-mem-item" style="animation-delay:'+(i*0.06)+'s">';
-        html += '<div class="dt-mem-num">✦</div>';
-        html += '<div style="flex:1;"><div class="dt-mem-name">'+d.label+'</div><div class="dt-mem-sub">'+d.date+'</div></div>';
-        html += '<div class="dt-mem-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>';
-        html += '</div>';
-      });
-    }
-    html += '</div></div></div>';
-
-    // Ornement
-    html += '<div class="dt-ornament"><div class="dt-orn-line"></div><span class="dt-orn-star">✦</span><div class="dt-orn-line"></div></div>';
-
-    // Stats (vue d'ensemble, plus abstraite — après le détail concret ci-dessus)
-    html += '<div class="dt-stats-section">';
-    html += '<div class="dt-section-title">'+t('progress')+'</div>';
-    html += '<div class="dt-stats-row">';
-    html += '<div class="dt-stat-counter"><div class="dt-ring-wrap"><svg width="40" height="40" viewBox="0 0 80 80"><circle class="dt-ring-track" cx="40" cy="40" r="35"/><circle class="dt-ring-prog dt-ring-s" id="dt-ring-s" cx="40" cy="40" r="35"/></svg><div class="dt-ring-inner"><div class="dt-ring-pct" id="dt-pct-s">0<span style="font-size:10px;">%</span></div></div></div><div class="dt-stat-label">'+t('surasMemorized').split(' ')[0]+'</div><div class="dt-stat-detail" id="dt-det-s">0 / 114</div></div>';
-    html += '<div class="dt-stat-counter"><div class="dt-ring-wrap"><svg width="40" height="40" viewBox="0 0 80 80"><circle class="dt-ring-track" cx="40" cy="40" r="35"/><circle class="dt-ring-prog dt-ring-v" id="dt-ring-v" cx="40" cy="40" r="35"/></svg><div class="dt-ring-inner"><div class="dt-ring-pct" id="dt-pct-v">0<span style="font-size:10px;">%</span></div></div></div><div class="dt-stat-label">Versets</div><div class="dt-stat-detail" id="dt-det-v">0 / 6236</div></div>';
-    html += '<div class="dt-stat-counter"><div class="dt-ring-wrap"><svg width="40" height="40" viewBox="0 0 80 80"><circle class="dt-ring-track" cx="40" cy="40" r="35"/><circle class="dt-ring-prog dt-ring-j" id="dt-ring-j" cx="40" cy="40" r="35"/></svg><div class="dt-ring-inner"><div class="dt-ring-pct" id="dt-pct-j">0<span style="font-size:10px;">%</span></div></div></div><div class="dt-stat-label">Juz</div><div class="dt-stat-detail" id="dt-det-j">0 / 30</div></div>';
+    // Sourates mémorisées
+    html += rowStart('mem', t('surasMemorized'), memSurahs.length) + '<div class="dt-mem-list">';
+    if (!memSurahs.length) html += '<div class="dt-activity-empty">'+t('noSurahMemorized')+'</div>';
+    memSurahs.forEach(function(s) {
+      html += '<div class="dt-mem-item"><div class="dt-mem-num">'+s.id+'</div><div style="flex:1;"><div class="dt-mem-name">'+(SURAH_NAMES[s.id]||'Sourate '+s.id)+'</div><div class="dt-mem-sub">'+s.date+'</div></div>'+check+'</div>';
+    });
     html += '</div></div>';
 
-    // Ornement
-    html += '<div class="dt-ornament"><div class="dt-orn-line"></div><span class="dt-orn-star">✦</span><div class="dt-orn-line"></div></div>';
+    // Invocations mémorisées
+    html += rowStart('duas', t('duasMemorized'), memDuas.length) + '<div class="dt-mem-list">';
+    if (!memDuas.length) html += '<div class="dt-activity-empty">'+t('noDuaMemorized')+'</div>';
+    memDuas.forEach(function(d) {
+      html += '<div class="dt-mem-item"><div class="dt-mem-num">✦</div><div style="flex:1;"><div class="dt-mem-name">'+d.label+'</div><div class="dt-mem-sub">'+d.date+'</div></div>'+check+'</div>';
+    });
+    html += '</div></div>';
 
     // Activité récente
-    html += '<div class="dt-activity-section">';
-    html += '<div class="dt-section-title">'+t('recentActivity')+'</div>';
-    if (activity.length === 0) {
-      html += '<div class="dt-activity-empty">'+t('noRecentActivity')+'</div>';
-    } else {
-      html += '<div class="dt-activity-list">';
-      activity.forEach(function(ev) {
-        var icon = ev.kind === 'surah'
-          ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
-          : ev.kind === 'verse'
-          ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'
-          : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-        var evLabel = ev.kind === 'surah' ? t('surahMemorizedEvent') : ev.kind === 'verse' ? t('verseMemorizedEvent') : t('duaMemorizedEvent');
-        html += '<div class="dt-activity-item">';
-        html += '<div class="dt-activity-icon">'+icon+'</div>';
-        html += '<div style="flex:1;"><div class="dt-activity-label">'+ev.label+'</div><div class="dt-activity-sub">'+evLabel+'</div></div>';
-        html += '<div class="dt-activity-date">'+relativeDayLabel(ev.date)+'</div>';
-        html += '</div>';
-      });
-      html += '</div>';
-    }
-    html += '</div>';
+    html += rowStart('act', t('recentActivity'), null) + '<div class="dt-mem-list">';
+    if (!activity.length) html += '<div class="dt-activity-empty">'+t('noRecentActivity')+'</div>';
+    activity.forEach(function(ev) {
+      var evLabel = ev.kind === 'surah' ? t('surahMemorizedEvent') : ev.kind === 'verse' ? t('verseMemorizedEvent') : t('duaMemorizedEvent');
+      html += '<div class="dt-activity-item"><div style="flex:1;"><div class="dt-activity-label">'+ev.label+'</div><div class="dt-activity-sub">'+evLabel+'</div></div><div class="dt-activity-date">'+relativeDayLabel(ev.date)+'</div></div>';
+    });
+    html += '</div></div>';
 
-    // Ornement (sépare "activité" de "juz complétés")
-    html += '<div class="dt-ornament"><div class="dt-orn-line"></div><span class="dt-orn-star">✦</span><div class="dt-orn-line"></div></div>';
-
-    // Juz complétés (repliable) — en dernier : grille la plus longue, la moins consultée au quotidien
-    html += '<div class="dt-juz-section">';
-    html += '<div class="dt-section-header" onclick="window.DT._toggleSection(\'juz\')">';
-    html += '<div class="dt-section-title">'+t('juzCompleted')+'</div>';
-    html += '<button class="dt-detail-btn" id="dt-btn-juz">'+t('detail')+' <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>';
-    html += '</div>';
-    html += '<div class="dt-collapsible" id="dt-collapse-juz"><div class="dt-juz-grid">';
+    // Jouz complétés
+    html += rowStart('juz', t('juzCompleted'), juzDone.length) + '<div class="dt-juz-grid">';
     for (var i = 1; i <= 30; i++) {
       var cls = juzDone.indexOf(i) > -1 ? ' done' : juzPartial.indexOf(i) > -1 ? ' partial' : '';
       html += '<div class="dt-juz-item'+cls+'">'+i+'</div>';
     }
-    html += '</div></div></div>';
+    html += '</div></div>';
+
+    html += '</div></div>';
 
     // Ornement (sépare le récit de progression de la zone utilitaire ci-dessous)
     html += '<div class="dt-ornament"><div class="dt-orn-line"></div><span class="dt-orn-star">✦</span><div class="dt-orn-line"></div></div>';
@@ -1035,14 +1058,6 @@
       sheet._swipeInit = true;
     }
 
-    // Animer les rings
-    var stats    = window.DT.getStats();
-    var activeP  = getActiveProfile();
-    var prog2    = activeP ? loadProgress(activeP.id) : {};
-    var juzDoneCount = calcJuzProgress(prog2).done.length;
-    setTimeout(function(){ animateRing('dt-ring-s','dt-pct-s','dt-det-s', stats.surahs, 114, 'surahs'); }, 200);
-    setTimeout(function(){ animateRing('dt-ring-v','dt-pct-v','dt-det-v', stats.verses, 6236, 'verses'); }, 400);
-    setTimeout(function(){ animateRing('dt-ring-j','dt-pct-j','dt-det-j', juzDoneCount, 30, 'juz'); }, 600);
   }
 
   function closeProfileModal() {
