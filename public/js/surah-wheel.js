@@ -36,16 +36,11 @@
     return side + '<g transform="translate(200 0) scale(-1 1)">' + side + '</g>';
   }
 
+  /* Médaillon : une seule image (cadre doré, intérieur vert), commune aux 7 médaillons.
+     L'anneau de mémorisation reste un petit tracé SVG, masqué tant qu'il n'est pas utilisé. */
   var MEDAL =
-    '<svg class="sw-frame" viewBox="0 0 200 244" aria-hidden="true">' +
-      '<defs><linearGradient id="swGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A8"/><stop offset=".35" stop-color="#C9993B"/><stop offset=".6" stop-color="#F6DC8E"/><stop offset="1" stop-color="#94691F"/></linearGradient>' +
-      '<radialGradient id="swGreen" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#3C8C66"/><stop offset=".55" stop-color="#1D5A43"/><stop offset="1" stop-color="#0B3127"/></radialGradient></defs>' +
-      '<path class="sw-fill" d="' + ARCH + '"/>' +
-      '<path class="sw-gold" d="' + ARCH + '"/>' +
-      '<path class="sw-gold sw-gold--in" d="' + ARCH + '" transform="translate(100 122) scale(.9) translate(-100 -122)"/>' +
-      '<path class="sw-progress" d="' + ARCH + '" pathLength="100" transform="translate(100 122) scale(.9) translate(-100 -122)"/>' +
-      laurel() +
-    '</svg>';
+    '<img class="sw-frame" src="/images/surah/medal.webp" alt="" draggable="false" decoding="async">' +
+    '<svg class="sw-ring" viewBox="0 0 200 244" aria-hidden="true"><path class="sw-progress" d="' + ARCH + '" pathLength="100" transform="translate(100 122) scale(.9) translate(-100 -122)"/></svg>';
 
   /* Libellés : [fr, en, es, de, it, nl, pt, tr] */
   var CODES = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt', 'tr'];
@@ -214,7 +209,7 @@
       if (!width) return;
       var vh = window.innerHeight;
       var medalW = Math.round(Math.max(104, Math.min(200, width * 0.46, (vh - 430) * 0.62)));
-      var medalH = Math.round(medalW * 1.22);
+      var medalH = Math.round(medalW * 1.257);
       var height = Math.round(medalH * 1.22);
       rx = Math.min(width * 0.5, 230);
       ry = medalH * 0.13;

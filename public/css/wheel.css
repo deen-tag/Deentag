@@ -569,3 +569,15 @@ body .sw-round.is-on { background: #0F4A44; color: #F6E3A8; border-color: #C9A84
 /* Pied : respire et se colle vers le bas */
 .sw-footer { margin-top: 22px; padding-top: 6px; }
 .sw-membar { height: 6px; }
+
+/* ===== maj13 : médaillon en image unique (cadre doré, intérieur vert) ===== */
+.sw-frame { object-fit: fill; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.sw-ring { display: none; }
+/* Ombre : seulement sur le médaillon de devant (plus fluide pendant la rotation) */
+.sw-medal, body.night .sw-medal { filter: none; }
+.item.is-front .sw-medal { filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.28)); }
+body.night .item.is-front .sw-medal { filter: drop-shadow(0 0 14px rgba(232, 188, 104, 0.28)) drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5)); }
+/* Nom arabe et numéro, posés sur le vert de l'image */
+.sw-ar { left: 17%; right: 17%; top: 22%; height: 40%; font-size: calc(var(--medal-w, 160px) * 0.2); }
+.sw-ar.is-long { font-size: calc(var(--medal-w, 160px) * 0.15); }
+.sw-num { top: 66%; }
