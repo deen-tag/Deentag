@@ -540,3 +540,32 @@ body.night .sw-chip:not(.is-on) {
 }
 .sw-resume { border-width: 1px; font-style: italic; }
 .sw-chip.is-on { background: #0F4A44; color: #F6E3A8; border-color: #C9A84C; }
+
+/* ===== maj12 : équilibre de l'écran, boutons crème et doré, médaillons plus lisibles ===== */
+body:not(.kids) .sw-search .bs-search-input,
+body:not(.kids).page-quran .bs-search-input { padding-left: 46px !important; }
+
+/* « Reprendre » plus discret, filtres plus fins : la roue remonte */
+.sw-resume { min-height: 34px; margin-bottom: 4px; font-size: 13.5px; border-radius: 12px; }
+.sw-chip { height: 34px; font-size: 13px; }
+.sw-chips { padding-bottom: 0; }
+.sw-stage { margin-top: 0; }
+
+/* Numéro plus grand */
+.sw-num { padding: 2px 10px; font-size: calc(var(--medal-w, 160px) * 0.105); min-width: 2.4em; }
+
+/* Nom et infos */
+.sw .wheel-sub { font-size: 15px; color: var(--text); opacity: 0.8; }
+
+/* Boutons ronds : crème et doré */
+body.day .sw-round {
+  background-color: #FFFBF0; background-image: linear-gradient(#FFFDF6, #F8F0DC);
+  border-color: rgba(176, 134, 40, 0.6); color: #0F4A44;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 6px rgba(120, 90, 20, 0.14);
+}
+body.night .sw-round { background: rgba(10, 42, 48, 0.75); border-color: rgba(232, 188, 104, 0.55); color: #F6E3A8; }
+body .sw-round.is-on { background: #0F4A44; color: #F6E3A8; border-color: #C9A84C; }
+
+/* Pied : respire et se colle vers le bas */
+.sw-footer { margin-top: 22px; padding-top: 6px; }
+.sw-membar { height: 6px; }
