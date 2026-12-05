@@ -403,7 +403,7 @@ function renderResumeCard() {
   }
   const lang   = getLang();
   const detail = document.getElementById('resumeReadingDetail');
-  const verseWord = (VERSE_LABEL[lang] || 'verset').toLowerCase();
+  const verseWord = lang === 'fr' ? 'verset' : (VERSE_LABEL[lang] || 'verse').toLowerCase();
   detail.textContent = `${surah.fr} \u00b7 ${verseWord} ${data.verse}`;
   card.style.display = 'flex';
 }

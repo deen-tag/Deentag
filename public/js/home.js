@@ -82,7 +82,7 @@
   // la progression : sourates/versets/invocations mémorisés), pas vers
   // du nouveau contenu à apprendre.
   var GREETING_PHRASES = {
-    fr: ['Jette un œil à tes sourates mémorisées', 'Jette un œil à tes invocations mémorisées', 'Regarde ce que tu as déjà mémorisé', 'Vois où tu en es dans ton parcours', 'Un coup d\'œil sur ta progression ?', 'Regarde le chemin parcouru jusqu\'ici'],
+    fr: ['Jetez un œil à vos sourates mémorisées', 'Jetez un œil à vos invocations mémorisées', 'Regardez ce que vous avez déjà mémorisé', 'Voyez où vous en êtes dans votre parcours', 'Un coup d\'œil sur votre progression ?', 'Regarde le chemin parcouru jusqu\'ici'],
     en: ['Check out your memorized surahs', 'Check out your memorized supplications', 'See what you\'ve already memorized', 'See where you are in your journey', 'A quick look at your progress?', 'Look back at how far you\'ve come'],
     es: ['Echa un vistazo a tus suras memorizadas', 'Echa un vistazo a tus súplicas memorizadas', 'Mira lo que ya has memorizado', 'Mira en qué punto estás de tu camino', '¿Un vistazo a tu progreso?', 'Mira el camino recorrido hasta ahora'],
     de: ['Wirf einen Blick auf deine gelernten Suren', 'Wirf einen Blick auf deine gelernten Bittgebete', 'Sieh dir an, was du schon gelernt hast', 'Sieh, wo du auf deinem Weg stehst', 'Ein Blick auf deinen Fortschritt?', 'Schau zurück, wie weit du gekommen bist'],
@@ -108,7 +108,7 @@
   }
 
   var NO_PROFILE_PHRASE = {
-    fr: 'Un espace pour suivre tout ce que tu mémorises',
+    fr: 'Un espace pour suivre tout ce que vous mémorisez',
     en: 'A space to track everything you memorize',
     es: 'Un espacio para seguir todo lo que memorizas',
     de: 'Ein Ort, um alles zu verfolgen, was du auswendig lernst',
@@ -170,7 +170,7 @@
         phraseEl.classList.add('visible');
       }
     } else {
-      var createProfileLabel = (window.DT.t ? window.DT.t('greetingCreateProfile') : 'Crée ton profil');
+      var createProfileLabel = (window.DT.t ? window.DT.t('greetingCreateProfile') : 'Créez votre profil');
       setGreeting(textEl, GREETING_WORD, createProfileLabel);
       if (dotEl) dotEl.style.background = '#C9A84C';
       if (phraseEl) {
