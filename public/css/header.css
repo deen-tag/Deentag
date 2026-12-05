@@ -133,3 +133,29 @@ body.day:not(.kids) .cat-grid--static-pair .cat-card .cat-label::after {
 
 /* ---------- Accueil : la salutation respire au-dessus du bloc prière ---------- */
 .app-topbar--home ~ .index-header .home-greeting-wrap { margin-bottom: 11px; }
+
+/* ---------- Panneaux (Profil, listes, lecture) : ✕ et boutons voisins en "Joyau" ---------- */
+body:not(.kids) .dua-topbar .theme-knob-btn,
+body:not(.kids) #dtStandaloneClose.theme-knob-btn {
+  --core: #fbf4e2; --filet: rgba(168,127,44,0.45);
+  width: 44px; height: 44px; box-sizing: border-box; padding: 0; flex: 0 0 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 3.5px solid transparent;
+  background:
+    linear-gradient(var(--core), var(--core)) padding-box,
+    linear-gradient(135deg, #fbe9a6 0%, #b8862a 30%, #f4d57c 55%, #80580f 80%, #ddb650 100%) border-box;
+  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 3px 8px rgba(90,62,10,0.35);
+  color: #7A5A14;
+}
+body.night:not(.kids) .dua-topbar .theme-knob-btn,
+body.night:not(.kids) #dtStandaloneClose.theme-knob-btn {
+  --core: #0c2f38; --filet: rgba(232,192,106,0.4);
+  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 4px 10px rgba(0,0,0,0.5);
+  color: #F4D57C;
+}
+body:not(.kids) .dua-topbar .theme-knob-btn .theme-knob-btn-inner,
+body:not(.kids) #dtStandaloneClose .theme-knob-btn-inner {
+  width: 30px; height: 30px; background: transparent; box-shadow: none;
+}
+body:not(.kids) .dua-topbar .theme-knob-btn .theme-knob-btn-inner > svg:not(.tt-sun):not(.tt-moon),
+body:not(.kids) #dtStandaloneClose .theme-knob-btn-inner > svg { width: 17px; height: 17px; color: inherit; }
