@@ -496,3 +496,47 @@ body.night .sw-frame { --sw-metal: #E8BC68; --sw-leaf: #55744A; }
   .sw-actions { margin-top: 4px; }
   .sw-resume { min-height: 36px; }
 }
+
+/* ===== Roue des sourates : finitions (retrait Jouz / Mecquoises / Médinoises, fondu, loupe dorée) ===== */
+/* Filtres et rangée Jouz retirés : le code reste, seul l'affichage change */
+.sw-chip[data-key="mec"], .sw-chip[data-key="med"],
+.sw-juzhead, .sw-juz { display: none !important; }
+
+/* Fondu sur les bords : plus de coupure verticale dure */
+.sw-stage {
+  margin-top: -6px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+
+/* Loupe dorée à la place de l'émoji, dans toutes les recherches de sourates */
+body .bs-search-input, body .page-quran .bs-search-input, body .sw-search .bs-search-input {
+  padding-left: 46px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8892B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 16px center; background-size: 20px;
+}
+
+/* Recherche, « Reprendre » et filtres : crème et doré, comme les cartes de l'accueil */
+body.day .sw-search .bs-search-input,
+body.day .sw-resume,
+body.day .sw-chip:not(.is-on) {
+  background-color: #FFFBF0;
+  background-image: linear-gradient(#FFFDF6, #F8F0DC);
+  border-color: rgba(176, 134, 40, 0.5);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 6px rgba(120, 90, 20, 0.12);
+}
+body.day .sw-search .bs-search-input {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8892B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E"),
+    linear-gradient(#FFFDF6, #F8F0DC);
+  background-repeat: no-repeat, no-repeat; background-position: 16px center, 0 0; background-size: 20px, 100% 100%;
+}
+body.night .sw-search .bs-search-input,
+body.night .sw-resume,
+body.night .sw-chip:not(.is-on) {
+  background-color: rgba(10, 42, 48, 0.75);
+  border-color: rgba(232, 188, 104, 0.45);
+  box-shadow: 0 1px 0 rgba(255, 235, 170, 0.08) inset;
+}
+.sw-resume { border-width: 1px; font-style: italic; }
+.sw-chip.is-on { background: #0F4A44; color: #F6E3A8; border-color: #C9A84C; }

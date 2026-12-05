@@ -1635,7 +1635,7 @@ function renderNavList(type, lang) {
     // Liste des 114 sourates (repli si la roue n'est pas chargée)
     const searchWrap = document.createElement('div');
     searchWrap.className = 'bs-search-wrap';
-    searchWrap.innerHTML = `<input type="text" class="bs-search-input" id="navSearch" placeholder="🔍 ${SELECT_LABEL[lang] || 'Select'}...">`;
+    searchWrap.innerHTML = `<input type="text" class="bs-search-input" id="navSearch" placeholder="${SELECT_LABEL[lang] || 'Select'}...">`;
     list.appendChild(searchWrap);
 
     const surahList = document.createElement('div');

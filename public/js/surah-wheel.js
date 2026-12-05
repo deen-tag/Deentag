@@ -106,7 +106,7 @@
     var input = el('input', 'bs-search-input', searchWrap);
     input.type = 'text';
     input.id = 'navSearch';
-    input.placeholder = '🔍 ' + opts.placeholder + '...';
+    input.placeholder = opts.placeholder + '...';
     input.autocomplete = 'off';
     var results = el('div', 'sw-results', searchWrap);
 
@@ -215,7 +215,7 @@
       var vh = window.innerHeight;
       var medalW = Math.round(Math.max(104, Math.min(184, width * 0.42, (vh - 520) * 0.62)));
       var medalH = Math.round(medalW * 1.22);
-      var height = Math.round(medalH * 1.28);
+      var height = Math.round(medalH * 1.22);
       rx = Math.min(width * 0.42, 200);
       ry = medalH * 0.13;
       cy = height / 2;
