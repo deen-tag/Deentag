@@ -1,5 +1,5 @@
 /* ============================================================
-   En-têtes : accueil (marque) et pages intérieures Coran / Invocations
+   En-têtes : accueil (marque) et pages intérieures
    ============================================================ */
 
 .app-topbar--home, .app-topbar--page { --hd-line: rgba(168,127,44,0.55); --hd-ink: #7A5A14; --hd-fill: rgba(255,250,236,0.6); }
@@ -53,26 +53,24 @@ body.night .app-topbar--home .theme-knob-btn-inner, body.night .app-topbar--page
 body.night .hg-name { color: #E8C06A; }
 .hg-name::after { content: ' ›'; }
 
-/* ---------- Coran / Invocations : retour · titre · actions sur une ligne ---------- */
-.app-topbar.app-topbar--page, html.is-app .app-topbar.app-topbar--page { height: 60px; padding: 0 14px; pointer-events: none; }
+/* ---------- Pages intérieures : recherche · logo · thème, titre dessous ---------- */
+.app-topbar.app-topbar--page, html.is-app .app-topbar.app-topbar--page { height: 58px; padding: 0 14px; pointer-events: none; }
 .app-topbar--page > * { pointer-events: auto; }
-.app-topbar--page ~ div .index-header, html.is-app .app-topbar--page ~ div .index-header { margin-top: -60px; padding: 0 0 4px; }
+.app-topbar--page > .app-topbar-center { pointer-events: none; }
+.app-topbar--page .app-topbar-logo, html.is-app .app-topbar--page .app-topbar-logo { width: 48px; height: 48px; }
+.app-topbar--page ~ div .index-header, html.is-app .app-topbar--page ~ div .index-header { padding: 0 0 4px; }
 .app-topbar--page ~ div .index-brand { display: none; }
 .app-topbar--page ~ div .index-header .section-title,
 html.is-app .app-topbar--page ~ div .index-header .section-title {
-  order: 0; box-sizing: border-box; width: 100%; height: 60px; margin: 0; padding: 0 62px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: clamp(18px, 5.8vw, 23px); line-height: 1.15; color: #7A5A14;
+  order: 0; margin: 0; padding: 0 20px;
+  font-size: 20px; font-style: normal !important; line-height: 1.2; color: #7A5A14;
 }
 body.night .app-topbar--page ~ div .index-header .section-title { color: #E8C06A; }
 .app-topbar--page ~ div .index-ornament,
 html.is-app .app-topbar--page ~ div .index-ornament { display: flex; order: 1; max-width: 340px; margin: 0 auto; }
 
-/* Invocations : la loupe à côté du thème */
-.app-topbar--page ~ div .index-header:has(.inv-search-toggle) .section-title { padding: 0 102px; font-size: clamp(17px, 5.4vw, 23px); }
-.app-topbar--page ~ div .inv-search-toggle {
-  top: 10px; bottom: auto; right: 62px; width: 40px; height: 40px; z-index: 201;
-}
+/* Invocations : la loupe remonte dans la barre, à gauche */
+.app-topbar--page ~ div .inv-search-toggle { top: -51px; bottom: auto; left: 14px; right: auto; width: 44px; height: 44px; z-index: 201; }
 
 /* Onglet actif bien visible ; titre "Quotidien" non répété sous les onglets */
 body #sectionNav .section-chip.active { background: #E8C06A; border-color: #E8C06A; color: #0C2B33; }
@@ -80,9 +78,29 @@ body #sectionNav .section-chip.active { background: #E8C06A; border-color: #E8C0
 #catPager > .cat-section:first-child > .cat-section-sub { margin-top: 12px; }
 .app-topbar--home .lang-caret { display: none; }
 .app-topbar--page ~ div .index-header .section-title { font-style: normal !important; }
-.app-topbar--page ~ div .inv-search-toggle:not(.is-open) {
-  border: 1px solid rgba(168,127,44,0.55); background: rgba(255,250,236,0.6); color: #7A5A14;
+
+/* ---------- Boutons "Joyau" : monture d'or, cœur émaillé, filet intérieur ---------- */
+.app-topbar--home .lang-btn, .app-topbar .hd-circle,
+.app-topbar--home .theme-knob-btn, .app-topbar--page .theme-knob-btn,
+.app-topbar--page ~ div .index-header .inv-search-toggle {
+  --core: #fbf4e2; --filet: rgba(168,127,44,0.45);
+  width: 44px; height: 44px; border: 3.5px solid transparent;
+  background:
+    linear-gradient(var(--core), var(--core)) padding-box,
+    linear-gradient(135deg, #fbe9a6 0%, #b8862a 30%, #f4d57c 55%, #80580f 80%, #ddb650 100%) border-box;
+  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 3px 8px rgba(90,62,10,0.35);
+  color: #7A5A14;
 }
-body.night .app-topbar--page ~ div .inv-search-toggle:not(.is-open) {
-  border-color: rgba(221,176,92,0.5); background: rgba(15,52,61,0.75); color: #E8C06A;
+body.night .app-topbar--home .lang-btn, body.night .app-topbar .hd-circle,
+body.night .app-topbar--home .theme-knob-btn, body.night .app-topbar--page .theme-knob-btn,
+body.night .app-topbar--page ~ div .index-header .inv-search-toggle {
+  --core: #0c2f38; --filet: rgba(232,192,106,0.4);
+  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 4px 10px rgba(0,0,0,0.5);
+  color: #F4D57C;
 }
+.app-topbar--page ~ div .index-header .inv-search-toggle.is-open,
+body.night .app-topbar--page ~ div .index-header .inv-search-toggle.is-open { --core: #E8C06A; color: #0C2B33; }
+.app-topbar--home .lang-btn { font-weight: 700; }
+.app-topbar--home .lang-btn:active, .app-topbar .hd-circle:active, .app-topbar .theme-knob-btn:active { transform: scale(0.92); }
+.app-topbar .theme-knob-btn-inner { width: 30px; height: 30px; }
+.app-topbar .theme-knob-btn-inner svg { width: 19px; height: 19px; }

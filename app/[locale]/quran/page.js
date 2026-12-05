@@ -21,7 +21,7 @@ export default async function QuranPage({ params }) {
   return (
     <>
       <SetBodyMeta page="quran" extraClass="page-quran" />
-      <Topbar locale={locale} back />
+      <Topbar locale={locale} quranSearch />
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <Script src="/js/quran.js" strategy="afterInteractive" />
       <Script src="/js/home-flip.js" strategy="afterInteractive" />
