@@ -24,19 +24,19 @@ const JUZ_DATA = [
   { juz:2,  ar:'٢',  sourahs:[2],              range:'Al-Baqara 142 → 252' },
   { juz:3,  ar:'٣',  sourahs:[2,3],            range:'Al-Baqara 253 → Al-Imran 92' },
   { juz:4,  ar:'٤',  sourahs:[3,4],            range:'Al-Imran 93 → An-Nisa 23' },
-  { juz:5,  ar:'٥',  sourahs:[4,5],            range:'An-Nisa 24 → Al-Maida 81' },
-  { juz:6,  ar:'٦',  sourahs:[4,5,6],          range:'Al-Maida 82 → Al-Anam 110' },
-  { juz:7,  ar:'٧',  sourahs:[5,6,7],          range:'Al-Anam 111 → Al-Araf 87' },
-  { juz:8,  ar:'٨',  sourahs:[7,8,9],          range:'Al-Araf 88 → Al-Anfal 40' },
-  { juz:9,  ar:'٩',  sourahs:[8,9],            range:'Al-Anfal 41 → At-Tawba 92' },
-  { juz:10, ar:'١٠', sourahs:[9,10,11],        range:'At-Tawba 93 → Hud 5' },
-  { juz:11, ar:'١١', sourahs:[11,12],          range:'Hud 6 → Yusuf 52' },
-  { juz:12, ar:'١٢', sourahs:[12,13,14],       range:'Yusuf 53 → Ibrahim 52' },
-  { juz:13, ar:'١٣', sourahs:[15,16],          range:'Al-Hijr 1 → An-Nahl 128' },
-  { juz:14, ar:'١٤', sourahs:[17,18],          range:'Al-Isra 1 → Al-Kahf 74' },
-  { juz:15, ar:'١٥', sourahs:[18,19,20],       range:'Al-Kahf 75 → Ta-Ha 135' },
-  { juz:16, ar:'١٦', sourahs:[21,22],          range:'Al-Anbiya 1 → Al-Hajj 78' },
-  { juz:17, ar:'١٧', sourahs:[21,22,23,24],    range:'Al-Hajj 1 → Al-Muminun 118' },
+  { juz:5,  ar:'٥',  sourahs:[4],               range:'An-Nisa 24 → 147' },
+  { juz:6,  ar:'٦',  sourahs:[4,5],             range:'An-Nisa 148 → Al-Maida 81' },
+  { juz:7,  ar:'٧',  sourahs:[5,6],             range:'Al-Maida 82 → Al-Anam 110' },
+  { juz:8,  ar:'٨',  sourahs:[6,7],             range:'Al-Anam 111 → Al-Araf 87' },
+  { juz:9,  ar:'٩',  sourahs:[7,8],             range:'Al-Araf 88 → Al-Anfal 40' },
+  { juz:10, ar:'١٠', sourahs:[8,9],             range:'Al-Anfal 41 → At-Tawba 92' },
+  { juz:11, ar:'١١', sourahs:[9,10,11],         range:'At-Tawba 93 → Hud 5' },
+  { juz:12, ar:'١٢', sourahs:[11,12],           range:'Hud 6 → Yusuf 52' },
+  { juz:13, ar:'١٣', sourahs:[12,13,14],        range:'Yusuf 53 → Ibrahim 52' },
+  { juz:14, ar:'١٤', sourahs:[15,16],           range:'Al-Hijr 1 → An-Nahl 128' },
+  { juz:15, ar:'١٥', sourahs:[17,18],           range:'Al-Isra 1 → Al-Kahf 74' },
+  { juz:16, ar:'١٦', sourahs:[18,19,20],        range:'Al-Kahf 75 → Ta-Ha 135' },
+  { juz:17, ar:'١٧', sourahs:[21,22],           range:'Al-Anbiya 1 → Al-Hajj 78' },
   { juz:18, ar:'١٨', sourahs:[23,24,25],       range:'Al-Muminun 1 → Al-Furqan 20' },
   { juz:19, ar:'١٩', sourahs:[25,26,27],       range:'Al-Furqan 21 → An-Naml 55' },
   { juz:20, ar:'٢٠', sourahs:[27,28,29],       range:'An-Naml 56 → Al-Ankabut 45' },
@@ -328,7 +328,7 @@ function openJuzSheet(juzNum) {
   if (navView)   navView.style.display   = 'none';
   if (listView)  listView.style.display  = 'flex';
   if (surahView) surahView.style.display = 'none';
-  sheet.classList.remove('sheet--full');
+  sheet.classList.remove('sheet--full', 'sheet--wheel');
   sheet.classList.add('sheet--partial');
 
   // Header
@@ -428,7 +428,7 @@ function closeSheet(fromSwipe) {
     sheet.style.transform  = 'translateY(100%)';
     document.getElementById('bsOverlay').classList.remove('active');
     setTimeout(() => {
-      sheet.classList.remove('open', 'sheet--partial', 'sheet--full');
+      sheet.classList.remove('open', 'sheet--partial', 'sheet--full', 'sheet--wheel');
       sheet.style.transform = sheet.style.transition = '';
       document.body.classList.remove('sheet-locked');
       currentJuz     = null;
@@ -438,7 +438,7 @@ function closeSheet(fromSwipe) {
     return;
   }
 
-  sheet.classList.remove('open', 'sheet--partial', 'sheet--full');
+  sheet.classList.remove('open', 'sheet--partial', 'sheet--full', 'sheet--wheel');
   document.getElementById('bsOverlay').classList.remove('active');
   document.body.classList.remove('sheet-locked');
   currentJuz     = null;
@@ -456,17 +456,15 @@ const JUZ_START_VERSE = {
   3:  { 2: 253 },
   4:  { 3: 93 },
   5:  { 4: 24 },
-  6:  { 4: 1, 5: 82 },
-  7:  { 5: 1, 6: 111 },
-  8:  { 7: 88 },
-  9:  { 8: 41 },
-  10: { 9: 93 },
-  11: { 11: 6 },
-  12: { 12: 53 },
-  15: { 18: 75 },
-  16: { 21: 1 },
-  17: { 21: 1, 22: 1 },
-  18: { 23: 1, 24: 1 },
+  6:  { 4: 148 },
+  7:  { 5: 82 },
+  8:  { 6: 111 },
+  9:  { 7: 88 },
+  10: { 8: 41 },
+  11: { 9: 93 },
+  12: { 11: 6 },
+  13: { 12: 53 },
+  16: { 18: 75 },
   19: { 25: 21 },
   20: { 27: 56 },
   21: { 29: 46 },
@@ -474,7 +472,6 @@ const JUZ_START_VERSE = {
   23: { 36: 28 },
   24: { 39: 32 },
   25: { 41: 47 },
-  26: { 46: 1 },
   27: { 51: 31 },
 };
 
@@ -1006,6 +1003,7 @@ function toggleAudio() {
 }
 
 function stopAudio() {
+  if (window.DT_surahWheelStop) window.DT_surahWheelStop();
   audioPlaying = false;
   audioSessionId++;
   if (audioPlayer) {
@@ -1590,6 +1588,8 @@ function openNavSheet(type) {
 
   sheet.classList.remove('sheet--full');
   sheet.classList.add('sheet--partial');
+  // La roue des sourates prend tout l'écran
+  sheet.classList.toggle('sheet--wheel', type === 'full' && !!window.DT_surahWheel);
 
   // Header
   const navTitle = document.getElementById('bsNavTitle');
@@ -1613,8 +1613,26 @@ function renderNavList(type, lang) {
   if (!list) return;
   list.innerHTML = '';
 
-  if (type === 'full') {
-    // Liste des 114 sourates
+  if (type === 'full' && window.DT_surahWheel) {
+    // Les 114 sourates sur une roue (js/surah-wheel.js)
+    const ids = SURAHS.map(s => s.id);
+    window.DT_surahWheel(list, {
+      surahs: SURAHS,
+      lang: lang,
+      placeholder: SELECT_LABEL[lang] || 'Select',
+      juzWord: JUZ_WORD[lang] || 'Juz',
+      // première sourate et verset de départ de chaque Jouz
+      juz: JUZ_DATA.map(j => ({ n: j.juz, surah: j.sourahs[0], verse: getJuzStartVerse(j.juz, j.sourahs[0]) })),
+      meta: s => (s.type === 'mecquoise' ? (MECCAN[lang] || 'Meccan') : (MEDINAN[lang] || 'Medinan'))
+        + ' · ' + s.verses + ' ' + (VERSE_LABEL[lang] || 'verses'),
+      lastRead: getLastRead,
+      audioUrl: (id, verse) => `https://cdn.islamic.network/quran/audio/128/${currentReciter}/${SURAHS.slice(0, id - 1).reduce((a, s) => a + s.verses, 0) + verse}.mp3`,
+      open: (id, verse) => openSurah(id, verse || 1),
+      renderList: (container, filter) => renderNavSurahs(ids, filter, container, lang),
+    });
+
+  } else if (type === 'full') {
+    // Liste des 114 sourates (repli si la roue n'est pas chargée)
     const searchWrap = document.createElement('div');
     searchWrap.className = 'bs-search-wrap';
     searchWrap.innerHTML = `<input type="text" class="bs-search-input" id="navSearch" placeholder="🔍 ${SELECT_LABEL[lang] || 'Select'}...">`;

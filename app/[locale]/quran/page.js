@@ -23,6 +23,7 @@ export default async function QuranPage({ params }) {
       <SetBodyMeta page="quran" extraClass="page-quran" />
       <Topbar locale={locale} quranSearch />
       <div dangerouslySetInnerHTML={{ __html: html }} />
+      <Script src="/js/surah-wheel.js" strategy="afterInteractive" />
       <Script src="/js/quran.js" strategy="afterInteractive" />
       <Script src="/js/home-flip.js" strategy="afterInteractive" />
       <Script src="/js/nav.js" strategy="afterInteractive" />
