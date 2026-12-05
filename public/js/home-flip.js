@@ -18,6 +18,9 @@
       icons.forEach(function (icon, i) {
         setTimeout(function () {
           icon.classList.add('flip-anim');
+          // Accueil : reflet de lumière une fois la rotation (0,9 s) terminée
+          var card = icon.closest ? icon.closest('.cat-card') : null;
+          if (card) setTimeout(function () { card.classList.add('shine-play'); }, 850);
         }, i * delayStep);
       });
     }

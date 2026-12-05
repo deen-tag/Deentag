@@ -182,14 +182,17 @@ body:not(.night) .cat-grid--static-pair .cat-icon-circle .cat-icon { filter: dro
 body:not(.night) .cat-grid--static-pair .cat-icon-circle::before { opacity: 0.55; }
 
 /* Le nom devient une « plaque » comme sous la roue : plus de pilule. */
-body:not(.kids) .cat-grid--static-pair .cat-card .cat-label {
+body:not(.kids) .cat-grid--static-pair .cat-card .cat-label,
+body:not(.kids) .home-nav-grid .cat-card .cat-label {
   width: auto; padding: 8px 4px 0; margin: 0;
   background: none; border: none; border-radius: 0; box-shadow: none;
-  font-size: 15px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.3;
+  font-size: clamp(13px, 4.2vw, 15px); font-weight: 700; letter-spacing: 0.08em; line-height: 1.3;
   color: var(--gold);
 }
-body:not(.night):not(.kids) .cat-grid--static-pair .cat-card .cat-label { color: var(--gold-dark); }
-body:not(.kids) .cat-grid--static-pair .cat-card .cat-label::after {
+body:not(.night):not(.kids) .cat-grid--static-pair .cat-card .cat-label,
+body:not(.night):not(.kids) .home-nav-grid .cat-card .cat-label { color: var(--gold-dark); }
+body:not(.kids) .cat-grid--static-pair .cat-card .cat-label::after,
+body:not(.kids) .home-nav-grid .cat-card .cat-label::after {
   content: ''; display: block; width: 96px; height: 1px; margin: 8px auto 0;
   background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb), 0.8), transparent);
 }
@@ -206,6 +209,61 @@ body:not(.kids) .cat-grid--static-pair .cat-card .cat-label::after {
 @media (prefers-reduced-motion: reduce) {
   .cat-grid--static-pair.pair-in .orbit-shine,
   .cat-grid--static-pair.pair-in .orbit-shine::before { animation: none; }
+}
+
+/* ===== Accueil : les 4 portes d'entrée, dans le langage des roues =====
+   L'accueil n'a pas de barre d'onglets : ces 4 cartes sont la navigation, donc
+   toutes visibles et à un toucher (pas de roue). Même vocabulaire visuel :
+   médaillon agrandi, fond plein dans l'arche, halo, ombre portée, nom en
+   plaque dorée, reflet joué une fois après la cascade « pièce qui tourne ».
+   Tout est limité à body:not(.kids) : le thème Enfants n'est pas touché. */
+body:not(.kids) .home-nav-grid {
+  /* taille du médaillon : suit la hauteur d'écran pour que les 4 cartes
+     tiennent toujours sans défiler quand c'est possible */
+  --home-medal: clamp(112px, calc((var(--app-vh, 100dvh) - 380px) / 2), min(164px, 46vw));
+  align-items: start;
+  overflow-x: clip; /* le halo ne doit jamais élargir la page */
+}
+body:not(.kids) .home-nav-grid .cat-card {
+  height: auto; overflow: visible; padding: 0 0 2px; gap: 0; justify-content: flex-start;
+}
+body:not(.kids) .home-nav-grid .cat-icon-circle { flex: none; height: var(--home-medal); }
+/* Fond plein DANS chaque face (avant et arrière) : il tourne avec la pièce,
+   sans calque 3D supplémentaire (donc pas de scintillement). */
+body:not(.kids) .home-nav-grid .cat-icon-circle .cat-icon {
+  height: 100%; max-height: var(--home-medal);
+  background: url("/images/medal-back-night.png") center / contain no-repeat;
+}
+body.day:not(.kids) .home-nav-grid .cat-icon-circle .cat-icon {
+  background-image: url("/images/medal-back-day.png");
+}
+body.night:not(.kids) .home-nav-grid .cat-icon-circle .cat-icon { filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5)); }
+body.day:not(.kids) .home-nav-grid .cat-icon-circle .cat-icon { filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.22)); }
+
+/* Halo doré derrière le médaillon */
+body:not(.kids) .home-nav-grid .cat-card::before {
+  display: block; content: ''; inset: auto; z-index: 0; pointer-events: none;
+  position: absolute; left: 50%; top: calc(var(--home-medal) * 0.52);
+  width: calc(var(--home-medal) * 1.1); height: calc(var(--home-medal) * 1.1);
+  margin: calc(var(--home-medal) * -0.55) 0 0 calc(var(--home-medal) * -0.55);
+  border-radius: 50%;
+  background: radial-gradient(rgba(255, 211, 107, 0.30), rgba(255, 211, 107, 0.08) 42%, transparent 68%);
+}
+body.day:not(.kids) .home-nav-grid .cat-card::before { opacity: 0.55; }
+
+/* Reflet : posé sur la carte (qui ne tourne pas), forme = silhouette commune */
+body:not(.kids) .home-nav-grid .cat-card::after {
+  display: block; content: ''; position: absolute; z-index: 3; pointer-events: none;
+  left: -4px; right: -4px; top: 0; height: var(--home-medal);
+  -webkit-mask: url("/images/medal-fill.png") center / contain no-repeat;
+  mask: url("/images/medal-fill.png") center / contain no-repeat;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+  mix-blend-mode: overlay; /* même reflet que sur les roues */
+  opacity: 0;
+}
+body:not(.kids) .home-nav-grid .cat-card.shine-play::after { opacity: 1; animation: orbitShine 1.1s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  body:not(.kids) .home-nav-grid .cat-card.shine-play::after { animation: none; opacity: 0; }
 }
 
 /* ============================================================
