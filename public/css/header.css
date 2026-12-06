@@ -191,7 +191,9 @@ body.day:not(.kids) .dt-save-btn { background: #10433F; border: 2px solid #C9A84
 body.qs-open .qs-inline { display: block; }
 body.qs-open .index-header,
 body.qs-open .resume-reading-card,
-body.qs-open #quranNavGrid { display: none !important; }
+body.qs-open #quranNavGrid,
+body.qs-open .orbit-stage,
+body.qs-open .wheel-plate { display: none !important; }
 .qs-field {
   position: relative; display: flex; align-items: center;
   border: 1px solid rgba(var(--gold-rgb),0.45); border-radius: 999px;

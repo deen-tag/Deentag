@@ -98,7 +98,7 @@ export default async function LocaleLayout({ children, params }) {
             `,
           }}
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
         <link rel="stylesheet" href="/css/adult.css" />
         <link rel="stylesheet" href="/css/wheel.css" />
         <link rel="stylesheet" href="/css/kids.css" />
