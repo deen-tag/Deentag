@@ -199,9 +199,18 @@ var audioVerseList      = [];
 var audioPlaying        = false;
 var audioSpeed          = 1;
 var currentReciter      = localStorage.getItem('quran_reciter') || 'ar.alafasy';
-var showPhonetic        = true;
-var showTranslation     = true;
 var cachedVerses        = {};
+
+// Voix proposées dans la barre audio (mêmes identifiants qu'avant : cdn.islamic.network)
+const RECITERS = [
+  { id:'ar.alafasy',        name:'Al-Afasy' },
+  { id:'ar.abdulbasit',     name:'Abdul Basit' },
+  { id:'ar.husary',         name:'Al-Husary' },
+  { id:'ar.minshawi',       name:'Al-Minshawi' },
+  { id:'ar.muhammadayyoub', name:'Muhammad Ayyoub' },
+  { id:'ar.sudais',         name:'Sudais' },
+];
+if (!RECITERS.some(r => r.id === currentReciter)) currentReciter = RECITERS[0].id;
 
 // ============================================================
 // LANGUE
@@ -266,7 +275,6 @@ function toggleTheme() {
   document.body.classList.toggle('day', !isDay);
   document.body.classList.toggle('night', isDay);
   localStorage.setItem('deentag_theme', isDay ? 'night' : 'day');
-  applyAllColors();
 }
 
 
@@ -702,6 +710,7 @@ async function loadSurah(surahId, startVerse) {
 function renderSurahContent(surah, data, lang, startVerse) {
   const scroll = document.getElementById('surahScroll');
   if (!scroll) return;
+  closeReciterMenu();
 
   const arabicData  = data[0]; // quran-uthmani
   const phoneticData= data[1]; // transliteration
@@ -730,9 +739,6 @@ function renderSurahContent(surah, data, lang, startVerse) {
     const translText   = translData.ayahs[i]   ? translData.ayahs[i].text   : '';
     const vNum         = ayah.numberInSurah;
 
-    const phonHidden = showPhonetic  ? '' : ' hidden';
-    const trHidden   = showTranslation ? '' : ' hidden';
-
     html += `
       <div class="verse-block" id="verse-${vNum}" onclick="playFromVerse(${vNum})">
         <div class="verse-number">
@@ -742,8 +748,8 @@ function renderSurahContent(surah, data, lang, startVerse) {
           </button>
         </div>
         <div class="verse-arabic">${ayah.text}</div>
-        <span class="verse-phonetic${phonHidden}" id="ph-${surah.id}-${vNum}">${phoneticText}</span>
-        <span class="verse-translation${trHidden}" id="tr-${surah.id}-${vNum}">${translText}</span>
+        <span class="verse-phonetic" id="ph-${surah.id}-${vNum}">${phoneticText}</span>
+        <span class="verse-translation" id="tr-${surah.id}-${vNum}">${translText}</span>
         <button class="verse-memorize-btn" id="mem-${surah.id}-${vNum}" onclick="event.stopPropagation();toggleVerseMemorized(${surah.id},${vNum})" title="${window.DT ? window.DT.t('toMemorizeVerseTitle') : 'Mémoriser ce verset'}">
           <span class="verse-mem-ring">
             <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/></svg>
@@ -1049,135 +1055,113 @@ const SVG_PLAY  = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" s
 const SVG_STOP  = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`;
 
 // ============================================================
-// RÉGLAGES TAILLE TEXTE
+// TAILLE DU TEXTE — un seul réglage (petit / moyen / grand) pour
+// l'arabe, la phonétique et la traduction, via le bouton « Aa »
 // ============================================================
 
+const SIZE_ORDER  = ['small', 'medium', 'large'];
 const SIZE_LEVELS = {
   ar: { small:22, medium:28, large:38 },
   ph: { small:13, medium:16, large:22 },
   tr: { small:13, medium:15, large:20 },
 };
 
-function applySizeLevel(type, level) {
-  localStorage.setItem('quran_size_' + type, level);
-  const px = SIZE_LEVELS[type][level];
-  if (type === 'ar') document.querySelectorAll('.verse-arabic').forEach(el => el.style.fontSize = px + 'px');
-  if (type === 'ph') document.querySelectorAll('.verse-phonetic').forEach(el => el.style.fontSize = px + 'px');
-  if (type === 'tr') document.querySelectorAll('.verse-translation').forEach(el => el.style.fontSize = px + 'px');
-  document.querySelectorAll(`.size-pill[data-type="${type}"]`).forEach(p => {
-    p.classList.toggle('active', p.dataset.val === level);
-  });
+function getTextLevel() {
+  const l = localStorage.getItem('quran_size');
+  return SIZE_ORDER.includes(l) ? l : 'medium';
 }
 
-function getSizeLevel(type) {
-  return localStorage.getItem('quran_size_' + type) || 'medium';
+function applyTextLevel(level) {
+  const px = type => SIZE_LEVELS[type][level] + 'px';
+  document.querySelectorAll('.verse-arabic').forEach(el => el.style.fontSize = px('ar'));
+  document.querySelectorAll('.verse-phonetic').forEach(el => el.style.fontSize = px('ph'));
+  document.querySelectorAll('.verse-translation').forEach(el => el.style.fontSize = px('tr'));
 }
 
 function applyAllSizes() {
-  ['ar', 'ph', 'tr'].forEach(t => applySizeLevel(t, getSizeLevel(t)));
+  applyTextLevel(getTextLevel());
 }
 
-// ============================================================
-// PALETTE DE COULEURS (Arabe / Phonétique / Traduction)
-// Chaque couleur a une variante jour et une variante nuit,
-// choisies pour rester lisibles sur fond clair ET sur fond sombre.
-// ============================================================
-const COLOR_VAR_MAP = { ar: '--arabic-color', ph: '--phonetic-color', tr: '--translation-color' };
-
-const COLOR_FAMILIES = {
-  gold:    { day: '#9A7730', night: '#A97D34' }, // = --gold-dark (couleur réelle du site)
-  ivory:   { day: '#6B5E48', night: '#91A69E' }, // = --hadith-color (couleur réelle du site)
-  emerald: { day: '#227A4D', night: '#7FD9A8' },
-  copper:  { day: '#96591F', night: '#E0A060' },
-  skyblue: { day: '#2E6FA6', night: '#8FC7E8' },
-  rose:    { day: '#A6486B', night: '#E8A8B8' },
-};
-
-function currentThemeMode() {
-  return document.body.classList.contains('night') ? 'night' : 'day';
+// Un appui sur « Aa » : petit → moyen → grand → petit…
+function cycleTextSize() {
+  const next = SIZE_ORDER[(SIZE_ORDER.indexOf(getTextLevel()) + 1) % SIZE_ORDER.length];
+  localStorage.setItem('quran_size', next);
+  applyTextLevel(next);
+  // La roulette de versets (verse-wheel.js) doit recalculer la hauteur des versets
+  if (window.DT_vwRemeasure) window.DT_vwRemeasure();
 }
 
-function resolveFamilyColor(family) {
-  const f = COLOR_FAMILIES[family];
-  if (!f) return null;
-  return f[currentThemeMode()];
-}
-
-function toggleColorPicker(type) {
-  const popover = document.getElementById('colorPopover-' + type);
-  if (!popover) return;
-  const willOpen = !popover.classList.contains('open');
-  // Ferme les autres palettes ouvertes
-  document.querySelectorAll('.color-popover.open').forEach(p => p.classList.remove('open'));
-  if (willOpen) popover.classList.add('open');
-}
-
-function selectColor(type, family) {
-  const hex = resolveFamilyColor(family);
-  if (!hex) return;
-  document.body.style.setProperty(COLOR_VAR_MAP[type], hex);
-  localStorage.setItem('quran_color_' + type, family);
-  const dot = document.getElementById('colorDot-' + type);
-  if (dot) dot.style.setProperty('--dot-color', hex);
-  const popover = document.getElementById('colorPopover-' + type);
-  if (popover) popover.classList.remove('open');
-}
-
-function resetColor(type) {
-  document.body.style.removeProperty(COLOR_VAR_MAP[type]);
-  localStorage.removeItem('quran_color_' + type);
-  const dot = document.getElementById('colorDot-' + type);
-  if (dot) dot.style.removeProperty('--dot-color');
-  const popover = document.getElementById('colorPopover-' + type);
-  if (popover) popover.classList.remove('open');
-}
-
-function applyAllColors() {
-  ['ar', 'ph', 'tr'].forEach(type => {
-    const family = localStorage.getItem('quran_color_' + type);
-    if (family && COLOR_FAMILIES[family]) {
-      const hex = resolveFamilyColor(family);
-      document.body.style.setProperty(COLOR_VAR_MAP[type], hex);
-      const dot = document.getElementById('colorDot-' + type);
-      if (dot) dot.style.setProperty('--dot-color', hex);
+// Anciens réglages (panneau « Réglages » supprimé) : on garde la taille arabe
+// que le visiteur avait choisie, puis on efface le reste. Sans ce nettoyage, un
+// visiteur ayant masqué la phonétique ou la traduction n'aurait plus aucun moyen
+// de les réafficher.
+function migrateOldSettings() {
+  try {
+    if (!localStorage.getItem('quran_size')) {
+      const old = localStorage.getItem('quran_size_ar');
+      if (SIZE_ORDER.includes(old)) localStorage.setItem('quran_size', old);
     }
-  });
+    ['quran_size_ar', 'quran_size_ph', 'quran_size_tr',
+     'quran_color_ar', 'quran_color_ph', 'quran_color_tr',
+     'quran_phonetic', 'quran_translation'].forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
 }
 
-function togglePhonetic(el) {
-  showPhonetic = !showPhonetic;
-  el.classList.toggle('on', showPhonetic);
-  localStorage.setItem('quran_phonetic', showPhonetic ? '1' : '0');
-  document.querySelectorAll('.verse-phonetic').forEach(e => e.classList.toggle('hidden', !showPhonetic));
+// ============================================================
+// RÉCITATEUR — choisi directement dans la barre audio
+// ============================================================
+
+function reciterName(id) {
+  const r = RECITERS.find(x => x.id === id);
+  return r ? r.name : RECITERS[0].name;
 }
 
-function toggleTranslation(el) {
-  showTranslation = !showTranslation;
-  el.classList.toggle('on', showTranslation);
-  localStorage.setItem('quran_translation', showTranslation ? '1' : '0');
-  document.querySelectorAll('.verse-translation').forEach(e => e.classList.toggle('hidden', !showTranslation));
+function buildReciterMenu() {
+  const name = document.getElementById('audioReciterName');
+  if (name) name.textContent = reciterName(currentReciter);
+  const menu = document.getElementById('audioReciterMenu');
+  if (!menu) return;
+  const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  menu.innerHTML = RECITERS.map(r => {
+    const on = r.id === currentReciter;
+    return `<button type="button" class="reciter-opt${on ? ' active' : ''}" role="option" aria-selected="${on}" onclick="event.stopPropagation();setReciter('${r.id}')"><span>${r.name}</span>${check}</button>`;
+  }).join('');
 }
 
-function openSettings() {
-  const panel = document.getElementById('surahSettingsPanel');
-  const backdrop = document.getElementById('settingsBackdrop');
-  if (!panel) return;
-  panel.classList.toggle('open');
-  if (backdrop) backdrop.classList.toggle('open', panel.classList.contains('open'));
+function toggleReciterMenu() {
+  const menu = document.getElementById('audioReciterMenu');
+  const btn  = document.getElementById('audioReciterBtn');
+  if (!menu) return;
+  const willOpen = menu.hidden;
+  menu.hidden = !willOpen;
+  if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+  // Le champ « aller au verset » (verse-wheel.js) occupe la même zone : on le ferme
+  if (willOpen) {
+    const jump = document.querySelector('.vw-jump');
+    if (jump) jump.hidden = true;
+  }
+}
+
+function closeReciterMenu() {
+  const menu = document.getElementById('audioReciterMenu');
+  const btn  = document.getElementById('audioReciterBtn');
+  if (menu) menu.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
 }
 
 function setReciter(value) {
+  if (!RECITERS.some(r => r.id === value)) return;
+  const changed = value !== currentReciter;
   currentReciter = value;
   localStorage.setItem('quran_reciter', value);
-  stopAudio();
-}
-
-function closeSettings() {
-  const panel = document.getElementById('surahSettingsPanel');
-  const backdrop = document.getElementById('settingsBackdrop');
-  if (panel) panel.classList.remove('open');
-  if (backdrop) backdrop.classList.remove('open');
-  document.querySelectorAll('.color-popover.open').forEach(p => p.classList.remove('open'));
+  buildReciterMenu();
+  closeReciterMenu();
+  // Si la récitation tourne, elle reprend au même verset avec la nouvelle voix
+  if (changed && audioPlaying) {
+    const from = audioCurrentVerse || 1;
+    stopAudio();
+    startKaraoke(from);
+  }
 }
 
 // ============================================================
@@ -1298,21 +1282,9 @@ window.DT_registerInit(() => {
   const savedLang = localStorage.getItem('deentag_lang') || detectLang();
   applyLang(savedLang);
 
-  showPhonetic    = localStorage.getItem('quran_phonetic')    !== '0';
-  showTranslation = localStorage.getItem('quran_translation') !== '0';
-
-  // Restaurer récitateur sauvegardé
-  const reciterSelect = document.getElementById('reciterSelect');
-  if (reciterSelect) reciterSelect.value = currentReciter;
-
-  // Mettre le bon état des toggles
-  const phToggle = document.getElementById('togglePhonetic');
-  const trToggle = document.getElementById('toggleTranslation');
-  if (phToggle) phToggle.classList.toggle('on', showPhonetic);
-  if (trToggle) trToggle.classList.toggle('on', showTranslation);
-
-  // Restaurer les couleurs personnalisées sauvegardées
-  applyAllColors();
+  // Nettoyer les anciens réglages (panneau supprimé), puis afficher la voix choisie
+  migrateOldSettings();
+  buildReciterMenu();
 
   renderJuzCards();
   renderResumeCard();
@@ -1328,15 +1300,10 @@ window.DT_registerInit(() => {
   });
   window.addEventListener('pagehide', saveLastRead);
 
-  // Fermer settings au clic extérieur
-  document.addEventListener('touchstart', e => {
-    const panel = document.getElementById('surahSettingsPanel');
-    if (panel && panel.classList.contains('open')) {
-      if (!panel.contains(e.target) && !e.target.closest('[onclick*="openSettings"]')) {
-        closeSettings();
-      }
-    }
-  }, { passive: true });
+  // Fermer la liste des récitateurs au clic extérieur
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#audioReciterMenu') && !e.target.closest('#audioReciterBtn')) closeReciterMenu();
+  });
 
   // Désactiver clic droit
   document.addEventListener('contextmenu', e => e.preventDefault());
@@ -2057,23 +2024,18 @@ window.DT_registerInit(generateStars);
 // charge quran.js et quran-kids.js ensemble).
 // ============================================================
 window.SURAHS                = SURAHS;
-window.applySizeLevel        = applySizeLevel;
 window.backToList            = backToList;
-window.closeSettings         = closeSettings;
 window.closeSheet            = closeSheet;
 window.cycleSpeed            = cycleSpeed;
+window.cycleTextSize         = cycleTextSize;
 window.nextVerse             = nextVerse;
 window.openNavSheet          = openNavSheet;
-window.openSettings          = openSettings;
 window.prevVerse             = prevVerse;
-window.resetColor            = resetColor;
 window.resumeLastRead        = resumeLastRead;
-window.selectColor           = selectColor;
+window.setReciter            = setReciter;
 window.toggleAudio           = toggleAudio;
-window.toggleColorPicker     = toggleColorPicker;
-window.togglePhonetic        = togglePhonetic;
+window.toggleReciterMenu     = toggleReciterMenu;
 window.toggleTheme           = toggleTheme;
-window.toggleTranslation     = toggleTranslation;
 window.playFromVerse         = playFromVerse;
 window.toggleSurahMemorized  = toggleSurahMemorized;
 window.openJuzSheet          = openJuzSheet;

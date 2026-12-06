@@ -182,9 +182,9 @@
         <div class="surah-topbar-meta" id="surahTopbarMeta"></div>
       </div>
       <div class="surah-topbar-actions">
-        <button class="theme-knob-btn" onclick="openSettings()" title="Réglages">
+        <button class="theme-knob-btn" onclick="cycleTextSize()" title="Tamaño del texto" aria-label="Tamaño del texto">
           <div class="theme-knob-btn-inner">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><text x="0.5" y="19" font-family="Cinzel, serif" font-size="18" font-weight="700">A</text><text x="14" y="19" font-family="Cinzel, serif" font-size="12.5" font-weight="700">a</text></svg>
           </div>
         </button>
         <button class="theme-knob-btn" onclick="toggleTheme()" aria-label="Changer le thème">
@@ -203,6 +203,13 @@
 
     <!-- BARRE AUDIO -->
     <div class="surah-audio-bar">
+      <button type="button" class="audio-reciter-pill" id="audioReciterBtn" onclick="toggleReciterMenu()" title="Recitador" aria-label="Recitador" aria-haspopup="listbox" aria-expanded="false">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+        <span id="audioReciterName">Al-Afasy</span>
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="audio-reciter-menu" id="audioReciterMenu" role="listbox" aria-label="Recitador" hidden></div>
+
       <button class="audio-prev-btn" onclick="prevVerse()" title="Verset précédent">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
       </button>
@@ -235,104 +242,3 @@
   </div><!-- fin surahView -->
 
 </div><!-- fin bottomSheet -->
-
-<!-- BACKDROP (overlay léger derrière le panel) -->
-<div class="settings-backdrop" id="settingsBackdrop" onclick="closeSettings()"></div>
-
-<!-- SETTINGS PANEL -->
-<div class="settings-panel" id="surahSettingsPanel">
-  <button class="settings-close-btn" onclick="closeSettings()" aria-label="Fermer">
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-  </button>
-  <div class="settings-panel-title">Réglages</div>
-  <div class="settings-col-header">
-    <span class="settings-col-header-spacer"></span>
-    <span class="settings-col-header-color">Couleur</span>
-    <span class="settings-col-header-size">Taille</span>
-  </div>
-
-  <!-- Taille arabe -->
-  <div class="size-row">
-    <span class="size-row-label">Arabe</span>
-    <span class="row-toggle-spacer"></span>
-    <button class="color-dot-btn" id="colorDot-ar" style="--dot-color:var(--arabic-color)" onclick="event.stopPropagation();toggleColorPicker('ar')" aria-label="Couleur Arabe"></button>
-    <div class="size-pills">
-      <button class="size-pill" data-type="ar" data-val="small"  onclick="event.stopPropagation();applySizeLevel('ar','small')" aria-label="Petit"><span class="pill-a pill-a-sm">A</span></button>
-      <button class="size-pill active" data-type="ar" data-val="medium" onclick="event.stopPropagation();applySizeLevel('ar','medium')" aria-label="Moyen"><span class="pill-a pill-a-md">A</span></button>
-      <button class="size-pill" data-type="ar" data-val="large"  onclick="event.stopPropagation();applySizeLevel('ar','large')" aria-label="Grand"><span class="pill-a pill-a-lg">A</span></button>
-    </div>
-  </div>
-  <div class="color-popover" id="colorPopover-ar">
-    <button class="color-swatch" style="background:var(--swatch-gold)" onclick="event.stopPropagation();selectColor('ar','gold')" aria-label="Or"></button>
-    <button class="color-swatch" style="background:var(--swatch-ivory)" onclick="event.stopPropagation();selectColor('ar','ivory')" aria-label="Ivoire"></button>
-    <button class="color-swatch" style="background:var(--swatch-emerald)" onclick="event.stopPropagation();selectColor('ar','emerald')" aria-label="Émeraude"></button>
-    <button class="color-swatch" style="background:var(--swatch-copper)" onclick="event.stopPropagation();selectColor('ar','copper')" aria-label="Cuivre"></button>
-    <button class="color-swatch" style="background:var(--swatch-skyblue)" onclick="event.stopPropagation();selectColor('ar','skyblue')" aria-label="Bleu ciel"></button>
-    <button class="color-swatch" style="background:var(--swatch-rose)" onclick="event.stopPropagation();selectColor('ar','rose')" aria-label="Rose poudré"></button>
-    <button class="color-swatch reset-swatch" onclick="event.stopPropagation();resetColor('ar')" aria-label="Réinitialiser">✕</button>
-  </div>
-
-  <!-- Taille + affichage phonétique -->
-  <div class="size-row">
-    <span class="size-row-label">Phonétique</span>
-    <div class="row-toggle on" id="togglePhonetic" onclick="event.stopPropagation();togglePhonetic(this)" aria-label="Afficher/masquer la phonétique"></div>
-    <button class="color-dot-btn" id="colorDot-ph" style="--dot-color:var(--phonetic-color)" onclick="event.stopPropagation();toggleColorPicker('ph')" aria-label="Couleur Phonétique"></button>
-    <div class="size-pills">
-      <button class="size-pill" data-type="ph" data-val="small"  onclick="event.stopPropagation();applySizeLevel('ph','small')" aria-label="Petit"><span class="pill-a pill-a-sm">A</span></button>
-      <button class="size-pill active" data-type="ph" data-val="medium" onclick="event.stopPropagation();applySizeLevel('ph','medium')" aria-label="Moyen"><span class="pill-a pill-a-md">A</span></button>
-      <button class="size-pill" data-type="ph" data-val="large"  onclick="event.stopPropagation();applySizeLevel('ph','large')" aria-label="Grand"><span class="pill-a pill-a-lg">A</span></button>
-    </div>
-  </div>
-  <div class="color-popover" id="colorPopover-ph">
-    <button class="color-swatch" style="background:var(--swatch-gold)" onclick="event.stopPropagation();selectColor('ph','gold')" aria-label="Or"></button>
-    <button class="color-swatch" style="background:var(--swatch-ivory)" onclick="event.stopPropagation();selectColor('ph','ivory')" aria-label="Ivoire"></button>
-    <button class="color-swatch" style="background:var(--swatch-emerald)" onclick="event.stopPropagation();selectColor('ph','emerald')" aria-label="Émeraude"></button>
-    <button class="color-swatch" style="background:var(--swatch-copper)" onclick="event.stopPropagation();selectColor('ph','copper')" aria-label="Cuivre"></button>
-    <button class="color-swatch" style="background:var(--swatch-skyblue)" onclick="event.stopPropagation();selectColor('ph','skyblue')" aria-label="Bleu ciel"></button>
-    <button class="color-swatch" style="background:var(--swatch-rose)" onclick="event.stopPropagation();selectColor('ph','rose')" aria-label="Rose poudré"></button>
-    <button class="color-swatch reset-swatch" onclick="event.stopPropagation();resetColor('ph')" aria-label="Réinitialiser">✕</button>
-  </div>
-
-  <!-- Taille + affichage traduction -->
-  <div class="size-row">
-    <span class="size-row-label">Traduction</span>
-    <div class="row-toggle on" id="toggleTranslation" onclick="event.stopPropagation();toggleTranslation(this)" aria-label="Afficher/masquer la traduction"></div>
-    <button class="color-dot-btn" id="colorDot-tr" style="--dot-color:var(--translation-color)" onclick="event.stopPropagation();toggleColorPicker('tr')" aria-label="Couleur Traduction"></button>
-    <div class="size-pills">
-      <button class="size-pill" data-type="tr" data-val="small"  onclick="event.stopPropagation();applySizeLevel('tr','small')" aria-label="Petit"><span class="pill-a pill-a-sm">A</span></button>
-      <button class="size-pill active" data-type="tr" data-val="medium" onclick="event.stopPropagation();applySizeLevel('tr','medium')" aria-label="Moyen"><span class="pill-a pill-a-md">A</span></button>
-      <button class="size-pill" data-type="tr" data-val="large"  onclick="event.stopPropagation();applySizeLevel('tr','large')" aria-label="Grand"><span class="pill-a pill-a-lg">A</span></button>
-    </div>
-  </div>
-  <div class="color-popover" id="colorPopover-tr">
-    <button class="color-swatch" style="background:var(--swatch-gold)" onclick="event.stopPropagation();selectColor('tr','gold')" aria-label="Or"></button>
-    <button class="color-swatch" style="background:var(--swatch-ivory)" onclick="event.stopPropagation();selectColor('tr','ivory')" aria-label="Ivoire"></button>
-    <button class="color-swatch" style="background:var(--swatch-emerald)" onclick="event.stopPropagation();selectColor('tr','emerald')" aria-label="Émeraude"></button>
-    <button class="color-swatch" style="background:var(--swatch-copper)" onclick="event.stopPropagation();selectColor('tr','copper')" aria-label="Cuivre"></button>
-    <button class="color-swatch" style="background:var(--swatch-skyblue)" onclick="event.stopPropagation();selectColor('tr','skyblue')" aria-label="Bleu ciel"></button>
-    <button class="color-swatch" style="background:var(--swatch-rose)" onclick="event.stopPropagation();selectColor('tr','rose')" aria-label="Rose poudré"></button>
-    <button class="color-swatch reset-swatch" onclick="event.stopPropagation();resetColor('tr')" aria-label="Réinitialiser">✕</button>
-  </div>
-
-  <div class="settings-divider"></div>
-
-  <!-- Récitateur -->
-  <div class="size-row">
-    <span class="size-row-label">Récitateur</span>
-    <select id="reciterSelect" class="reciter-select" onchange="setReciter(this.value)" onclick="event.stopPropagation()">
-      <option value="ar.alafasy">Al-Afasy</option>
-      <option value="ar.abdulbasit">Abdul Basit</option>
-      <option value="ar.husary">Al-Husary</option>
-      <option value="ar.minshawi">Al-Minshawi</option>
-      <option value="ar.muhammadayyoub">Muhammad Ayyoub</option>
-      <option value="ar.sudais">Sudais</option>
-    </select>
-  </div>
-
-</div>
-
-
-
-
-
-

@@ -45,12 +45,6 @@ body.day {
   --card-border: rgba(199,160,74,0.20);
   --shadow: rgba(120,90,20,0.10);
   --arabic-color: #134E48;
-  --swatch-gold: var(--gold-dark);
-  --swatch-ivory: var(--hadith-color);
-  --swatch-emerald: #227A4D;
-  --swatch-copper: #96591F;
-  --swatch-skyblue: #2E6FA6;
-  --swatch-rose: #A6486B;
   --bg-gradient: linear-gradient(160deg, #F7F3E7 0%, #F1ECDC 50%, #ECE6D2 100%);
   --bg-translucent: rgba(237,232,213,0.55);
   background-color: var(--bg);
@@ -77,12 +71,6 @@ body.night {
   --shadow: rgba(0,4,6,0.65);
   --arabic-color: #E8BC68;
   --translation-color: #F8F0DC;
-  --swatch-gold: var(--gold-dark);
-  --swatch-ivory: var(--hadith-color);
-  --swatch-emerald: #7FD9A8;
-  --swatch-copper: #E0A060;
-  --swatch-skyblue: #8FC7E8;
-  --swatch-rose: #E8A8B8;
   --bg-gradient:
     radial-gradient(ellipse at 50% 0%, rgba(20,150,170,0.38) 0%, transparent 62%),
     radial-gradient(ellipse at 4% 105%, rgba(30,110,140,0.28) 0%, transparent 58%),
@@ -1522,21 +1510,6 @@ body.kids .acc-settings-btn.active svg { stroke: #fff; fill: #fff; }
   box-shadow: 0 0 10px rgba(var(--gold-rgb),0.32);
 }
 
-/* ===== BACKDROP LÉGER DERRIÈRE LE PANEL ===== */
-.settings-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 590;
-  background: rgba(0,0,0,0.18);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
-}
-.settings-backdrop.open {
-  opacity: 1;
-  pointer-events: all;
-}
-
 /* ===== PANEL RÉGLAGES COMPACT ===== */
 .settings-panel {
   position: fixed;
@@ -1557,26 +1530,6 @@ body.kids .acc-settings-btn.active svg { stroke: #fff; fill: #fff; }
   overflow: hidden;
 }
 
-/* ===== BOUTON FERMER — discret et bien cadré ===== */
-.settings-close-btn {
-  position: absolute;
-  top: 10px; right: 12px;
-  width: 22px; height: 22px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(var(--gold-rgb),0.35);
-  background: transparent;
-  color: var(--text3);
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
-  -webkit-tap-highlight-color: transparent;
-}
-.settings-close-btn:hover,
-.settings-close-btn:active {
-  color: var(--gold);
-  border-color: var(--gold);
-  background: rgba(var(--gold-rgb),0.08);
-}
 .settings-panel::after {
   content: ''; position: absolute; top: 0; right: 0;
   width: 22px; height: 22px;
@@ -1605,20 +1558,6 @@ body.night .settings-panel {
   margin-bottom: 14px; padding-bottom: 9px;
   border-bottom: 1px solid rgba(var(--gold-rgb),0.28);
 }
-
-.settings-col-header {
-  display: flex; align-items: center; gap: 10px;
-  margin: -4px 0 10px;
-}
-.settings-col-header-spacer { width: 90px; flex-shrink: 0; }
-.settings-col-header-color,
-.settings-col-header-size {
-  font-family: 'Cinzel', serif; font-size: 7.5px; letter-spacing: 0.08em;
-  color: var(--text3, var(--gold-light)); text-transform: uppercase;
-  opacity: 0.75; white-space: nowrap;
-}
-.settings-col-header-color { width: 34px; flex-shrink: 0; text-align: center; margin-left: -6px; }
-.settings-col-header-size { flex: 1; text-align: center; }
 
 /* ===== BOUTONS TAILLE : Petit / Moyen / Grand ===== */
 /* ===== BLOCS TAILLE : label au-dessus, pills en dessous ===== */
@@ -1662,47 +1601,6 @@ body.night .settings-panel {
 .pill-a-sm { font-size: 8px; }
 .pill-a-md { font-size: 13px; }
 .pill-a-lg { font-size: 18px; }
-
-/* ===== BOUTON PALETTE (petit rond couleur à côté de chaque ligne) ===== */
-.color-dot-btn {
-  width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
-  border: 1.5px solid rgba(var(--gold-rgb),0.55);
-  background: var(--dot-color, var(--gold));
-  box-shadow: 0 1px 3px rgba(0,0,0,0.18), inset 0 0 0 1.5px rgba(255,255,255,0.10);
-  cursor: pointer; padding: 0; margin: 0 2px;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
-}
-.color-dot-btn:hover { border-color: var(--gold-light); box-shadow: 0 2px 5px rgba(0,0,0,0.22), inset 0 0 0 1.5px rgba(255,255,255,0.10); }
-.color-dot-btn:active { transform: scale(0.88); }
-
-/* ===== MINI PALETTE DÉPLIABLE (accordéon, ne recouvre rien) ===== */
-.color-popover {
-  display: flex; align-items: center; gap: 7px;
-  max-height: 0; opacity: 0; overflow: hidden;
-  margin: 0; padding-left: 164px;
-  transition: max-height 0.2s ease, opacity 0.15s ease, margin 0.2s ease;
-}
-.color-popover.open {
-  max-height: 28px; opacity: 1; margin: 6px 0 2px;
-}
-.color-swatch {
-  width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
-  border: 1.5px solid rgba(255,255,255,0.22);
-  cursor: pointer; padding: 0;
-  transition: transform 0.15s, border-color 0.15s;
-  -webkit-tap-highlight-color: transparent;
-}
-.color-swatch:hover, .color-swatch:active { transform: scale(1.18); border-color: var(--gold-light); }
-.color-swatch.reset-swatch {
-  background: transparent !important;
-  border: 1.5px dashed rgba(var(--gold-rgb),0.5);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 9px; line-height: 1; color: var(--text3);
-}
-
-/* ===== OVERLAY pour fermeture panel ===== */
-.settings-overlay { display: none; }
 
 /* ===== MODE KIDS — panel réglages adapté ===== */
 body.kids .settings-panel {
@@ -2931,21 +2829,6 @@ body.night .juz-range { color:var(--gold-light); opacity:0.7; }
   position:relative; z-index:1;
 }
 
-.reciter-select {
-  background:transparent; border:1px solid rgba(var(--gold-rgb),0.4);
-  border-radius:8px; color:var(--gold-light); padding:6px 26px 6px 10px;
-  font-family:'Cinzel', serif; font-size:10px; letter-spacing:0.08em;
-  cursor:pointer; width:100%; outline:none;
-  -webkit-appearance:none; appearance:none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%23DDB05C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-  background-repeat:no-repeat;
-  background-position:right 9px center;
-}
-
-body.night .reciter-select { background:rgba(221,176,92,0.05); }
-
-.reciter-select option { background:var(--bg); color:var(--text); }
-
 .page-quran .ornament-row {
   display:flex; align-items:center; gap:10px; padding:8px 24px 12px;
 }
@@ -3246,14 +3129,10 @@ body.night .verse-arabic { color:var(--arabic-color); }
   margin-bottom:6px; display:block;
 }
 
-.verse-phonetic.hidden { display:none; }
-
 .verse-translation {
   font-family:'Spectral', serif; font-size:15px;
   color:var(--translation-color); line-height:1.65; display:block;
 }
-
-.verse-translation.hidden { display:none; }
 
 .surah-audio-bar {
   position: relative; left:0; right:0;
@@ -3390,30 +3269,49 @@ body.night .audio-play-btn svg { stroke: var(--gold); }
 
 /* audioPulse / audioGlow : déjà définis dans la partie commune (mêmes valeurs) */
 
-/* Panneau réglages Coran : identique à celui d'invocations (plus de version séparée) */
-
-.settings-divider {
-  margin: 12px 0; height: 1px;
-  background: rgba(var(--gold-rgb),0.20);
+/* ===== Récitateur : pastille posée sur le bord haut de la barre audio ===== */
+.audio-reciter-pill {
+  position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 12px; border-radius: 14px;
+  border: 1.5px solid rgba(var(--gold-rgb), .65);
+  background: linear-gradient(#FFFDF6, #F8F0DC); color: #0F4A44;
+  font: 600 9.5px 'Cinzel', serif; letter-spacing: .1em; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,.14);
+  cursor: pointer; z-index: 11; -webkit-tap-highlight-color: transparent;
+  transition: transform .15s;
+}
+/* zone de toucher agrandie, sans changer l'aspect */
+.audio-reciter-pill::after { content: ''; position: absolute; inset: -8px -6px; }
+.audio-reciter-pill:active { transform: translateX(-50%) scale(.95); }
+.audio-reciter-pill svg:last-child { transition: transform .2s; }
+.audio-reciter-pill[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+body.night .audio-reciter-pill {
+  background: rgba(10, 42, 48, .92); color: #F6E3A8;
+  border-color: rgba(232, 188, 104, .55); box-shadow: 0 2px 8px rgba(0,0,0,.4);
 }
 
-/* Mini switch intégré directement dans la ligne (Phonétique / Traduction) */
-.row-toggle {
-  width: 30px; height: 17px; border-radius: 9px; flex-shrink: 0;
-  border: 1.5px solid rgba(var(--gold-rgb),0.4);
-  background: rgba(var(--gold-rgb),0.08); cursor: pointer;
-  position: relative; transition: background 0.2s, border-color 0.2s;
-  -webkit-tap-highlight-color: transparent;
+/* Liste des voix : s'ouvre au-dessus de la pastille */
+.audio-reciter-menu {
+  position: absolute; left: 50%; bottom: calc(100% + 22px); transform: translateX(-50%);
+  width: min(250px, calc(100% - 20px)); z-index: 12;
+  display: flex; flex-direction: column; gap: 2px; padding: 6px;
+  background: var(--bg2); border: 1px solid var(--gold); border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28);
 }
-.row-toggle.on { background: var(--gold); border-color: var(--gold); }
-.row-toggle::after {
-  content: ''; position: absolute; top: 1.5px; left: 1.5px;
-  width: 12px; height: 12px; border-radius: 50%;
-  background: var(--gold); transition: transform 0.2s, background 0.2s;
+.audio-reciter-menu[hidden] { display: none; }
+body.night .audio-reciter-menu { border-color: rgba(var(--gold-rgb), .4); box-shadow: 0 8px 32px rgba(0,0,0,.55); }
+.reciter-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 11px 12px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--text);
+  font: 500 12px 'Cinzel', serif; letter-spacing: .06em; text-align: left;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.row-toggle.on::after { transform: translateX(13px); background: var(--bg); }
-/* Espace réservé pour garder l'alignement de la ligne Arabe (pas de toggle possible) */
-.row-toggle-spacer { width: 30px; flex-shrink: 0; }
+.reciter-opt svg { flex: none; opacity: 0; }
+.reciter-opt.active { background: rgba(var(--gold-rgb), .14); color: var(--gold); }
+.reciter-opt.active svg { opacity: 1; }
+.reciter-opt:active { background: rgba(var(--gold-rgb), .22); }
 
 .loading-block {
   text-align:center; padding:40px 20px;

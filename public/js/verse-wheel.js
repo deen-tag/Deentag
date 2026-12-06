@@ -198,6 +198,9 @@
     el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
   }
 
+  /* Appelé par quran.js quand la taille du texte change : les versets ont changé de hauteur */
+  window.DT_vwRemeasure = function () { measure(); centerOn(currentVerse(), false); };
+
   /* ---- détection du rendu d'une sourate ---- */
   var BSM = /^[^\u0621-\u064A]*\u0628[\u064B-\u0652\u0670]*\u0633[\u064B-\u0652\u0670]*\u0645/;
   function stripBasmala() {
