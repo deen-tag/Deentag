@@ -1154,7 +1154,16 @@ function closeReciterMenu() {
   if (btn) btn.setAttribute('aria-expanded', 'false');
 }
 
+// Coche la voix choisie sous son médaillon (roue des récitateurs de la page d'accueil)
+function markReciterCards() {
+  document.querySelectorAll('[data-reciter]').forEach(card => {
+    const sub = card.querySelector('.qnav-sub');
+    if (sub) sub.textContent = card.dataset.reciter === currentReciter ? '✓' : '';
+  });
+}
+
 function setReciter(value) {
+  setTimeout(markReciterCards, 0);
   if (!RECITERS.some(r => r.id === value)) return;
   const changed = value !== currentReciter;
   currentReciter = value;
@@ -2136,4 +2145,5 @@ window.playFromVerse         = playFromVerse;
 window.toggleSurahMemorized  = toggleSurahMemorized;
 window.openJuzSheet          = openJuzSheet;
 
+window.addEventListener('load', markReciterCards);
 })();

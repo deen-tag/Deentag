@@ -150,6 +150,7 @@
     var best = -2, front = 0;
     // Peu de cartes = angles plus larges : on réduit moins les côtés
     var power = w.n <= 4 ? 2.2 : 3;
+    if (w.key === 'reciter') power = 7; // 11 médaillons : ceux des côtés rétrécissent plus pour ne pas se chevaucher
     w.items.forEach(function (item, i) {
       var t = parseFloat(item.dataset.angle) + w.angle;
       var c = Math.cos(t);
@@ -415,6 +416,12 @@
     if (quran) {
       var q = buildWheel(quran, 'qnav-card', 'quran');
       if (q) mount(q);
+    }
+
+    var reciters = document.getElementById('reciterNavGrid');
+    if (reciters) {
+      var r = buildWheel(reciters, 'qnav-card', 'reciter');
+      if (r) mount(r);
     }
   }
 
