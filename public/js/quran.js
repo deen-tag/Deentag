@@ -198,13 +198,13 @@ var audioCurrentVerse   = 0;
 var audioVerseList      = [];
 var audioPlaying        = false;
 var audioSpeed          = 1;
-var currentReciter      = ({ 'ar.abdulbasit': 'ar.abdulbasitmurattal', 'ar.sudais': 'ar.abdurrahmaansudais' })[localStorage.getItem('quran_reciter')] || localStorage.getItem('quran_reciter') || 'ar.alafasy';
+var currentReciter      = ({ 'ar.abdulbasit': 'ar.abdulsamad', 'ar.abdulbasitmurattal': 'ar.abdulsamad', 'ar.sudais': 'ar.abdurrahmaansudais' })[localStorage.getItem('quran_reciter')] || localStorage.getItem('quran_reciter') || 'ar.alafasy';
 var cachedVerses        = {};
 
 // Voix proposées dans la barre audio (mêmes identifiants qu'avant : cdn.islamic.network)
 const RECITERS = [
   { id:'ar.alafasy',             name:'Al-Afasy' },
-  { id:'ar.abdulbasitmurattal',  name:'Abdul Basit' },
+  { id:'ar.abdulsamad',  name:'Abdul Basit' },
   { id:'ar.husary',              name:'Al-Husary' },
   { id:'ar.husarymujawwad',      name:'Al-Husary (Mujawwad)' },
   { id:'ar.minshawi',            name:'Al-Minshawi' },
@@ -1154,11 +1154,42 @@ function closeReciterMenu() {
   if (btn) btn.setAttribute('aria-expanded', 'false');
 }
 
-// Coche la voix choisie sous son médaillon (roue des récitateurs de la page d'accueil)
+// Écoute d'un récitateur depuis la roue de la page d'accueil : Al-Fatiha, verset par verset.
+// Un second toucher sur la même voix arrête l'écoute.
+let previewAudio = null, previewId = null, previewVerse = 0;
+
+function stopPreview() {
+  if (previewAudio) { previewAudio.onended = null; previewAudio.onerror = null; previewAudio.pause(); previewAudio = null; }
+  previewId = null;
+  markReciterCards();
+}
+
+function previewReciter(id) {
+  if (previewId === id) { stopPreview(); return; }
+  stopPreview();
+  setReciter(id);
+  previewId = id;
+  previewVerse = 1;
+  const playNext = () => {
+    if (previewId !== id) return;
+    if (previewVerse > 7) { stopPreview(); return; }
+    const a = new Audio('https://cdn.islamic.network/quran/audio/128/' + id + '/' + previewVerse + '.mp3');
+    previewAudio = a;
+    a.onended = () => { previewVerse++; playNext(); };
+    a.onerror = () => stopPreview();
+    a.play().catch(() => stopPreview());
+  };
+  playNext();
+  markReciterCards();
+}
+
+// Coche la voix choisie sous son médaillon (▶ pendant l'écoute)
 function markReciterCards() {
   document.querySelectorAll('[data-reciter]').forEach(card => {
     const sub = card.querySelector('.qnav-sub');
-    if (sub) sub.textContent = card.dataset.reciter === currentReciter ? '✓' : '';
+    if (!sub) return;
+    const id = card.dataset.reciter;
+    sub.textContent = id === previewId ? '▶' : (id === currentReciter ? '✓' : '');
   });
 }
 
@@ -2146,4 +2177,6 @@ window.toggleSurahMemorized  = toggleSurahMemorized;
 window.openJuzSheet          = openJuzSheet;
 
 window.addEventListener('load', markReciterCards);
+window.addEventListener('pagehide', stopPreview);
+window.previewReciter = previewReciter;
 })();
