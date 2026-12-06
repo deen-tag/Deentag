@@ -1528,8 +1528,12 @@ const SELECT_LABEL = {
   fr:'Rechercher une sourate', en:'Search a surah', es:'Buscar una sura', de:'Sure suchen', it:'Cerca una sura', nl:'Zoek een soera', pt:'Pesquisar uma sura', tr:'Sure ara'
 };
 
+const PASSAGES_LABEL = {
+  fr:'passages', en:'passages', es:'pasajes', de:'Passagen', it:'passaggi', nl:'passages', pt:'passagens', tr:'pasaj'
+};
+
 const PASSAGE_LABEL = {
-  fr:'Passage', en:'Passage', es:'Pasaje', de:'Passage', it:'Passaggio', nl:'Passage', pt:'Passagem', tr:'Pasaj'
+  fr:'passage', en:'passage', es:'pasaje', de:'Passage', it:'passaggio', nl:'passage', pt:'passagem', tr:'pasaj'
 };
 
 // ============================================================
@@ -1655,7 +1659,7 @@ function renderNavList(type, lang) {
         <div class="nav-item-icon">${p.ar}</div>
         <div class="nav-item-info">
           <div class="nav-item-name">${p.label[lang] || p.label.fr}</div>
-          <div class="nav-item-sub">${p.items.length} ${PASSAGE_LABEL[lang] || 'passages'}</div>
+          <div class="nav-item-sub">${p.items.length} ${p.items.length > 1 ? (PASSAGES_LABEL[lang] || 'passages') : (PASSAGE_LABEL[lang] || 'passage')}</div>
         </div>
         <div class="nav-item-arrow">›</div>
       `;
@@ -1754,24 +1758,31 @@ function openProphetPassages(prophet, lang) {
   prophet.items.forEach((item, i) => {
     const surah = SURAHS.find(s => s.id === item.surahId);
     if (!surah) return;
-    const el = document.createElement('div');
-    el.className = 'nav-item';
-    el.innerHTML = `
-      <div class="nav-item-icon" style="font-family:'Amiri',serif;font-size:14px;">${surah.ar}</div>
-      <div class="nav-item-info">
-        <div class="nav-item-name">${surah.fr}</div>
-        <div class="nav-item-sub">${item.label}</div>
-      </div>
-      <div class="nav-item-arrow">›</div>
-    `;
-    el.onclick = () => openSurah(item.surahId, item.verseStart);
-    list.appendChild(el);
-    if (i < prophet.items.length - 1) {
-      const sep = document.createElement('div');
-      sep.className = 'nav-separator';
-      list.appendChild(sep);
-    }
+    appendSurahCard(list, surah, item.label, () => openSurah(item.surahId, item.verseStart), i, i < prophet.items.length - 1);
   });
+}
+
+// Ligne de sourate au même style que la liste du Coran complet
+// (médaillon doré, nom français, nom arabe).
+function appendSurahCard(list, surah, meta, onClick, i, withSep) {
+  const el = document.createElement('div');
+  el.className = 'surah-item';
+  el.innerHTML = `
+    <div class="surah-num">${surah.id}</div>
+    <div class="surah-info">
+      <div class="surah-name-fr">${surah.fr}</div>
+      <div class="surah-meta">${meta}</div>
+    </div>
+    <div class="surah-name-ar">${surah.ar}</div>
+  `;
+  el.onclick = onClick;
+  list.appendChild(el);
+  if (withSep) {
+    const sep = document.createElement('div');
+    sep.className = 'surah-separator';
+    list.appendChild(sep);
+  }
+  setTimeout(() => el.classList.add('show'), 20 + i * 30);
 }
 
 function openThemePassages(theme, lang) {
@@ -1797,23 +1808,8 @@ function openThemePassages(theme, lang) {
     const surah = SURAHS.find(s => s.id === item.surahId);
     if (!surah) return;
     const vLabel = VERSE_LABEL[lang] || 'verses';
-    const el = document.createElement('div');
-    el.className = 'nav-item';
-    el.innerHTML = `
-      <div class="nav-item-icon" style="font-family:'Amiri',serif;font-size:14px;">${surah.ar}</div>
-      <div class="nav-item-info">
-        <div class="nav-item-name">${surah.fr}</div>
-        <div class="nav-item-sub">${item.verseStart > 1 ? `v. ${item.verseStart}` : surah.verses + ' ' + vLabel}</div>
-      </div>
-      <div class="nav-item-arrow">›</div>
-    `;
-    el.onclick = () => openSurah(item.surahId, item.verseStart);
-    list.appendChild(el);
-    if (i < theme.items.length - 1) {
-      const sep = document.createElement('div');
-      sep.className = 'nav-separator';
-      list.appendChild(sep);
-    }
+    const meta = item.verseStart > 1 ? `v. ${item.verseStart}` : surah.verses + ' ' + vLabel;
+    appendSurahCard(list, surah, meta, () => openSurah(item.surahId, item.verseStart), i, i < theme.items.length - 1);
   });
 }
 
