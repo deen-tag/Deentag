@@ -97,7 +97,7 @@
     function memoOf(su) { return su.id in memo ? memo[su.id] : (memo[su.id] = memorized(su)); }
 
     root.innerHTML = '';
-    var searchWrap = el('div', 'bs-search-wrap sw-search', root);
+    var searchWrap = el('div', 'bs-search-wrap sw-search sw-collapsed', root);
     var input = el('input', 'bs-search-input', searchWrap);
     input.type = 'text';
     input.id = 'navSearch';
@@ -133,6 +133,25 @@
     }
 
     var chips = el('div', 'sw-chips', box);
+    /* Loupe ronde : ouvre et ferme le champ de recherche */
+    var searchBtn = button('sw-searchbtn', chips);
+    searchBtn.setAttribute('aria-label', opts.placeholder);
+    searchBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>';
+    function openSearch() {
+      searchWrap.classList.remove('sw-collapsed');
+      searchBtn.classList.add('on');
+      input.focus({ preventScroll: true });
+    }
+    function closeSearch() {
+      if (input.value) return;
+      searchWrap.classList.add('sw-collapsed');
+      searchBtn.classList.remove('on');
+    }
+    searchBtn.addEventListener('click', function () {
+      if (searchWrap.classList.contains('sw-collapsed')) openSearch();
+      else { input.value = ''; results.innerHTML = ''; if (listMode) opts.renderList(list, ''); closeSearch(); }
+    });
+    input.addEventListener('blur', function () { setTimeout(closeSearch, 200); });
     var filterBtns = ['all', 'mec', 'med', 'fav', 'short'].map(function (key) {
       var c = button('sw-chip', chips, tr(key));
       c.dataset.key = key;

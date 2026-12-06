@@ -15,6 +15,8 @@
   --gold-dark: #8B6914;
   --hadith-color: #4C6961;
   --translation-color: var(--text2);
+  --gold-metal: linear-gradient(145deg, #f0d060 0%, #c8952a 25%, #e8c050 50%, #a07020 75%, #d4a840 100%);
+  --knob-face: radial-gradient(circle at 36% 30%, #faf4e2, #ddd0b4);
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 12px;
@@ -36,12 +38,13 @@ body.day {
   --text: #1E1A10;
   --text2: #3F5C54;
   --text3: #3F5C54;
-  --phonetic-color: #9A7730;
+  --phonetic-color: #4C6961;
   --hadith-color: #4C6961;
+  --translation-color: #1E1A10;
   --card-bg: linear-gradient(160deg, #F7F3E8 0%, #EDE8D8 100%);
   --card-border: rgba(199,160,74,0.20);
   --shadow: rgba(120,90,20,0.10);
-  --arabic-color: #9A7730;
+  --arabic-color: #134E48;
   --swatch-gold: var(--gold-dark);
   --swatch-ivory: var(--hadith-color);
   --swatch-emerald: #227A4D;
@@ -57,6 +60,7 @@ body.day {
   background-attachment: scroll, scroll;
 }
 body.night {
+  --knob-face: radial-gradient(circle at 36% 30%, #12333B, #050E12);
   --bg: #050E12;
   --bg2: #0D1F26;
   --gold: #E8BC68;
@@ -66,12 +70,13 @@ body.night {
   --text: #F2EEE2;
   --text2: #B4CCC5;
   --text3: #A3BEB6;
-  --phonetic-color: #E0BD73;
+  --phonetic-color: #B4CCC5;
   --hadith-color: #91A69E;
   --card-bg: linear-gradient(160deg, rgba(22,64,72,0.65) 0%, rgba(6,20,26,0.78) 100%);
   --card-border: rgba(221,176,92,0.25);
   --shadow: rgba(0,4,6,0.65);
-  --arabic-color: #EAC677;
+  --arabic-color: #E8BC68;
+  --translation-color: #F8F0DC;
   --swatch-gold: var(--gold-dark);
   --swatch-ivory: var(--hadith-color);
   --swatch-emerald: #7FD9A8;
@@ -487,7 +492,7 @@ body.night .kids-circle .kids-icon-night { display: block; }
   cursor: pointer;
   user-select: none;
   position: relative;
-  background: linear-gradient(145deg, #f0d060 0%, #c8952a 25%, #e8c050 50%, #a07020 75%, #d4a840 100%);
+  background: var(--gold-metal);
   box-shadow:
     0 4px 14px rgba(160,110,20,0.45),
     0 2px 5px rgba(0,0,0,0.25),
@@ -589,7 +594,7 @@ body.night .theme-toggle-knob-inner .tt-moon { opacity:1; transform:scale(1) rot
   border: none;
   border-radius: 50%;
   padding: 2px;
-  background: linear-gradient(145deg, #f0d060 0%, #c8952a 25%, #e8c050 50%, #a07020 75%, #d4a840 100%);
+  background: var(--gold-metal);
   box-shadow:
     0 3px 10px rgba(160,110,20,0.45),
     0 1px 4px rgba(0,0,0,0.25),
@@ -1225,7 +1230,7 @@ body.night .tts-btn { color: var(--gold-light); border-color: var(--gold); backg
   border-radius: 50%;
   border: none;
   padding: 2px;
-  background: linear-gradient(145deg, #f0d060 0%, #c8952a 25%, #e8c050 50%, #a07020 75%, #d4a840 100%);
+  background: var(--gold-metal);
   box-shadow:
     0 3px 10px rgba(160,110,20,0.45),
     0 1px 4px rgba(0,0,0,0.25),
@@ -3217,15 +3222,16 @@ body.night .verse-num-badge {
 }
 
 .verse-copy-btn {
-  width:28px; height:28px; border-radius:50%;
-  border:1px solid rgba(var(--gold-rgb),0.3);
-  background:transparent; cursor:pointer;
+  width:32px; height:32px; border-radius:50%;
+  border:2px solid transparent;
+  background: var(--knob-face) padding-box, var(--gold-metal) border-box;
+  cursor:pointer;
   display:flex; align-items:center; justify-content:center;
   color:var(--gold); transition:background 0.2s;
   -webkit-tap-highlight-color:transparent;
 }
 
-.verse-copy-btn:active { background:rgba(var(--gold-rgb),0.10); }
+.verse-copy-btn:active { transform:scale(0.92); }
 
 .verse-arabic {
   font-family:'Amiri', serif; font-size:26px; color:var(--arabic-color);
@@ -3281,7 +3287,7 @@ body.night .surah-audio-bar { background: var(--bg-sheet); }
 .audio-play-btn {
   width:52px; height:52px; border-radius:50%;
   border: none; padding: 2px;
-  background: linear-gradient(145deg, #f0d060 0%, #c8952a 25%, #e8c050 50%, #a07020 75%, #d4a840 100%);
+  background: var(--gold-metal);
   box-shadow:
     0 3px 10px rgba(160,110,20,0.45),
     0 1px 4px rgba(0,0,0,0.25),
@@ -3358,8 +3364,9 @@ body.night .audio-play-btn svg { stroke: var(--gold); }
 }
 
 .audio-speed-btn {
-  width:36px; height:36px; border-radius:50%;
-  border:1.5px solid rgba(var(--gold-rgb),0.4); background:transparent;
+  width:38px; height:38px; border-radius:50%;
+  border:2px solid transparent;
+  background: var(--knob-face) padding-box, var(--gold-metal) border-box;
   color:var(--gold); cursor:pointer;
   font-family:'Cinzel', serif; font-size:11px; letter-spacing:0.02em;
   display:flex; align-items:center; justify-content:center;
@@ -3367,18 +3374,19 @@ body.night .audio-play-btn svg { stroke: var(--gold); }
   -webkit-tap-highlight-color:transparent;
 }
 
-.audio-speed-btn:active { background:rgba(var(--gold-rgb),0.10); }
+.audio-speed-btn:active { transform:scale(0.92); }
 
 .audio-prev-btn, .audio-next-btn {
-  width:36px; height:36px; border-radius:50%;
-  border:1.5px solid rgba(var(--gold-rgb),0.4); background:transparent;
+  width:38px; height:38px; border-radius:50%;
+  border:2px solid transparent;
+  background: var(--knob-face) padding-box, var(--gold-metal) border-box;
   color:var(--gold); cursor:pointer;
   display:flex; align-items:center; justify-content:center;
   transition:background 0.2s; flex-shrink:0;
   -webkit-tap-highlight-color:transparent;
 }
 
-.audio-prev-btn:active, .audio-next-btn:active { background:rgba(var(--gold-rgb),0.10); }
+.audio-prev-btn:active, .audio-next-btn:active { transform:scale(0.92); }
 
 /* audioPulse / audioGlow : déjà définis dans la partie commune (mêmes valeurs) */
 

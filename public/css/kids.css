@@ -817,7 +817,7 @@ body.page-kids::after, body.page-quran-kids::after{
    PANNEAU RÉGLAGES
    ============================================================ */
 
-.settings-panel{
+body:is(.kids, .page-kids, .page-quran-kids) .settings-panel{
   position: fixed; top: 64px; right: 18px; z-index: 40;
   width: 250px;
   background: var(--paper);
@@ -831,13 +831,13 @@ body.page-kids::after, body.page-quran-kids::after{
   display: none;
   flex-direction: column; gap: 14px;
 }
-.settings-panel.open{ display: flex; animation: menuPop .16s ease; }
-.settings-panel-title{
+body:is(.kids, .page-kids, .page-quran-kids) .settings-panel.open{ display: flex; animation: menuPop .16s ease; }
+body:is(.kids, .page-kids, .page-quran-kids) .settings-panel-title{
   display: flex; justify-content: space-between; align-items: center;
   font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 14px;
   color: var(--ink);
 }
-.settings-panel-close{
+body:is(.kids, .page-kids, .page-quran-kids) .settings-panel-close{
   position: absolute; top: 10px; right: 10px;
   width: 26px; height: 26px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -845,55 +845,55 @@ body.page-kids::after, body.page-quran-kids::after{
   color: var(--ink-60); background: var(--paper-warm);
   border: 1.5px solid var(--line);
 }
-.size-row{ margin-bottom: 2px; }
-.size-row-label, .toggle-label{
+body:is(.kids, .page-kids, .page-quran-kids) .size-row{ margin-bottom: 2px; }
+body:is(.kids, .page-kids, .page-quran-kids) .size-row-label, body:is(.kids, .page-kids, .page-quran-kids) .toggle-label{
   font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 12.5px;
   color: var(--ink-60); margin-bottom: 6px; display: block;
 }
-.size-pills{ display: flex; gap: 6px; }
-.size-pill{
+body:is(.kids, .page-kids, .page-quran-kids) .size-pills{ display: flex; gap: 6px; }
+body:is(.kids, .page-kids, .page-quran-kids) .size-pill{
   flex: 1; text-align: center; padding: 7px 0;
   border-radius: 10px; border: 1.5px solid var(--line);
   font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 12px;
   color: var(--ink-60); cursor: pointer;
 }
-.size-pill.active{ background: var(--gold); border-color: var(--gold); color: #fff; }
-.size-pill-a{ font-family: 'Baloo 2', cursive; font-weight: 800; line-height: 1; }
-.size-pill-a.sp-sm{ font-size: 11px; }
-.size-pill-a.sp-md{ font-size: 15px; }
-.size-pill-a.sp-lg{ font-size: 19px; }
-.toggle-row{ display: flex; align-items: center; justify-content: space-between; }
-.toggle-switch{
+body:is(.kids, .page-kids, .page-quran-kids) .size-pill.active{ background: var(--gold); border-color: var(--gold); color: #fff; }
+body:is(.kids, .page-kids, .page-quran-kids) .size-pill-a{ font-family: 'Baloo 2', cursive; font-weight: 800; line-height: 1; }
+body:is(.kids, .page-kids, .page-quran-kids) .size-pill-a.sp-sm{ font-size: 11px; }
+body:is(.kids, .page-kids, .page-quran-kids) .size-pill-a.sp-md{ font-size: 15px; }
+body:is(.kids, .page-kids, .page-quran-kids) .size-pill-a.sp-lg{ font-size: 19px; }
+body:is(.kids, .page-kids, .page-quran-kids) .toggle-row{ display: flex; align-items: center; justify-content: space-between; }
+body:is(.kids, .page-kids, .page-quran-kids) .toggle-switch{
   width: 40px; height: 23px; border-radius: 50px;
   border: 1.5px solid var(--line);
   background: #EDEFF6;
   position: relative; cursor: pointer;
   transition: background .15s ease;
 }
-.toggle-switch::after{
+body:is(.kids, .page-kids, .page-quran-kids) .toggle-switch::after{
   content:''; position: absolute; top: 2px; left: 2px;
   width: 17px; height: 17px; border-radius: 50%;
   background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25);
   transition: transform .15s ease;
 }
-.toggle-switch.on{ background: var(--gold); border-color: var(--gold); }
-.toggle-switch.on::after{ transform: translateX(16px); }
+body:is(.kids, .page-kids, .page-quran-kids) .toggle-switch.on{ background: var(--gold); border-color: var(--gold); }
+body:is(.kids, .page-kids, .page-quran-kids) .toggle-switch.on::after{ transform: translateX(16px); }
 
 /* ── Groupes de réglages (Coran enfants) : label + interrupteur + tailles réunis ── */
-.settings-group{ padding-bottom: 12px; }
-.settings-group + .settings-group{
+body:is(.kids, .page-kids, .page-quran-kids) .settings-group{ padding-bottom: 12px; }
+body:is(.kids, .page-kids, .page-quran-kids) .settings-group + .settings-group{
   border-top: 1px solid rgba(232,184,75,.18);
   padding-top: 12px;
 }
-.settings-group-head{
+body:is(.kids, .page-kids, .page-quran-kids) .settings-group-head{
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 8px;
 }
-.settings-group-label{
+body:is(.kids, .page-kids, .page-quran-kids) .settings-group-label{
   font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 13px;
   color: var(--ink);
 }
-.size-pills.disabled{ opacity: .4; pointer-events: none; }
+body:is(.kids, .page-kids, .page-quran-kids) .size-pills.disabled{ opacity: .4; pointer-events: none; }
 
 /* ============================================================
    RESPONSIVE

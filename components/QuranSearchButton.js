@@ -12,7 +12,9 @@ export default function QuranSearchButton({ locale }) {
   function openSearch() {
     if (typeof window.openNavSheet !== 'function') return;
     window.openNavSheet('full');
+    const loupe = document.querySelector('.sw-searchbtn');
     const input = document.getElementById('navSearch');
+    if (loupe && input && input.closest('.sw-collapsed')) { loupe.click(); return; }
     if (input) input.focus({ preventScroll: true });
   }
 

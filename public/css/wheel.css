@@ -681,3 +681,17 @@ body.night .vw-jump { background: #0D2125; border-color: rgba(232, 188, 104, .6)
 body.night .vw-jump input { color: #F6E3A8; }
 .vw-jump button { height: 36px; padding: 0 16px; border: 0; border-radius: 99px; background: #0F4A44; color: #F6E3A8; font: 600 12px 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; }
 body.night .vw-jump button { background: #E8BC68; color: #0B2A2E; }
+
+
+/* Loupe ronde de la recherche de sourate (même style que les boutons ronds du site) */
+.sw-search.sw-collapsed { display: none; }
+.sw-searchbtn {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--knob-face) padding-box, var(--gold-metal) border-box;
+  color: var(--gold); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.sw-searchbtn:active { transform: scale(0.92); }
+.sw-searchbtn.on { box-shadow: 0 0 0 3px rgba(var(--gold-rgb),0.25); }
