@@ -581,3 +581,80 @@ body.night .item.is-front .sw-medal { filter: drop-shadow(0 0 14px rgba(232, 188
 .sw-ar { left: 17%; right: 17%; top: 22%; height: 40%; font-size: calc(var(--medal-w, 160px) * 0.2); }
 .sw-ar.is-long { font-size: calc(var(--medal-w, 160px) * 0.15); }
 .sw-num { top: 66%; }
+
+/* ===== maj14 : plus de tremblement sur la sourate mémorisée (la barre de défilement apparaissait puis disparaissait) ===== */
+.page-quran .bottom-sheet.sheet--wheel { scrollbar-width: none; -ms-overflow-style: none; }
+.page-quran .bottom-sheet.sheet--wheel::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.sw .wheel-sub { min-height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden; }
+.sw-num { line-height: 1.3; white-space: nowrap; }
+.sw-actions { margin-top: 8px; }
+
+/* ===== maj15 : roulette de versets (verse-wheel.js) ===== */
+.vw-seg { display: none; }
+#surahView.vw-ready .vw-seg, .vw-seg { display: flex; }
+.vw-seg { gap: 4px; margin: 6px 16px 4px; padding: 3px; border-radius: 99px; border: 1.5px solid rgba(var(--gold-rgb), .6); background: linear-gradient(#FFFDF6, #F8F0DC); flex: none; }
+body.night .vw-seg { background: rgba(10, 42, 48, .75); border-color: rgba(232, 188, 104, .5); }
+.vw-seg button { flex: 1; height: 32px; border: 0; border-radius: 99px; background: transparent; color: #0F4A44; font: 500 12px 'Cinzel', serif; letter-spacing: .05em; cursor: pointer; padding: 0 6px; }
+body.night .vw-seg button { color: #F6E3A8; }
+.vw-seg button.vw-ar { font: 700 17px 'Amiri', serif; letter-spacing: 0; }
+.vw-seg button.vw-list { flex: 0 0 38px; display: grid; place-items: center; padding: 0; }
+.vw-seg button.on { background: #0F4A44; color: #F6E3A8; }
+body.night .vw-seg button.on { background: #E8BC68; color: #0B2A2E; }
+
+/* Mode actif : un seul texte à la fois */
+#surahView.vw-on.vw-ar .verse-phonetic, #surahView.vw-on.vw-ar .verse-translation { display: none !important; }
+#surahView.vw-on.vw-ph .verse-arabic, #surahView.vw-on.vw-ph .verse-translation { display: none !important; }
+#surahView.vw-on.vw-tr .verse-arabic, #surahView.vw-on.vw-tr .verse-phonetic { display: none !important; }
+#surahView.vw-on.vw-ph .verse-phonetic { display: block !important; zoom: 1.45; text-align: center; }
+#surahView.vw-on.vw-tr .verse-translation { display: block !important; zoom: 1.4; text-align: center; }
+#surahView.vw-on .verse-arabic { text-align: center; zoom: 1.12; }
+
+/* La roulette : les versets défilent, le verset central s'impose */
+#surahView.vw-on #surahScroll { scroll-snap-type: y proximity; padding-top: 12vh; padding-bottom: 26vh; }
+body:not(.kids) #surahView.vw-on .verse-block::before, body:not(.kids) #surahView.vw-on .verse-block::after { display: none; }
+#surahView.vw-on .surah-view-divider, #surahView.vw-on .basmala-block { display: none; }
+#surahView.vw-on .verse-block {
+  scroll-snap-align: center; scroll-margin: 0;
+  margin: 8px 6px; padding: 12px 12px 10px; border: 1.5px solid transparent; border-radius: 22px;
+  align-items: center; text-align: center;
+  opacity: calc(1 - var(--vw, 1) * .72); transform: scale(calc(1 - var(--vw, 1) * .2));
+  transition: opacity .2s, transform .2s, background .25s, border-color .25s, box-shadow .25s;
+}
+#surahView.vw-on .verse-block .verse-number { align-self: stretch; }
+#surahView.vw-on .verse-block:not(.vw-c) .verse-copy-btn,
+#surahView.vw-on .verse-block:not(.vw-c) .verse-memorize-btn { visibility: hidden; }
+#surahView.vw-on .verse-block .verse-memorize-btn { align-self: center; }
+#surahView.vw-on .verse-block.vw-c {
+  background: linear-gradient(#0E4B3E, #0A3A31); border-color: #E8BC68;
+  box-shadow: 0 0 0 4px rgba(201, 168, 76, .2), 0 12px 26px rgba(0, 0, 0, .25);
+  opacity: 1; transform: scale(1);
+}
+#surahView.vw-on .verse-block.vw-c .verse-arabic { color: #F6E3A8; }
+#surahView.vw-on .verse-block.vw-c .verse-phonetic { color: #E8BC68; }
+#surahView.vw-on .verse-block.vw-c .verse-translation { color: #EDE5CF; }
+#surahView.vw-on .verse-block.vw-c .verse-num-badge { border-color: #E8BC68; color: #F6E3A8; background: rgba(0, 0, 0, .25); }
+#surahView.vw-on .verse-block.vw-c .verse-copy-btn { color: #E8BC68; border-color: rgba(232, 188, 104, .5); }
+#surahView.vw-on .verse-block.vw-c .verse-memorize-btn { color: #F6E3A8; border-color: rgba(232, 188, 104, .6); }
+#surahView.vw-on .verse-block.playing { background: linear-gradient(#0E4B3E, #0A3A31); }
+
+/* Choix du mode (première ouverture) */
+.vw-choose { position: absolute; left: 0; right: 0; bottom: 0; top: 140px; z-index: 6; padding: 14px 18px 24px; overflow: auto; background: linear-gradient(#F6EFD9, #EDE3C6); }
+body.night .vw-choose { background: linear-gradient(#0A1B1E, #07262B); }
+.vw-choose[hidden] { display: none; }
+.vw-choose h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .08em; text-align: center; margin: 0; color: #0F4A44; }
+body.night .vw-choose h2 { color: #F6E3A8; }
+.vw-choose p { text-align: center; font: italic 13.5px 'Spectral', serif; margin: 2px 0 14px; color: var(--text3); }
+.vw-card { border: 1.5px solid rgba(var(--gold-rgb), .7); border-radius: 20px; padding: 12px 14px; margin-bottom: 10px; text-align: center; cursor: pointer; background: linear-gradient(#FFFDF6, #F8F0DC); box-shadow: 0 3px 10px rgba(0, 0, 0, .12); }
+body.night .vw-card { background: linear-gradient(#12292D, #0D2125); }
+.vw-card:active { transform: scale(.985); }
+.vw-card b { display: block; font: 600 13px 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: #0F4A44; margin-top: 2px; }
+body.night .vw-card b { color: #F6E3A8; }
+.vw-card small { font: italic 12.5px 'Spectral', serif; color: var(--text3); }
+.vw-s.ar { font: 400 27px/1.9 'Amiri', serif; direction: rtl; color: var(--arabic-color, #0E4B3C); }
+.vw-s.ph { font: italic 17px 'Spectral', serif; color: #8A6A22; padding: 12px 0; }
+body.night .vw-s.ph { color: #D8B56A; }
+.vw-s.tr { padding: 12px 0; font: 17px 'Spectral', serif; }
+.vw-dots { letter-spacing: .3em; opacity: .5; }
+.vw-rem { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font: 500 10.5px 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); cursor: pointer; }
+.vw-rem input { accent-color: #0F4A44; }
+.vw-rem span { display: none; }
