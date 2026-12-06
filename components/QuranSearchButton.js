@@ -5,17 +5,11 @@ const LABELS = {
   it: 'Cerca una sura', nl: 'Zoek een soera', pt: 'Pesquisar uma sura', tr: 'Sure ara',
 };
 
-// Ouvre la liste complète des sourates (quran.js) et place le curseur dans
-// son champ de recherche. Le focus doit rester dans le même geste tactile
-// pour que le clavier du téléphone s'ouvre.
+// Loupe de l'en-tête : le champ de recherche (créé par quran.js) prend la
+// place du titre de la page, avec la liste des sourates en dessous.
 export default function QuranSearchButton({ locale }) {
   function openSearch() {
-    if (typeof window.openNavSheet !== 'function') return;
-    window.openNavSheet('full');
-    const loupe = document.querySelector('.sw-searchbtn');
-    const input = document.getElementById('navSearch');
-    if (loupe && input && input.closest('.sw-collapsed')) { loupe.click(); return; }
-    if (input) input.focus({ preventScroll: true });
+    if (typeof window.toggleInlineSearch === 'function') window.toggleInlineSearch();
   }
 
   return (

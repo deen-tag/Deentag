@@ -1288,6 +1288,7 @@ window.DT_registerInit(() => {
 
   renderJuzCards();
   renderResumeCard();
+  initInlineSearch();
   handleNfcParams();
 
   // Filet de sécurité : la position de lecture doit être sauvegardée même si
@@ -2017,6 +2018,96 @@ function generateStars() {
 }
 window.DT_registerInit(generateStars);
 
+
+// ============================================================
+// RECHERCHE EN LIGNE (loupe de l'en-tête) — le champ prend la place du
+// titre de la page, la liste des sourates s'affiche juste dessous, sans
+// ouvrir la roue. Un appui sur une sourate l'ouvre directement.
+// ============================================================
+function qsNorm(t) {
+  return String(t || '').toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[-'’`\s]/g, '');
+}
+
+function initInlineSearch() {
+  const old = document.getElementById('qsInline');
+  if (old) old.remove();
+  document.body.classList.remove('qs-open');
+  const header = document.querySelector('.index-header');
+  if (!header) return;
+
+  const lang = getLang();
+  const box = document.createElement('div');
+  box.className = 'qs-inline';
+  box.id = 'qsInline';
+  box.innerHTML = `
+    <div class="qs-field">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input type="text" class="qs-input" id="qsInput" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" class="qs-clear" id="qsClear" aria-label="Effacer">×</button>
+    </div>
+    <div class="qs-results" id="qsResults"></div>`;
+  header.insertAdjacentElement('afterend', box);
+
+  const input = box.querySelector('#qsInput');
+  const results = box.querySelector('#qsResults');
+  const clear = box.querySelector('#qsClear');
+  input.placeholder = (SELECT_LABEL[lang] || SELECT_LABEL.fr) + '...';
+
+  function render() {
+    const l = getLang();
+    const q = input.value.trim();
+    const nq = qsNorm(q);
+    clear.style.display = q ? 'flex' : 'none';
+    const list = SURAHS.filter(s => !q ||
+      qsNorm(s.fr).includes(nq) || qsNorm(s.en).includes(nq) ||
+      s.ar.includes(q) || String(s.id) === q);
+    if (!list.length) {
+      results.innerHTML = '<div class="qs-empty">—</div>';
+      return;
+    }
+    results.innerHTML = '';
+    list.forEach(s => {
+      const type = s.type === 'mecquoise' ? (MECCAN[l] || 'Meccan') : (MEDINAN[l] || 'Medinan');
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'qs-item';
+      item.innerHTML = `
+        <span class="qs-num">${s.id}</span>
+        <span class="qs-info"><span class="qs-name">${s.fr}</span><span class="qs-meta">${type} · ${s.verses} ${VERSE_LABEL[l] || 'verses'}</span></span>
+        <span class="qs-ar">${s.ar}</span>`;
+      item.addEventListener('click', () => { closeInlineSearch(); openSurah(s.id, 1); });
+      results.appendChild(item);
+    });
+  }
+
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeInlineSearch();
+    if (e.key === 'Enter') input.blur();
+  });
+  clear.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+  render();
+}
+
+function closeInlineSearch() {
+  document.body.classList.remove('qs-open');
+  const input = document.getElementById('qsInput');
+  if (input) { input.blur(); input.value = ''; input.dispatchEvent(new Event('input')); }
+  document.querySelectorAll('.hd-circle.on').forEach(b => b.classList.remove('on'));
+}
+
+function toggleInlineSearch() {
+  if (!document.getElementById('qsInline')) initInlineSearch();
+  const opening = !document.body.classList.contains('qs-open');
+  if (!opening) { closeInlineSearch(); return; }
+  document.body.classList.add('qs-open');
+  document.querySelectorAll('.app-topbar .hd-circle').forEach(b => b.classList.add('on'));
+  const input = document.getElementById('qsInput');
+  if (input) input.focus();
+}
+
 // ============================================================
 // EXPOSITION GLOBALE — fonctions référencées par onclick="" dans le HTML
 // (content/quran/*.html) et dans les templates générés par ce fichier,
@@ -2030,6 +2121,7 @@ window.cycleSpeed            = cycleSpeed;
 window.cycleTextSize         = cycleTextSize;
 window.nextVerse             = nextVerse;
 window.openNavSheet          = openNavSheet;
+window.toggleInlineSearch    = toggleInlineSearch;
 window.prevVerse             = prevVerse;
 window.resumeLastRead        = resumeLastRead;
 window.setReciter            = setReciter;

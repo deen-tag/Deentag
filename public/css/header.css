@@ -183,3 +183,54 @@ body:not(.kids) .app-topbar .lang-option:active { background: rgba(168,127,44,0.
 body.day:not(.kids) .app-topbar--page ~ div .index-header .section-title,
 body.day:not(.kids) .hg-name { color: #10433F; }
 body.day:not(.kids) .dt-save-btn { background: #10433F; border: 2px solid #C9A84C; color: #F5F0E3; }
+
+
+/* ===== Recherche en ligne du Coran (loupe de l'en-tête) ===== */
+.app-topbar .hd-circle.on { box-shadow: 0 0 0 3px rgba(var(--gold-rgb),0.25); }
+.qs-inline { display: none; padding: 4px 14px 0; }
+body.qs-open .qs-inline { display: block; }
+body.qs-open .index-header,
+body.qs-open .resume-reading-card,
+body.qs-open #quranNavGrid { display: none !important; }
+.qs-field {
+  position: relative; display: flex; align-items: center;
+  border: 1px solid rgba(var(--gold-rgb),0.45); border-radius: 999px;
+  background: rgba(var(--gold-rgb),0.07); color: var(--gold);
+  padding: 0 12px 0 16px; gap: 10px;
+}
+.qs-field:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(var(--gold-rgb),0.10); }
+.qs-input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  color: var(--text); font-family: 'Spectral', serif; font-size: 16px; padding: 12px 0;
+}
+.qs-input::placeholder { color: var(--text3); opacity: 0.8; }
+.qs-clear {
+  display: none; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border: 0; border-radius: 50%;
+  background: rgba(var(--gold-rgb),0.16); color: var(--gold); font-size: 18px; line-height: 1; cursor: pointer;
+}
+.qs-results {
+  margin-top: 10px; overflow-y: auto; overscroll-behavior: contain;
+  max-height: calc(var(--app-vh, 100svh) - 200px);
+  -webkit-overflow-scrolling: touch;
+}
+.qs-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  padding: 10px 6px; border: 0; border-bottom: 1px solid rgba(var(--gold-rgb),0.15);
+  background: transparent; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.qs-item:active { background: rgba(var(--gold-rgb),0.08); }
+.qs-num {
+  flex-shrink: 0; min-width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(var(--gold-rgb),0.5); color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: 12px;
+}
+.qs-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.qs-name { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.04em; color: var(--text); }
+.qs-meta { font-family: 'Spectral', serif; font-style: italic; font-size: 12.5px; color: var(--text3); }
+.qs-ar { font-family: 'Amiri', 'Scheherazade New', serif; font-size: 22px; color: var(--gold); }
+.qs-empty { padding: 24px; text-align: center; color: var(--text3); }
+body.day .qs-field { background: linear-gradient(180deg, #fffcf3, #f7f0dc); border-color: rgba(168,127,44,0.55); color: #8B6914; }
+body.day .qs-num, body.day .qs-ar { color: #8B6914; border-color: rgba(168,127,44,0.55); }
+body.day .qs-item { border-bottom-color: rgba(168,127,44,0.25); }

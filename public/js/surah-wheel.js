@@ -148,6 +148,13 @@
       searchBtn.classList.remove('on');
     }
     searchBtn.addEventListener('click', function () {
+      /* Même recherche que la loupe de l'en-tête : on referme la feuille et
+         on ouvre le champ de la page (dans le même geste, pour le clavier). */
+      if (window.toggleInlineSearch && document.getElementById('qsInline') && window.closeSheet) {
+        window.closeSheet();
+        if (!document.body.classList.contains('qs-open')) window.toggleInlineSearch();
+        return;
+      }
       if (searchWrap.classList.contains('sw-collapsed')) openSearch();
       else { input.value = ''; results.innerHTML = ''; if (listMode) opts.renderList(list, ''); closeSearch(); }
     });
