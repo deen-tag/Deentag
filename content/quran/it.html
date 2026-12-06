@@ -317,7 +317,13 @@
 
     <!-- BARRE AUDIO -->
     <div class="surah-audio-bar">
-      <button type="button" class="audio-reciter-pill" id="audioReciterBtn" onclick="toggleReciterMenu()" title="Recitatore" aria-label="Recitatore" aria-haspopup="listbox" aria-expanded="false">
+      <button type="button" class="audio-reciter-pill" id="audioSurahBtn" onclick="toggleSurahMenu()" title="Sura" aria-label="Sura" aria-haspopup="listbox" aria-expanded="false">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>
+        <span id="audioSurahName">Al-Fatiha</span>
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="audio-reciter-menu" id="audioSurahMenu" role="listbox" aria-label="Sura" hidden></div>
+      <button type="button" class="audio-reciter-pill audio-reciter-pill--bottom" id="audioReciterBtn" onclick="toggleReciterMenu()" title="Recitatore" aria-label="Recitatore" aria-haspopup="listbox" aria-expanded="false">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
         <span id="audioReciterName">Al-Afasy</span>
         <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>

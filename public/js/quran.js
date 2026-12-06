@@ -576,6 +576,7 @@ function openSurah(surahId, startVerse) {
   if (!surah) { sheetTransitioning = false; return; }
 
   currentSurahId = surahId;
+  syncSurahPill();
 
   const sheet     = document.getElementById('bottomSheet');
   const listView  = document.getElementById('listView');
@@ -1138,6 +1139,7 @@ function toggleReciterMenu() {
   const btn  = document.getElementById('audioReciterBtn');
   if (!menu) return;
   const willOpen = menu.hidden;
+  closeSurahMenu();
   menu.hidden = !willOpen;
   if (btn) btn.setAttribute('aria-expanded', String(willOpen));
   // Le champ « aller au verset » (verse-wheel.js) occupe la même zone : on le ferme
@@ -1147,6 +1149,52 @@ function toggleReciterMenu() {
   }
 }
 
+function syncSurahPill() {
+  const name = document.getElementById('audioSurahName');
+  const s = SURAHS.find(x => x.id === currentSurahId);
+  if (name && s) name.textContent = s.id + '. ' + s.fr;
+}
+
+function buildSurahMenu() {
+  syncSurahPill();
+  const menu = document.getElementById('audioSurahMenu');
+  if (!menu) return;
+  const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  menu.innerHTML = SURAHS.map(s => {
+    const on = s.id === currentSurahId;
+    return `<button type="button" class="reciter-opt${on ? ' active' : ''}" role="option" aria-selected="${on}" onclick="event.stopPropagation();chooseSurah(${s.id})"><span>${s.id}. ${s.fr}</span>${check}</button>`;
+  }).join('');
+}
+
+function toggleSurahMenu() {
+  const menu = document.getElementById('audioSurahMenu');
+  const btn  = document.getElementById('audioSurahBtn');
+  if (!menu) return;
+  const willOpen = menu.hidden;
+  closeReciterMenu();
+  if (willOpen) buildSurahMenu();
+  menu.hidden = !willOpen;
+  if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+  if (willOpen) {
+    const jump = document.querySelector('.vw-jump');
+    if (jump) jump.hidden = true;
+    const act = menu.querySelector('.active');
+    if (act) act.scrollIntoView({ block: 'center' });
+  }
+}
+
+function closeSurahMenu() {
+  const menu = document.getElementById('audioSurahMenu');
+  const btn  = document.getElementById('audioSurahBtn');
+  if (menu) menu.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function chooseSurah(id) {
+  closeSurahMenu();
+  if (id !== currentSurahId) openSurah(id, 1);
+}
+
 function closeReciterMenu() {
   const menu = document.getElementById('audioReciterMenu');
   const btn  = document.getElementById('audioReciterBtn');
@@ -1154,33 +1202,12 @@ function closeReciterMenu() {
   if (btn) btn.setAttribute('aria-expanded', 'false');
 }
 
-// Écoute d'un récitateur depuis la roue de la page d'accueil : Al-Fatiha, verset par verset.
-// Un second toucher sur la même voix arrête l'écoute.
-let previewAudio = null, previewId = null, previewVerse = 0;
-
-function stopPreview() {
-  if (previewAudio) { previewAudio.onended = null; previewAudio.onerror = null; previewAudio.pause(); previewAudio = null; }
-  previewId = null;
-  markReciterCards();
-}
-
+// Depuis la roue d'accueil : choisit la voix et ouvre le lecteur sur la dernière sourate lue
+// (Al-Fatiha au premier passage). Rien ne démarre tout seul : on appuie sur lecture.
 function previewReciter(id) {
-  if (previewId === id) { stopPreview(); return; }
-  stopPreview();
   setReciter(id);
-  previewId = id;
-  previewVerse = 1;
-  const playNext = () => {
-    if (previewId !== id) return;
-    if (previewVerse > 7) { stopPreview(); return; }
-    const a = new Audio('https://cdn.islamic.network/quran/audio/128/' + id + '/' + previewVerse + '.mp3');
-    previewAudio = a;
-    a.onended = () => { previewVerse++; playNext(); };
-    a.onerror = () => stopPreview();
-    a.play().catch(() => stopPreview());
-  };
-  playNext();
-  markReciterCards();
+  const last = getLastRead();
+  openSurah(last && last.surahId ? last.surahId : 1, last && last.verse ? last.verse : 1);
 }
 
 // Coche la voix choisie sous son médaillon (▶ pendant l'écoute)
@@ -1189,7 +1216,7 @@ function markReciterCards() {
     const sub = card.querySelector('.qnav-sub');
     if (!sub) return;
     const id = card.dataset.reciter;
-    sub.textContent = id === previewId ? '▶' : (id === currentReciter ? '✓' : '');
+    sub.textContent = id === currentReciter ? '✓' : '';
   });
 }
 
@@ -1349,6 +1376,7 @@ window.DT_registerInit(() => {
   // Fermer la liste des récitateurs au clic extérieur
   document.addEventListener('click', e => {
     if (!e.target.closest('#audioReciterMenu') && !e.target.closest('#audioReciterBtn')) closeReciterMenu();
+    if (!e.target.closest('#audioSurahMenu') && !e.target.closest('#audioSurahBtn')) closeSurahMenu();
   });
 
   // Désactiver clic droit
@@ -2177,6 +2205,7 @@ window.toggleSurahMemorized  = toggleSurahMemorized;
 window.openJuzSheet          = openJuzSheet;
 
 window.addEventListener('load', markReciterCards);
-window.addEventListener('pagehide', stopPreview);
 window.previewReciter = previewReciter;
+window.toggleSurahMenu = toggleSurahMenu;
+window.chooseSurah = chooseSurah;
 })();

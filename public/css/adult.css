@@ -3781,3 +3781,8 @@ body.night .nav-item-sub { color: var(--gold-light); opacity: 0.7; }
   color: var(--gold);
   pointer-events: none;
 }
+
+
+/* Pastille récitateur en bas du cadre du lecteur, pastille sourate en haut */
+.audio-reciter-pill--bottom { top: auto; bottom: -15px; }
+.surah-audio-bar { margin-bottom: 18px; }
