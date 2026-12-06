@@ -213,7 +213,7 @@ body.qs-open .wheel-plate { display: none !important; }
 }
 .qs-results {
   margin-top: 10px; overflow-y: auto; overscroll-behavior: contain;
-  max-height: calc(var(--app-vh, 100svh) - 200px);
+  max-height: calc(var(--app-vh, 100svh) - 200px); padding-bottom: 90px;
   -webkit-overflow-scrolling: touch;
 }
 .qs-item {

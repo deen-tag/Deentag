@@ -2053,7 +2053,10 @@ function initInlineSearch() {
   const input = box.querySelector('#qsInput');
   const results = box.querySelector('#qsResults');
   const clear = box.querySelector('#qsClear');
-  input.placeholder = (SELECT_LABEL[lang] || SELECT_LABEL.fr) + '...';
+  const QS_LABEL = {
+    fr:'Rechercher une sourate', en:'Search a surah', es:'Buscar una sura', de:'Sure suchen', it:'Cerca una sura', nl:'Zoek een soera', pt:'Pesquisar uma sura', tr:'Sure ara'
+  };
+  input.placeholder = (QS_LABEL[lang] || QS_LABEL.fr) + '...';
 
   function render() {
     const l = getLang();
