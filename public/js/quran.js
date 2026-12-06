@@ -206,21 +206,8 @@ const RECITERS = [
   { id:'ar.alafasy',             name:'Al-Afasy' },
   { id:'ar.abdulbasitmurattal',  name:'Abdul Basit' },
   { id:'ar.husary',              name:'Al-Husary' },
-  { id:'ar.husarymujawwad',      name:'Al-Husary (Mujawwad)' },
   { id:'ar.minshawi',            name:'Al-Minshawi' },
-  { id:'ar.minshawimujawwad',    name:'Al-Minshawi (Mujawwad)' },
   { id:'ar.muhammadayyoub',      name:'Muhammad Ayyoub' },
-  { id:'ar.abdurrahmaansudais',  name:'Sudais' },
-  { id:'ar.saoodshuraym',        name:'Shuraym' },
-  { id:'ar.mahermuaiqly',        name:'Maher Al-Muaiqly' },
-  { id:'ar.hudhaify',            name:'Al-Hudhaify' },
-  { id:'ar.shaatree',            name:'Ash-Shaatree' },
-  { id:'ar.hanirifai',           name:'Hani Ar-Rifai' },
-  { id:'ar.ahmedajamy',          name:'Ahmed Al-Ajamy' },
-  { id:'ar.muhammadjibreel',     name:'Muhammad Jibreel' },
-  { id:'ar.ibrahimakhbar',       name:'Ibrahim Al-Akhdar' },
-  { id:'ar.abdullahbasfar',      name:'Abdullah Basfar' },
-  { id:'ar.aymanswoaid',         name:'Ayman Sowaid' },
 ];
 if (!RECITERS.some(r => r.id === currentReciter)) currentReciter = RECITERS[0].id;
 
