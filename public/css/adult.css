@@ -3297,6 +3297,7 @@ body.night .audio-reciter-pill {
   display: flex; flex-direction: column; gap: 2px; padding: 6px;
   background: var(--bg2); border: 1px solid var(--gold); border-radius: 14px;
   box-shadow: 0 8px 28px rgba(0,0,0,.28);
+  max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
 }
 .audio-reciter-menu[hidden] { display: none; }
 body.night .audio-reciter-menu { border-color: rgba(var(--gold-rgb), .4); box-shadow: 0 8px 32px rgba(0,0,0,.55); }
