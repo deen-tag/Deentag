@@ -658,3 +658,26 @@ body.night .vw-s.ph { color: #D8B56A; }
 .vw-rem { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font: 500 10.5px 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); cursor: pointer; }
 .vw-rem input { accent-color: #0F4A44; }
 .vw-rem span { display: none; }
+
+/* ===== maj16 : finitions de la roulette de versets ===== */
+/* Basmala : affichée en tête en mode arabe */
+#surahView.vw-on.vw-ar .basmala-block { display: block; border-bottom: 0; margin-bottom: 4px; padding-bottom: 6px; }
+/* Moins de vide entre les versets : les boutons du verset central sont posés en bas du bloc */
+#surahView.vw-on .verse-block { position: relative; padding-bottom: 50px; margin: 4px 6px; }
+#surahView.vw-on .verse-block .verse-memorize-btn { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); margin: 0; }
+/* Boutons du lecteur en crème et or */
+body .surah-audio-bar .audio-prev-btn, body .surah-audio-bar .audio-next-btn, body .surah-audio-bar .audio-speed-btn {
+  border: 1.5px solid rgba(var(--gold-rgb), .65); color: #0F4A44;
+  background: linear-gradient(#FFFDF6, #F8F0DC);
+}
+body.night .surah-audio-bar .audio-prev-btn, body.night .surah-audio-bar .audio-next-btn, body.night .surah-audio-bar .audio-speed-btn {
+  background: rgba(10, 42, 48, .75); color: #F6E3A8; border-color: rgba(232, 188, 104, .55);
+}
+/* Saut à un numéro de verset */
+.vw-jump { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 8; display: flex; gap: 8px; padding: 8px; border-radius: 99px; border: 1.5px solid rgba(var(--gold-rgb), .7); background: linear-gradient(#FFFDF6, #F8F0DC); box-shadow: 0 8px 22px rgba(0, 0, 0, .25); }
+body.night .vw-jump { background: #0D2125; border-color: rgba(232, 188, 104, .6); }
+.vw-jump[hidden] { display: none; }
+.vw-jump input { width: 86px; height: 36px; border: 1px solid rgba(var(--gold-rgb), .5); border-radius: 99px; text-align: center; font: 600 16px 'Cinzel', serif; background: transparent; color: #0F4A44; outline: none; }
+body.night .vw-jump input { color: #F6E3A8; }
+.vw-jump button { height: 36px; padding: 0 16px; border: 0; border-radius: 99px; background: #0F4A44; color: #F6E3A8; font: 600 12px 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; }
+body.night .vw-jump button { background: #E8BC68; color: #0B2A2E; }
