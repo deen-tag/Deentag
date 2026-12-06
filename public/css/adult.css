@@ -3274,8 +3274,8 @@ body.night .audio-play-btn svg { stroke: var(--gold); }
   position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 6px;
   height: 28px; padding: 0 12px; border-radius: 14px;
-  border: 1.5px solid rgba(var(--gold-rgb), .65);
-  background: linear-gradient(#FFFDF6, #F8F0DC); color: #0F4A44;
+  border: 2px solid transparent;
+  background: var(--knob-face) padding-box, var(--gold-metal) border-box; color: #0F4A44;
   font: 600 9.5px 'Cinzel', serif; letter-spacing: .1em; white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0,0,0,.14);
   cursor: pointer; z-index: 11; -webkit-tap-highlight-color: transparent;
@@ -3287,8 +3287,7 @@ body.night .audio-play-btn svg { stroke: var(--gold); }
 .audio-reciter-pill svg:last-child { transition: transform .2s; }
 .audio-reciter-pill[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
 body.night .audio-reciter-pill {
-  background: rgba(10, 42, 48, .92); color: #F6E3A8;
-  border-color: rgba(232, 188, 104, .55); box-shadow: 0 2px 8px rgba(0,0,0,.4);
+  color: #F6E3A8; border-color: transparent; box-shadow: 0 2px 8px rgba(0,0,0,.4);
 }
 
 /* Liste des voix : s'ouvre au-dessus de la pastille */

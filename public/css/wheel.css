@@ -665,13 +665,13 @@ body.night .vw-s.ph { color: #D8B56A; }
 /* Moins de vide entre les versets : les boutons du verset central sont posés en bas du bloc */
 #surahView.vw-on .verse-block { position: relative; padding-bottom: 50px; margin: 4px 6px; }
 #surahView.vw-on .verse-block .verse-memorize-btn { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); margin: 0; }
-/* Boutons du lecteur en crème et or */
+/* Boutons du lecteur : même anneau doré que la croix, jour et nuit */
 body .surah-audio-bar .audio-prev-btn, body .surah-audio-bar .audio-next-btn, body .surah-audio-bar .audio-speed-btn {
-  border: 1.5px solid rgba(var(--gold-rgb), .65); color: #0F4A44;
-  background: linear-gradient(#FFFDF6, #F8F0DC);
+  border: 2px solid transparent; color: #0F4A44;
+  background: var(--knob-face) padding-box, var(--gold-metal) border-box;
 }
 body.night .surah-audio-bar .audio-prev-btn, body.night .surah-audio-bar .audio-next-btn, body.night .surah-audio-bar .audio-speed-btn {
-  background: rgba(10, 42, 48, .75); color: #F6E3A8; border-color: rgba(232, 188, 104, .55);
+  color: #F6E3A8; border-color: transparent;
 }
 /* Saut à un numéro de verset */
 .vw-jump { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 8; display: flex; gap: 8px; padding: 8px; border-radius: 99px; border: 1.5px solid rgba(var(--gold-rgb), .7); background: linear-gradient(#FFFDF6, #F8F0DC); box-shadow: 0 8px 22px rgba(0, 0, 0, .25); }
