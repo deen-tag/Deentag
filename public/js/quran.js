@@ -198,17 +198,17 @@ var audioCurrentVerse   = 0;
 var audioVerseList      = [];
 var audioPlaying        = false;
 var audioSpeed          = 1;
-var currentReciter      = localStorage.getItem('quran_reciter') || 'ar.alafasy';
+var currentReciter      = ({ 'ar.abdulbasit': 'ar.abdulbasitmurattal', 'ar.sudais': 'ar.abdurrahmaansudais' })[localStorage.getItem('quran_reciter')] || localStorage.getItem('quran_reciter') || 'ar.alafasy';
 var cachedVerses        = {};
 
 // Voix proposées dans la barre audio (mêmes identifiants qu'avant : cdn.islamic.network)
 const RECITERS = [
   { id:'ar.alafasy',        name:'Al-Afasy' },
-  { id:'ar.abdulbasit',     name:'Abdul Basit' },
+  { id:'ar.abdulbasitmurattal',     name:'Abdul Basit' },
   { id:'ar.husary',         name:'Al-Husary' },
   { id:'ar.minshawi',       name:'Al-Minshawi' },
   { id:'ar.muhammadayyoub', name:'Muhammad Ayyoub' },
-  { id:'ar.sudais',         name:'Sudais' },
+  { id:'ar.abdurrahmaansudais',         name:'Sudais' },
 ];
 if (!RECITERS.some(r => r.id === currentReciter)) currentReciter = RECITERS[0].id;
 
