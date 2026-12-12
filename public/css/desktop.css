@@ -1,0 +1,61 @@
+/* ============================================================
+   Version ordinateur (écrans larges uniquement)
+   - Ne touche NI le téléphone (< 900px) NI l'application Android (html.is-app).
+   - Chargé en dernier : il remplace la colonne étroite de 560px de polish.css.
+   - Une section par page. Les pages pas encore traitées gardent la colonne de 560px.
+   ============================================================ */
+
+@media (min-width: 900px) {
+
+  /* ---------- SOCLE COMMUN (toutes les pages adultes) ---------- */
+  html:not(.is-app) body:not(.kids) { max-width: 1040px; }
+  html:not(.is-app) body:not(.kids)::before,
+  html:not(.is-app) body:not(.kids) .dt-sticky {
+    left: calc(50% - 520px) !important; right: calc(50% - 520px) !important;
+  }
+  html:not(.is-app) body:not(.kids).sheet-locked { width: 1040px; left: calc(50% - 520px); }
+  /* Barre du bas : compacte et centrée, pas étirée sur 1040px */
+  html:not(.is-app) body:not(.kids) .app-tabbar {
+    left: calc(50% - 320px) !important; right: calc(50% - 320px) !important;
+  }
+  /* Fiche de lecture (invocation, sourate...) : colonne de lecture confortable */
+  html:not(.is-app) body:not(.kids) .bottom-sheet {
+    left: calc(50% - 400px) !important; right: calc(50% - 400px) !important;
+  }
+
+  /* Onglets de sections (Invocations) : centrés quand il y a de la place */
+  html:not(.is-app) body:not(.kids) #sectionNav { justify-content: center; }
+
+  /* ---------- ACCUEIL ---------- */
+  html:not(.is-app) body:has(#homeNavGrid) { max-width: 1040px; }
+  html:not(.is-app) body:has(#homeNavGrid)::before {
+    left: calc(50% - 520px) !important; right: calc(50% - 520px) !important;
+  }
+
+  /* En-tête : un peu plus grand et plus aéré */
+  html:not(.is-app) body:has(#homeNavGrid) .app-topbar { height: 72px; padding: 0 28px; }
+  html:not(.is-app) body:has(#homeNavGrid) .app-topbar-logo { width: 62px; height: 62px; }
+  html:not(.is-app) body:has(#homeNavGrid) .index-brand { font-size: 22px; margin-top: 6px; }
+  html:not(.is-app) body:has(#homeNavGrid) .index-header .section-title { font-size: 20px; margin-bottom: 10px; }
+  html:not(.is-app) body:has(#homeNavGrid) .index-header .home-greeting-phrase { font-size: 14px; }
+  html:not(.is-app) body:has(#homeNavGrid) .index-header .home-greeting-btn { font-size: 15px; padding: 5px 22px; }
+
+  /* Horaires de prière : pleine largeur de la page, plus grands */
+  html:not(.is-app) body:has(#homeNavGrid) .prayer-gauge {
+    margin: 8px 40px 28px; padding: 14px 24px 16px; border-radius: 28px;
+  }
+  html:not(.is-app) body:has(#homeNavGrid) .prayer-gauge .pg-col { height: 104px; padding-top: 10px; }
+  html:not(.is-app) body:has(#homeNavGrid) .prayer-gauge .pg-icon { width: 46px; height: 37px; }
+
+  /* Les 4 grandes sections sur une seule rangée */
+  html:not(.is-app) body:has(#homeNavGrid) .home-nav-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 10px 40px 60px;
+  }
+  html:not(.is-app) body:has(#homeNavGrid) .home-nav-grid .cat-card { height: 270px; }
+  html:not(.is-app) body:has(#homeNavGrid) .home-nav-grid .cat-icon-circle .cat-icon { max-height: 215px; }
+  html:not(.is-app) body:has(#homeNavGrid) .home-nav-grid .cat-label {
+    font-size: 13px; padding: 6px 14px;
+  }
+}

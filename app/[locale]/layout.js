@@ -107,6 +107,7 @@ export default async function LocaleLayout({ children, params }) {
         <link rel="stylesheet" href="/css/detail.css" />
         <link rel="stylesheet" href="/css/native.css" />
         <link rel="stylesheet" href="/css/header.css" />
+        <link rel="stylesheet" href="/css/desktop.css" />
         {/* Détecte l'application Android (Capacitor) : les styles "is-app" de
             native.css ne s'appliquent que là, le site web garde son apparence.
             Le splash n'est montré qu'à la première page de la session. */}

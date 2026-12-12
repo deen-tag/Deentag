@@ -126,9 +126,11 @@
   function layout(w) {
     var width = w.stage.clientWidth;
     if (!width) return;
-    var size = Math.round(Math.min(width * 0.57, 218));
+    // Grand écran (hors appli Android) : roue plus grande ; téléphone inchangé.
+    var big = window.innerWidth >= 900 && !document.documentElement.classList.contains('is-app');
+    var size = Math.round(Math.min(width * 0.57, big ? 300 : 218));
     w.width = width;
-    w.rx = Math.min(width * 0.35, 160);
+    w.rx = Math.min(width * 0.35, big ? 330 : 160);
     w.ry = size * 0.48;
     w.cy = w.ry + size * 0.2 + 8; // place pour le médaillon du fond
     var height = Math.round(w.cy + w.ry + size / 2 + 6);
