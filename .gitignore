@@ -1,0 +1,20 @@
+# Dépendances (recréées par `npm install`)
+node_modules/
+android-app/node_modules/
+
+# Dossiers de build générés
+.next/
+out/
+build/
+
+# Secrets et réglages locaux
+.env
+.env.local
+.env.*.local
+.vercel
+
+# Fichiers système et journaux
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
