@@ -21,7 +21,7 @@ export default async function ShopPage({ params }) {
   return (
     <>
       <SetBodyMeta page="shop" extraClass="shop-page" />
-      <Topbar locale={locale} />
+      <Topbar locale={locale} langMenu />
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <Script src="/js/duas.js" strategy="afterInteractive" />
       <Script src="/js/app.js" strategy="afterInteractive" />
