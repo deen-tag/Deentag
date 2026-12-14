@@ -10,6 +10,9 @@
     "enableLocation": "Ativar minha localização",
     "greetingDefault": "As-salamu alaykum · Crie seu perfil"
   },
+  "footer": {
+    "tagline": "Um lembrete discreto, pensado para acompanhar o seu dia a dia."
+  },
   "nav": {
     "invocations": "Súplicas",
     "coran": "Alcorão",

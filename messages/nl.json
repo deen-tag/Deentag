@@ -10,6 +10,9 @@
     "enableLocation": "Mijn locatie inschakelen",
     "greetingDefault": "As-salamu alaykum · Maak je profiel aan"
   },
+  "footer": {
+    "tagline": "Een discrete herinnering, gemaakt voor je dagelijks leven."
+  },
   "nav": {
     "invocations": "Smeekbeden",
     "coran": "Koran",

@@ -10,6 +10,9 @@
     "enableLocation": "Activer ma position",
     "greetingDefault": "As-salāmou 'aleykoum · Créez votre profil"
   },
+  "footer": {
+    "tagline": "Un rappel discret, pensé pour accompagner votre quotidien."
+  },
   "nav": {
     "invocations": "Invocations",
     "coran": "Coran",

@@ -10,6 +10,9 @@
     "enableLocation": "Konumumu etkinleştir",
     "greetingDefault": "Esselamü aleyküm · Profilini oluştur"
   },
+  "footer": {
+    "tagline": "Gündelik hayatınıza eşlik etmek için tasarlanmış gösterişsiz bir hatırlatıcı."
+  },
   "nav": {
     "invocations": "Dualar",
     "coran": "Kur'an",

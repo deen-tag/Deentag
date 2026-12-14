@@ -4,6 +4,7 @@ import { getMessages } from '../../../lib/get-messages';
 import { getPageHtml } from '../../../lib/get-page-html';
 import { LOCALES } from '../../../lib/i18n-config';
 import Topbar from '../../../components/Topbar';
+import Footer from '../../../components/Footer';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -23,6 +24,7 @@ export default async function InvocationsPage({ params }) {
       <SetBodyMeta page="invocations"  />
       <Topbar locale={locale} />
       <div dangerouslySetInnerHTML={{ __html: html }} />
+      <Footer locale={locale} />
       <Script src="/js/duas.js" strategy="afterInteractive" />
       <Script src="/js/app.js" strategy="afterInteractive" />
       <Script src="/js/radial.js" strategy="afterInteractive" />

@@ -5,6 +5,7 @@ import { LOCALES } from '../../lib/i18n-config';
 import LangMenu from '../../components/LangMenu';
 import ThemeToggle from '../../components/ThemeToggle';
 import SetBodyMeta from '../../components/SetBodyMeta';
+import Footer from '../../components/Footer';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -123,6 +124,8 @@ export default async function HomePage({ params }) {
           <div className="cat-label">{t.nav.boutique}</div>
         </Link>
       </div>
+
+      <Footer locale={locale} />
 
       {/* Scripts existants, inchangés — chargés après le contenu interactif */}
       <Script src="/js/duas.js" strategy="afterInteractive" />

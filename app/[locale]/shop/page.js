@@ -4,6 +4,7 @@ import { getMessages } from '../../../lib/get-messages';
 import { getPageHtml } from '../../../lib/get-page-html';
 import { LOCALES } from '../../../lib/i18n-config';
 import Topbar from '../../../components/Topbar';
+import Footer from '../../../components/Footer';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -23,6 +24,7 @@ export default async function ShopPage({ params }) {
       <SetBodyMeta page="shop" extraClass="shop-page" />
       <Topbar locale={locale} langMenu />
       <div dangerouslySetInnerHTML={{ __html: html }} />
+      <Footer locale={locale} />
       <Script src="/js/duas.js" strategy="afterInteractive" />
       <Script src="/js/app.js" strategy="afterInteractive" />
       <Script src="/js/nav.js" strategy="afterInteractive" />

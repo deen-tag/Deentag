@@ -10,6 +10,9 @@
     "enableLocation": "Attiva la mia posizione",
     "greetingDefault": "As-salamu alaykum · Crea il tuo profilo"
   },
+  "footer": {
+    "tagline": "Un promemoria discreto, pensato per accompagnare la tua quotidianità."
+  },
   "nav": {
     "invocations": "Invocazioni",
     "coran": "Corano",
