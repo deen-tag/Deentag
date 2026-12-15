@@ -1,0 +1,368 @@
+/* ============================================================
+   Version ordinateur (écrans larges uniquement)
+   - Ne touche NI le téléphone (< 900px) NI l'application Android (html.is-app).
+   - Chargé en dernier : il remplace la colonne étroite de 560px de polish.css.
+   - Une section par page. Les pages pas encore traitées gardent la colonne de 560px.
+   ============================================================ */
+
+@media (min-width: 900px) {
+
+  /* ---------- SOCLE COMMUN (toutes les pages adultes) ---------- */
+  html:not(.is-app) body:not(.kids) { max-width: 1040px; }
+  html:not(.is-app) body:not(.kids)::before,
+  html:not(.is-app) body:not(.kids) .dt-sticky {
+    left: calc(50% - 520px) !important; right: calc(50% - 520px) !important;
+  }
+  html:not(.is-app) body:not(.kids).sheet-locked { width: 1040px; left: calc(50% - 520px); }
+  /* Barre du bas : compacte et centrée, pas étirée sur 1040px */
+  html:not(.is-app) body:not(.kids) .app-tabbar {
+    left: calc(50% - 320px) !important; right: calc(50% - 320px) !important;
+  }
+  /* Fiche de lecture (invocation, sourate...) : colonne de lecture confortable */
+  html:not(.is-app) body:not(.kids) .bottom-sheet {
+    left: calc(50% - 400px) !important; right: calc(50% - 400px) !important;
+  }
+
+  /* Onglets de sections (Invocations) : centrés quand il y a de la place */
+  html:not(.is-app) body:not(.kids) #sectionNav { justify-content: center; }
+
+  /* ---------- ACCUEIL ---------- */
+  html:not(.is-app) body:has(#homeNavGrid) { max-width: 1040px; }
+  html:not(.is-app) body:has(#homeNavGrid)::before {
+    left: calc(50% - 520px) !important; right: calc(50% - 520px) !important;
+  }
+
+  /* En-tête : un peu plus grand et plus aéré */
+  html:not(.is-app) body:has(#homeNavGrid) .app-topbar { height: 72px; padding: 0 28px; }
+  html:not(.is-app) body:has(#homeNavGrid) .app-topbar-logo { width: 62px; height: 62px; }
+  html:not(.is-app) body:has(#homeNavGrid) .index-brand { font-size: 22px; margin-top: 6px; }
+  html:not(.is-app) body:has(#homeNavGrid) .index-header .section-title { font-size: 20px; margin-bottom: 10px; }
+  html:not(.is-app) body:has(#homeNavGrid) .index-header .home-greeting-phrase { font-size: 14px; }
+  html:not(.is-app) body:has(#homeNavGrid) .index-header .home-greeting-btn { font-size: 15px; padding: 5px 22px; }
+
+  /* Horaires de prière : pleine largeur de la page, plus grands */
+  html:not(.is-app) body:has(#homeNavGrid) .prayer-gauge {
+    margin: 8px 40px 28px; padding: 14px 24px 16px; border-radius: 28px;
+  }
+  html:not(.is-app) body:has(#homeNavGrid) .prayer-gauge .pg-col { height: 104px; padding-top: 10px; }
+  html:not(.is-app) body:has(#homeNavGrid) .prayer-gauge .pg-icon { width: 46px; height: 37px; }
+
+  /* Les 4 grandes sections sur une seule rangée */
+  html:not(.is-app) body:has(#homeNavGrid) .home-nav-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 10px 40px 60px;
+  }
+  html:not(.is-app) body:has(#homeNavGrid) .home-nav-grid .cat-card { height: 270px; }
+  html:not(.is-app) body:has(#homeNavGrid) .home-nav-grid .cat-icon-circle .cat-icon { max-height: 215px; }
+  html:not(.is-app) body:has(#homeNavGrid) .home-nav-grid .cat-label {
+    font-size: 13px; padding: 6px 14px;
+  }
+}
+
+
+/* ============================================================
+   BOUTIQUE — mise à niveau (tous écrans) + version ordinateur
+   ============================================================ */
+
+/* Icônes des 4 cartes : médaillons dorés du site au lieu des emojis */
+.shop-page .dt-content-icon--medal {
+  display: block; width: 58px; height: 58px; font-size: 0; margin: 0 0 10px; opacity: 1;
+  object-fit: contain; filter: drop-shadow(0 2px 4px rgba(90,65,10,0.18));
+}
+
+/* La barre « Réserver » ne cache plus la navigation du bas :
+   elle se pose au-dessus de la barre quand celle-ci est visible,
+   et redescend quand la barre se cache au défilement. */
+.shop-page .dt-sticky { transition: bottom 0.3s cubic-bezier(0.32,0.72,0,1); }
+body.shop-page:has(.app-tabbar.tabbar-ready:not(.tabbar-hidden)) .dt-sticky {
+  bottom: calc(83px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 900px) {
+
+  /* Tout est centré et aéré, comme une vraie page produit */
+  html:not(.is-app) body.shop-page .dt-h2,
+  html:not(.is-app) body.shop-page .dt-lead { text-align: center; margin-left: auto; margin-right: auto; }
+  html:not(.is-app) body.shop-page .dt-h2 { font-size: 30px; }
+  html:not(.is-app) body.shop-page .dt-lead { max-width: 620px !important; font-size: 17px; line-height: 1.65; }
+  html:not(.is-app) body.shop-page .dt-sep { max-width: 520px; margin-left: auto; margin-right: auto; }
+  html:not(.is-app) body.shop-page section { padding-left: 48px; padding-right: 48px; }
+
+
+  /* Fonctionnement : 3 étapes côte à côte */
+  html:not(.is-app) body.shop-page .dt-steps-list {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 32px auto 0; padding: 0;
+  }
+  html:not(.is-app) body.shop-page .dt-step-item { flex-direction: column; align-items: center; text-align: center; }
+  html:not(.is-app) body.shop-page .dt-step-item::before,
+  html:not(.is-app) body.shop-page .dt-step-item::after { display: none; }
+  html:not(.is-app) body.shop-page .dt-step-title { font-size: 13px; }
+  html:not(.is-app) body.shop-page .dt-step-desc { font-size: 16px; }
+  html:not(.is-app) body.shop-page .dt-gesture-visual { justify-content: center; margin-top: 34px; }
+  html:not(.is-app) body.shop-page .dt-cta-inline { max-width: 420px; margin: 24px auto 0; display: flex; }
+
+  /* Captures de l'app : trois écrans bien centrés */
+  html:not(.is-app) body.shop-page .dt-screens {
+    display: flex; justify-content: center; gap: 28px; overflow: visible; margin-top: 34px;
+  }
+  html:not(.is-app) body.shop-page .dt-screen { flex: 0 0 230px; }
+
+  /* Contenu : 4 cartes sur une ligne */
+  html:not(.is-app) body.shop-page .dt-content-grid {
+    grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 960px; margin-left: auto; margin-right: auto;
+  }
+  html:not(.is-app) body.shop-page .dt-content-card { min-height: 190px; padding: 24px 20px; }
+  html:not(.is-app) body.shop-page .dt-content-title { font-size: 12px; }
+  html:not(.is-app) body.shop-page .dt-content-desc { font-size: 15px; line-height: 1.55; }
+  html:not(.is-app) body.shop-page .dt-langs { max-width: 700px; margin: 0 auto; justify-content: center; }
+  html:not(.is-app) body.shop-page .dt-langs-label { text-align: center; }
+
+  /* La montre : 3 photos égales au lieu d'un carrousel coupé */
+  html:not(.is-app) body.shop-page .dt-home-carousel {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; overflow: visible; max-width: 960px; margin: 28px auto 0;
+  }
+  html:not(.is-app) body.shop-page .dt-home-item { width: auto; flex: none; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; }
+  html:not(.is-app) body.shop-page .dt-home-item img { width: 100%; height: 100%; object-fit: cover; }
+  html:not(.is-app) body.shop-page .dt-scenarios {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; max-width: 880px; margin: 30px auto 0;
+  }
+
+  /* Deux modèles */
+  html:not(.is-app) body.shop-page .dt-editorial-grid { gap: 32px; max-width: 920px; margin-left: auto; margin-right: auto; }
+  html:not(.is-app) body.shop-page .dt-editorial-text { font-size: 16px; }
+
+  /* Prix, fiche, réservation : colonnes de lecture centrées */
+  html:not(.is-app) body.shop-page .dt-spec { max-width: 760px; margin-left: auto; margin-right: auto; }
+  html:not(.is-app) body.shop-page .dt-spec-row dd { font-size: 16px; }
+  html:not(.is-app) body.shop-page .dt-buy-tabs { max-width: 520px; margin-left: auto; margin-right: auto; }
+  html:not(.is-app) body.shop-page .dt-buy-card { max-width: 620px; margin-left: auto; margin-right: auto; padding: 36px 40px; }
+  html:not(.is-app) body.shop-page .dt-buy-includes-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 18px; }
+  html:not(.is-app) body.shop-page .dt-buy-check { font-size: 14.5px; }
+  html:not(.is-app) body.shop-page .dt-accordions { max-width: 780px; margin-left: auto; margin-right: auto; }
+  html:not(.is-app) body.shop-page .dt-accord-content { font-size: 16px; }
+
+  /* Final + barre du bas : proportions de page de bureau */
+  html:not(.is-app) body.shop-page .dt-final { min-height: 420px; }
+  html:not(.is-app) body.shop-page .dt-final-title { font-size: 32px; }
+  html:not(.is-app) body.shop-page .dt-final-text { font-size: 18px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  html:not(.is-app) body.shop-page .dt-sticky-btn { max-width: 220px; font-size: 11px; padding: 11px 18px; }
+  html:not(.is-app) body.shop-page .dt-sticky-price { font-size: 18px; }
+  html:not(.is-app) body.shop-page .dt-sticky-label { font-size: 12px; }
+}
+
+
+/* ============================================================
+   BOUTIQUE — lisibilité (tous écrans) + visuel du haut sur ordinateur
+   ============================================================ */
+
+/* Petits textes : aucun texte de la boutique ne descend sous ~10,5px
+   (avant : jusqu'à 7,5px, illisible sur téléphone). */
+body.shop-page .dt-sep-label,
+body.shop-page .dt-chip,
+body.shop-page .dt-langs-label,
+body.shop-page .dt-buy-section-label,
+body.shop-page .dt-sticky-btn,
+body.shop-page .dt-screen figcaption,
+body.shop-page .dt-form-label { font-size: 10.5px; }
+
+body.shop-page .dt-eyebrow,
+body.shop-page .dt-hero-eyebrow,
+body.shop-page .dt-hero-tags,
+body.shop-page .dt-content-title,
+body.shop-page .dt-editorial-link,
+body.shop-page .dt-why-title,
+body.shop-page .dt-final-sub,
+body.shop-page .dt-sticky-label,
+body.shop-page .back-pill,
+body.shop-page .dt-spec-row dt,
+body.shop-page .dt-proof cite { font-size: 11px; }
+
+body.shop-page .dt-step-title,
+body.shop-page .dt-buy-tab,
+body.shop-page .dt-scenario-when { font-size: 11.5px; }
+
+@media (min-width: 900px) {
+
+  /* Textes des petites étiquettes : un cran plus grand sur grand écran */
+  html:not(.is-app) body.shop-page .dt-chip,
+  html:not(.is-app) body.shop-page .dt-hero-tags { font-size: 11.5px; }
+}
+
+/* Cartes de contenu : icônes et titres alignés d'une carte à l'autre */
+body.shop-page .dt-content-card { justify-content: flex-start; }
+
+
+/* ============================================================
+   BOUTIQUE — prix promo + visuel du haut aux couleurs du site
+   ============================================================ */
+
+/* Prix barré + pastille promo */
+body.shop-page .dt-price-old {
+  text-decoration: line-through; text-decoration-thickness: 1.5px;
+  opacity: 0.55; font-weight: 500; font-size: 0.72em; margin-right: 0.35em; white-space: nowrap;
+}
+body.shop-page .dt-buy-price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 6px; }
+body.shop-page .dt-buy-price .dt-price-old { font-size: 16px; }
+body.shop-page .dt-promo-badge {
+  align-self: center; font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  color: #fff; background: linear-gradient(135deg, #1f5a50, #b8923a); padding: 4px 9px; border-radius: 999px;
+  margin-left: 6px; line-height: 1;
+}
+body.shop-page .dt-sticky-price .dt-price-old { font-size: 11px; display: block; margin: 0 0 2px; }
+
+/* Visuel du haut : photo encadrée d'or, texte sur le fond du site
+   (fini le grand aplat sombre qui ne ressemblait pas au reste) */
+body.shop-page .dt-hero {
+  min-height: 0; display: block; overflow: visible; background: transparent; padding: 64px 16px 6px;
+}
+body.shop-page .dt-hero-img {
+  position: relative; inset: auto; height: 212px; border-radius: 26px; overflow: hidden;
+  border: 1.5px solid rgba(var(--gold-rgb), 0.6);
+  box-shadow: 0 14px 38px rgba(70, 48, 8, 0.20), 0 0 0 5px rgba(var(--gold-rgb), 0.10);
+}
+body.shop-page .dt-hero-img img { object-position: center 42%; }
+body.shop-page .dt-hero-overlay { display: none; }
+body.shop-page .dt-hero-body { padding: 20px 8px 10px; }
+body.shop-page .dt-hero-eyebrow { color: var(--gold); }
+body.shop-page .dt-hero-title { color: var(--text); text-shadow: none; font-size: 25px; }
+body.shop-page .dt-hero-beat-line { color: var(--text2); }
+body.shop-page .dt-hero-tags { color: var(--gold); }
+body.shop-page .dt-hero-price { color: var(--text); margin-bottom: 16px; }
+body.shop-page .dt-hero-price .dt-price-old { font-size: 0.95em; opacity: 0.7; }
+body.shop-page .dt-hero-micro { color: var(--text3); }
+body.shop-page .dt-chip { color: var(--text2); border-color: var(--card-border); background: var(--card-bg); }
+
+@media (min-width: 900px) {
+  /* Ordinateur : photo à gauche, texte à droite */
+  html:not(.is-app) body.shop-page .dt-hero {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; padding: 78px 48px 18px;
+  }
+  html:not(.is-app) body.shop-page .dt-hero-img { height: 470px; }
+  html:not(.is-app) body.shop-page .dt-hero-body { text-align: left; padding: 0; }
+  html:not(.is-app) body.shop-page .dt-hero-title { font-size: 34px; }
+  html:not(.is-app) body.shop-page .dt-hero-beat-line { font-size: 17px; max-width: none; margin: 0 0 18px; }
+  html:not(.is-app) body.shop-page .dt-hero-price { font-size: 15px; margin-bottom: 24px; }
+  html:not(.is-app) body.shop-page .dt-hero .dt-cta { margin: 0; max-width: 360px; }
+  html:not(.is-app) body.shop-page .dt-hero-micro { text-align: left; }
+  html:not(.is-app) body.shop-page .dt-chips { justify-content: flex-start; }
+  html:not(.is-app) body.shop-page .dt-final { min-height: 360px; }
+}
+
+
+/* ============================================================
+   BOUTIQUE — bouton de langue en haut à gauche (même bouton rond doré que l'accueil)
+   ============================================================ */
+.app-topbar--page .lang-btn {
+  width: 44px; height: 44px; box-sizing: border-box; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-size: 12px; letter-spacing: 0.06em; text-indent: 0.06em;
+  white-space: nowrap; overflow: hidden; color: #7A5A14;
+  --core: #fbf4e2; --filet: rgba(168,127,44,0.45);
+  border: 3.5px solid transparent;
+  background:
+    linear-gradient(var(--core), var(--core)) padding-box,
+    linear-gradient(135deg, #fbe9a6 0%, #b8862a 30%, #f4d57c 55%, #80580f 80%, #ddb650 100%) border-box;
+  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 3px 8px rgba(90,62,10,0.35);
+}
+body.night .app-topbar--page .lang-btn {
+  --core: #0c2f38; --filet: rgba(232,192,106,0.4); color: #F4D57C;
+  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 4px 10px rgba(0,0,0,0.5);
+}
+.app-topbar--page .lang-btn .lang-caret { display: none; }
+.app-topbar--page .lang-btn.open { transform: none; text-shadow: none; }
+.app-topbar--page .lang-menu { top: 50px; }
+
+
+/* ============================================================
+   BOUTIQUE — fin de page sans photo (déjà vue en haut) : phrase + bouton sur le fond du site
+   ============================================================ */
+body.shop-page .dt-final { margin-top: 24px; background: transparent; overflow: visible; min-height: 0; }
+body.shop-page .dt-final-body { position: static; padding: 36px 22px calc(env(safe-area-inset-bottom, 0px) + 48px); text-align: center; }
+body.shop-page .dt-final-title { color: var(--text); font-size: 22px; }
+body.shop-page .dt-final-text { color: var(--text2); font-size: 15px; max-width: 520px; margin-left: auto; margin-right: auto; }
+body.shop-page .dt-final .dt-cta { width: 100%; max-width: 380px; margin: 0 auto; }
+body.shop-page .dt-final-sub { color: var(--text3); }
+@media (min-width: 900px) {
+  html:not(.is-app) body.shop-page .dt-final { min-height: 0; }
+  html:not(.is-app) body.shop-page .dt-final-body { padding: 56px 48px 80px; }
+  html:not(.is-app) body.shop-page .dt-final-title { font-size: 30px; }
+  html:not(.is-app) body.shop-page .dt-final-text { font-size: 17px; }
+}
+
+/* Ancien prix lisible dans la ligne du bas de page */
+body.shop-page .dt-final-sub .dt-price-old,
+body.shop-page .dt-spec-row .dt-price-old { font-size: 1em; opacity: 0.65; }
+
+
+/* ============================================================
+   PIED DE PAGE COMMUN (accueil, invocations, coran, boutique)
+   ============================================================ */
+.site-footer {
+  display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+  padding: 30px 24px calc(116px + env(safe-area-inset-bottom, 0px));
+}
+body.shop-page .site-footer { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+body:has(#homeNavGrid) .site-footer { padding-top: 10px; padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
+.site-footer-ornament { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; }
+.site-footer-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb), 0.5), transparent); }
+.site-footer-brand { display: inline-block; line-height: 0; }
+.site-footer-logo { width: 46px; height: auto; }
+.site-footer-tagline {
+  margin: 0; max-width: 420px; font-family: 'Spectral', serif; font-style: italic;
+  font-size: 14px; line-height: 1.6; color: var(--text2);
+}
+.site-footer-links {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px;
+  font-family: 'Cinzel', serif; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.site-footer-links a { color: var(--text2); text-decoration: none; padding: 6px 2px; }
+.site-footer-links a:hover { color: var(--gold); }
+.site-footer-links span { color: var(--gold); }
+.site-footer-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.site-footer-copy { margin: 2px 0 0; font-size: 11px; letter-spacing: 0.08em; color: var(--text3); }
+@media (min-width: 900px) {
+  html:not(.is-app) body .site-footer { padding-left: 48px; padding-right: 48px; }
+  html:not(.is-app) body .site-footer-tagline { font-size: 15px; }
+  html:not(.is-app) body .site-footer-links { font-size: 12px; }
+}
+
+/* Accueil : les 3 liens du pied de page doublent les 4 grandes cartes juste au-dessus, on les masque */
+body:has(#homeNavGrid) .site-footer-links { display: none; }
+/* Boutique : moins de vide entre le bouton final et le pied de page */
+body.shop-page .dt-final-body { padding-bottom: 8px; }
+@media (min-width: 900px) { html:not(.is-app) body.shop-page .dt-final-body { padding-bottom: 12px; } }
+
+
+/* ============================================================
+   PAGES ENFANTS (Kids + Coran enfants) — version ordinateur (900px et plus, hors appli)
+   ============================================================ */
+@media (min-width: 900px) {
+  html:not(.is-app) body:is(.page-kids, .page-quran-kids) .kids-header { padding: 18px 48px 26px; }
+  html:not(.is-app) body:is(.page-kids, .page-quran-kids) .kids-collection { padding: 4px 48px 22px; }
+  html:not(.is-app) body:is(.page-kids, .page-quran-kids) .kids-collection-title { font-size: 15px; }
+  html:not(.is-app) body:is(.page-kids, .page-quran-kids) .kids-collection-count { font-size: 13px; }
+  html:not(.is-app) body:is(.page-kids, .page-quran-kids) .kids-collection-item { width: 76px; }
+  html:not(.is-app) body:is(.page-kids, .page-quran-kids) .kids-collection-label { font-size: 10.5px; max-width: 76px; }
+
+  /* Catégories d'invocations : 3 grandes cartes par ligne */
+  html:not(.is-app) body.page-kids .kids-grid {
+    grid-template-columns: repeat(3, 1fr); max-width: 960px; gap: 26px; padding: 12px 48px 56px; margin: 0 auto;
+  }
+  html:not(.is-app) body.page-kids .kids-cat-card { padding: 32px 18px 26px; gap: 10px; }
+  html:not(.is-app) body.page-kids .kids-cat-icon-wrap { width: 112px; height: 112px; }
+  html:not(.is-app) body.page-kids .kids-cat-img { width: 82px; height: 82px; }
+  html:not(.is-app) body.page-kids .kids-cat-emoji { font-size: 46px; }
+  html:not(.is-app) body.page-kids .kids-cat-label { font-size: 19px; }
+  html:not(.is-app) body.page-kids .kids-cat-count { font-size: 13px; }
+
+  /* Sourates : 4 cartes par ligne */
+  html:not(.is-app) body.page-quran-kids .kids-surah-grid {
+    grid-template-columns: repeat(4, 1fr); max-width: 960px; gap: 22px; padding: 12px 48px 56px; margin: 0 auto;
+  }
+  html:not(.is-app) body.page-quran-kids .kids-surah-card { padding: 26px 12px 20px; gap: 8px; }
+
+  /* Listes de lecture (invocation, sourate) : colonne de lecture plus large */
+  html:not(.is-app) body:is(.page-kids, .page-quran-kids) .kids-dua-list,
+  html:not(.is-app) body:is(.page-kids, .page-quran-kids) #surahScroll { max-width: 760px; }
+}
