@@ -3,7 +3,7 @@
   "appName": "Deentag",
   "webDir": "www",
   "server": {
-    "url": "https://deentag.vercel.app",
+    "url": "https://deentag.com",
     "cleartext": false,
     "errorPath": "index.html"
   },
