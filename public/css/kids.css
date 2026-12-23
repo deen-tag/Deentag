@@ -1087,3 +1087,44 @@ body.has-tabbar { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
 .kids-cat-card .kids-cat-icon-wrap{ width: 100px; height: 100px; box-sizing: border-box; overflow: hidden; margin-top: 4px; border: 4px solid #E8C468; background: #fff; }
 .kids-cat-card .kids-cat-img{ width: 100%; height: 100%; }
 .kids-cat-card.done::after{ top: auto; bottom: 8px; }
+
+/* Coran enfants : chemin des sourates */
+.kids-path-score{ border: 4px solid #E8C468; border-radius: 28px; background: #FFFAF2; color: #1F2857; box-shadow: 0 7px 0 #8A6A24; padding: 12px 18px; font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 19px; }
+.kids-path-score > div{ display: flex; justify-content: space-between; }
+.kids-path-score > i{ display: block; height: 12px; margin-top: 6px; border-radius: 6px; background: #EADFC4; overflow: hidden; }
+.kids-path-score > i > i{ display: block; height: 100%; background: #B97A00; }
+.kids-path{ position: relative; z-index: 1; max-width: 420px; margin: 30px auto 0; }
+.kids-path-line{ position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #E8C468; stroke-width: 5px; stroke-dasharray: 4 14; stroke-linecap: round; }
+.kids-path-line path{ vector-effect: non-scaling-stroke; }
+.kids-node{ position: absolute; transform: translateX(-50%); width: 150px; padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: 'Baloo 2', cursive; }
+.kids-node-coin{ width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; border: 5px solid #fff; background: color-mix(in srgb, var(--kc) 75%, #000); box-shadow: 0 6px 0 rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; font-weight: 800; }
+.kids-node.done .kids-node-coin, .kids-node.next .kids-node-coin{ border-color: #E8C468; }
+.kids-node.next .kids-node-coin{ width: 88px; height: 88px; box-shadow: 0 0 0 9px rgba(232,196,104,.4); }
+.kids-node-name{ padding: 2px 10px; border-radius: 14px; background: #FFFAF2; color: #1F2857; font-size: 15px; font-weight: 800; white-space: nowrap; }
+.kids-node-name b{ color: #B97A00; }
+
+/* Coran enfants : lecture */
+#pageSurah .kids-topbar{ background: color-mix(in srgb, var(--cat-c) 82%, #000); border-bottom: 3px solid #E8C468; border-radius: 0 0 26px 26px; padding-bottom: 14px; z-index: 20; }
+#pageSurah .kids-back-btn{ width: 54px; height: 54px; border: 4px solid #E8C468; background: color-mix(in srgb, var(--cat-c) 82%, #000); color: #fff; }
+#pageSurah .kids-topbar-left .kids-back-btn{ font-size: 0; }
+#pageSurah .kids-topbar-left .kids-back-btn::before{ content: ''; display: block; width: 28px; height: 28px; margin: auto; background: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+#pageSurah .surah-header-emoji{ display: none; }
+#kidsProgress{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#kidsProgress .kids-star-badge{ width: 24px; height: 10px; border-radius: 5px; font-size: 0; background: #6B739C; opacity: 1; filter: none; }
+#kidsProgress .kids-star-badge.earned{ background: #E8C468; }
+.kids-basmala{ text-align: center; color: #FFE29A; font-family: 'Amiri', serif; font-size: 25px; margin-bottom: 12px; }
+#surahScroll .kids-dua-card{ text-align: center; border: 4px solid var(--cat-c); border-radius: 36px; box-shadow: 0 7px 0 color-mix(in srgb, var(--cat-c) 60%, #000); }
+#surahScroll .kids-verse-num{ padding: 10px; background: color-mix(in srgb, var(--cat-c) 18%, #fff); color: #1F2857; font-weight: 800; }
+#surahScroll .kids-dua-body{ align-items: center; gap: 10px; }
+#surahScroll .kids-dua-arabe{ text-align: center; font-size: 36px; line-height: 2; }
+#surahScroll .kids-dua-phonetique{ font-style: normal; font-weight: 800; font-size: 19px; color: color-mix(in srgb, var(--cat-c) 65%, #000); }
+#surahScroll .kids-dua-traduction{ color: #1F2857 !important; font-size: 16px; }
+#surahScroll .kids-verse-nav{ display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 30px; }
+#surahScroll .kids-round{ flex: none; width: 64px; height: 64px; padding: 0; box-sizing: border-box; border-radius: 50%; border: 4px solid #E8C468; background: color-mix(in srgb, var(--cat-c) 82%, #000); box-shadow: 0 5px 0 color-mix(in srgb, var(--cat-c) 55%, #000); color: #fff !important; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+#surahScroll #verseAudioBtn{ position: relative; width: 104px; height: 104px; border-width: 5px; font-size: 40px; }
+#surahScroll #verseAudioBtn::after{ inset: -12px; background: conic-gradient(#E8C468 calc(var(--p, 0) * 1%), transparent 0); }
+#surahScroll .kids-round:disabled{ opacity: .4; }
+#surahScroll .kids-round.prev::before, #surahScroll .kids-round.next::before{ content: ''; width: 28px; height: 28px; background: #fff; }
+#surahScroll .kids-round.prev::before{ -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+#surahScroll .kids-round.next::before{ -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.kids-hint{ text-align: center; margin-top: 18px; color: #fff; font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 19px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }

@@ -104,33 +104,11 @@ function kidsSaveQuranBadge(surahId) {
 function kidsRenderCollection() {
   const wrap = document.getElementById('kidsCollectionQuran');
   if (!wrap || typeof SURAHS === 'undefined') return;
-  const badges = kidsGetQuranBadges();
   const ids    = KIDS_CARD_IDS.filter(id => id !== 'all');
-  const lang   = kidsGetLang();
-  const titleTxt = badges.length === 0
-    ? (KIDS_COLLECTION_EMPTY[lang] || KIDS_COLLECTION_EMPTY.fr)
-    : (KIDS_COLLECTION_TITLE[lang] || KIDS_COLLECTION_TITLE.fr);
-
-  wrap.innerHTML = `
-    <div class="kids-collection-head">
-      <span class="kids-collection-title">${titleTxt}</span>
-      <span class="kids-collection-count">${badges.length} / ${ids.length}</span>
-    </div>
-    <div class="kids-collection-row">
-      ${ids.map(id => {
-        const surah    = SURAHS.find(s => s.id === id);
-        const unlocked = badges.indexOf(id) !== -1;
-        const color    = KIDS_COLORS_LIST[KIDS_CARD_IDS.indexOf(id) % KIDS_COLORS_LIST.length];
-        return `
-          <div class="kids-collection-item ${unlocked ? 'unlocked' : ''}">
-            <div class="kids-coin ${unlocked ? '' : 'locked'}" style="--coin-c:${color}">
-              ${id}${unlocked ? '' : '<span class="kids-coin-lock">🔒</span>'}
-            </div>
-            <span class="kids-collection-label">${surah ? surah.fr : ''}</span>
-          </div>`;
-      }).join('')}
-    </div>
-  `;
+  const earned = kidsGetQuranBadges().filter(id => ids.indexOf(id) !== -1).length;
+  const titles = { fr:'Mon chemin', en:'My path', es:'Mi camino', de:'Mein Weg', it:'Il mio percorso', nl:'Mijn pad', pt:'O meu caminho', tr:'Yolum' };
+  wrap.innerHTML = '<div class="kids-path-score"><div><span>' + (titles[kidsGetLang()] || titles.fr) +
+    '</span><span>★ ' + earned + ' / ' + ids.length + '</span></div><i><i style="width:' + (100 * earned / ids.length) + '%"></i></i></div>';
 }
 
 // ============================================================
@@ -211,37 +189,37 @@ document.addEventListener('click', e => {
 function kidsRenderGrid() {
   const grid = document.getElementById('surahGrid');
   if (!grid || typeof SURAHS === 'undefined') return;
-  grid.innerHTML = '';
   const lang   = kidsGetLang();
   const badges = kidsGetQuranBadges();
+  const X      = [22, 70, 45, 20, 68];
+  const STEP   = 122;
+  const next   = KIDS_CARD_IDS.find(id => id !== 'all' && badges.indexOf(id) === -1);
+  const points = KIDS_CARD_IDS.map((id, i) => [X[i % X.length], i * STEP + 40]);
+
+  grid.className = 'kids-path';
+  grid.innerHTML = '<svg class="kids-path-line" viewBox="0 0 100 ' + (KIDS_CARD_IDS.length * STEP) + '" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="' + points.map((p, i) => {
+      if (!i) return 'M' + p[0] + ' ' + p[1];
+      const q = points[i - 1], m = (q[1] + p[1]) / 2;
+      return 'C' + q[0] + ' ' + m + ' ' + p[0] + ' ' + m + ' ' + p[0] + ' ' + p[1];
+    }).join('') + '"/></svg>';
+  grid.style.height = (KIDS_CARD_IDS.length * STEP) + 'px';
 
   KIDS_CARD_IDS.forEach((cardId, i) => {
-    const card  = document.createElement('div');
-    const done  = cardId !== 'all' && badges.indexOf(cardId) !== -1;
-    card.className = 'kids-surah-card' + (done ? ' done' : '');
-    const color = KIDS_COLORS_LIST[i % KIDS_COLORS_LIST.length];
-    card.style.setProperty('--kc', color);
-    card.style.setProperty('--kc-light', color + '22');
-
-    if (cardId === 'all') {
-      card.onclick = () => kidsOpenAll();
-      card.innerHTML = `
-        <div class="kids-coin kids-coin-surah">📚</div>
-        <div class="kids-card-name">${KIDS_ALL_QURAN[lang] || '📚 Tout le Coran'}</div>
-        <div class="kids-card-sub">${KIDS_ALL_SUB[lang] || '114 sourates'}</div>
-      `;
-    } else {
-      const surah = SURAHS.find(s => s.id === cardId);
-      if (!surah) return;
-      card.onclick = () => kidsOpenSurah(cardId);
-      card.innerHTML = `
-        <div class="kids-coin kids-coin-surah">${cardId}</div>
-        <div class="kids-card-ar">${surah.ar}</div>
-        <div class="kids-card-name">${surah.fr}</div>
-        <div class="kids-card-sub">${surah.verses} ${KIDS_VERSE_LABEL[lang] || 'versets'}</div>
-      `;
-    }
-    grid.appendChild(card);
+    const surah = cardId === 'all' ? null : SURAHS.find(s => s.id === cardId);
+    if (cardId !== 'all' && !surah) return;
+    const done = badges.indexOf(cardId) !== -1;
+    const node = document.createElement('button');
+    node.type = 'button';
+    node.className = 'kids-node' + (done ? ' done' : '') + (cardId === next ? ' next' : '');
+    node.style.setProperty('--kc', KIDS_COLORS_LIST[i % KIDS_COLORS_LIST.length]);
+    node.style.left = points[i][0] + '%';
+    node.style.top  = (i * STEP) + 'px';
+    node.onclick = () => surah ? kidsOpenSurah(cardId) : kidsOpenAll();
+    const name = surah ? surah.fr : (KIDS_ALL_QURAN[lang] || 'Tout le Coran');
+    node.innerHTML = '<span class="kids-node-coin">' + (surah ? cardId : '📚') + '</span>' +
+      '<span class="kids-node-name">' + name + (surah ? ' <b>' + (done ? '★' : cardId === next ? '▶\uFE0E' : '☆') + '</b>' : '') + '</span>';
+    grid.appendChild(node);
   });
 
   kidsRenderCollection();
@@ -265,7 +243,8 @@ function kidsOpenSurah(surahId) {
   const color = KIDS_COLORS_LIST[KIDS_CARD_IDS.indexOf(surahId) % KIDS_COLORS_LIST.length] || '#6C63FF';
   const headerEl = document.getElementById('surahReadHeader');
   if (headerEl) {
-    headerEl.style.setProperty('--cat-c', color);
+    const top = headerEl.closest('.kids-topbar');
+    if (top) top.style.setProperty('--cat-c', color);
     headerEl.querySelector('.surah-header-emoji').textContent = '📖';
     headerEl.querySelector('.surah-header-title').textContent = surah.fr;
     headerEl.querySelector('.surah-header-ar').textContent    = surah.ar;
@@ -389,6 +368,17 @@ async function kidsLoadSurah(surahId) {
 // AFFICHAGE UN VERSET (style dua kids)
 // ============================================================
 
+// Sépare la Basmala collée au verset 1 (sauf Al-Fatiha, où elle est le verset 1)
+function kidsSplitBasmala(text, surahId, verseNum) {
+  const words = text.replace(/\uFEFF/g, '').trim().split(/\s+/);
+  const bare  = w => w.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/\u0671/g, 'ا').replace(/\u06CC/g, 'ي');
+  if (verseNum === 1 && surahId !== 1 && surahId !== 9 && words.length > 4 &&
+      words.slice(0, 4).map(bare).join(' ') === 'بسم الله الرحمن الرحيم') {
+    return { basmala: words.slice(0, 4).join(' '), text: words.slice(4).join(' ') };
+  }
+  return { basmala: '', text: text };
+}
+
 function kidsShowVerse(verseNum, autoplay = false) {
   if (!kidsVerseData) return;
   kidsCurrentVerse = verseNum;
@@ -412,31 +402,28 @@ function kidsShowVerse(verseNum, autoplay = false) {
   const translHtml = kidsShowTransl
     ? `<div class="kids-dua-traduction" style="color:${color}">${transl}</div>` : '';
 
+  const split = kidsSplitBasmala(arabic, kidsCurrentSurah, verseNum);
+  const hint  = { fr:'Écoute, puis répète !', en:'Listen, then repeat!', es:'¡Escucha y repite!', de:'Hör zu und sprich nach!', it:'Ascolta e ripeti!', nl:'Luister en zeg na!', pt:'Ouve e repete!', tr:'Dinle ve tekrarla!' };
+  const last  = verseNum >= kidsVerseData.total;
+
   scroll.innerHTML = `
-    <div class="kids-dua-card verse-card-anim" style="border-color:${color}44">
-      <div class="kids-dua-moment">
-        <span class="kids-dua-moment-emoji">📖</span>
-        <span class="kids-dua-moment-text">${KIDS_VERSET_WORD[lang] || 'Verset'} ${verseNum} / ${kidsVerseData.total}</span>
-      </div>
+    ${split.basmala ? `<div class="kids-basmala" dir="rtl">${split.basmala}</div>` : ''}
+    <div class="kids-dua-card verse-card-anim" style="--cat-c:${color}">
+      <div class="kids-verse-num">${KIDS_VERSET_WORD[lang] || 'Verset'} ${verseNum} / ${kidsVerseData.total}</div>
       <div class="kids-dua-body">
-        ${translHtml}
+        <div class="kids-dua-arabe">${split.text}</div>
         ${phonHtml}
-        <div class="kids-dua-arabe">${arabic}</div>
-        <div class="kids-audio-bar">
-          <button class="kids-audio-btn" id="verseAudioBtn" style="color:${color};--accent:${color}" onclick="kidsToggleVerseAudio()">
-            <span>🔊</span>
-          </button>
-        </div>
+        ${translHtml}
       </div>
     </div>
-    <div class="kids-verse-nav">
-      ${verseNum > 1
-        ? `<button class="kids-nav-btn" onclick="kidsGoPrev()">← Précédent</button>`
-        : `<div></div>`}
-      ${verseNum < kidsVerseData.total
-        ? `<button class="kids-nav-btn kids-nav-next" style="background:${color}" onclick="kidsGoNext()">Suivant →</button>`
-        : `<button class="kids-nav-btn kids-nav-done" style="background:${color}" onclick="kidsSurahDone()">Terminé 🌟</button>`}
+    <div class="kids-verse-nav" style="--cat-c:${color}">
+      <button class="kids-round prev" aria-label="Précédent" onclick="kidsGoPrev()" ${verseNum > 1 ? '' : 'disabled'}></button>
+      <button class="kids-audio-btn kids-round" id="verseAudioBtn" aria-label="Écouter" style="--accent:${color}" onclick="kidsToggleVerseAudio()"><span>▶\uFE0E</span></button>
+      ${last
+        ? `<button class="kids-round done" aria-label="Terminé" onclick="kidsSurahDone()">★</button>`
+        : `<button class="kids-round next" aria-label="Suivant" onclick="kidsGoNext()"></button>`}
     </div>
+    <div class="kids-hint">${hint[lang] || hint.fr}</div>
   `;
 
   scroll.scrollTop = 0;
@@ -499,7 +486,7 @@ function kidsStopAudio() {
     kidsAudioPlayer = null;
   }
   const btn = document.getElementById('verseAudioBtn');
-  if (btn) { btn.classList.remove('playing'); btn.querySelector('span').textContent = '🔊'; btn.style.setProperty('--p', 0); }
+  if (btn) { btn.classList.remove('playing'); btn.querySelector('span').textContent = '▶\uFE0E'; btn.style.setProperty('--p', 0); }
 }
 
 // ============================================================
