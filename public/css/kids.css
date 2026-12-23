@@ -1023,3 +1023,8 @@ body.has-tabbar { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
 }
 
 .app-tabbar .tab:active .tab-icon { transform: scale(0.93); }
+
+/* Collection : images rondes (sans carré blanc) + étoiles par invocation */
+.kids-collection-item .kids-coin-icon{ width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.kids-collection-stars{ display: flex; gap: 2px; font-size: 15px; line-height: 1; color: rgba(255,248,236,.28); }
+.kids-collection-stars .earned{ color: #FFD15C; }

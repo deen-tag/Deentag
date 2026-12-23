@@ -233,6 +233,10 @@ function renderCollection() {
         const iconHtml = cat.meta.image
           ? '<img class="kids-coin-icon" src="' + cat.meta.image + '" alt="">'
           : cat.meta.emoji;
+        // Une étoile par invocation de la catégorie, allumée si écoutée
+        const saved    = loadStars(catKey);
+        const stars    = Object.keys(cat).filter(k => k !== 'meta')
+          .map(k => '<span' + (saved.indexOf(k) !== -1 ? ' class="earned"' : '') + '>★</span>').join('');
         return (
           '<div class="kids-collection-item' + (unlocked ? ' unlocked' : '') + '">' +
             '<div class="kids-coin' + (unlocked ? '' : ' locked') + '" style="--coin-c:' + cat.meta.couleur + '">' +
@@ -240,6 +244,7 @@ function renderCollection() {
               (unlocked ? '' : '<span class="kids-coin-lock">🔒</span>') +
             '</div>' +
             '<span class="kids-collection-label">' + titre + '</span>' +
+            '<span class="kids-collection-stars">' + stars + '</span>' +
           '</div>'
         );
       }).join('') +
