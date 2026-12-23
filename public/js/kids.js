@@ -277,7 +277,7 @@ function showCat(catKey) {
 
   const emojiEl = document.getElementById('catHeaderEmoji');
   if (cat.meta.image) {
-    emojiEl.innerHTML = '<img src="' + cat.meta.image + '" alt="' + titre + '" style="width:46px;height:46px;object-fit:contain;">';
+    emojiEl.innerHTML = '<img src="' + cat.meta.image + '" alt="' + titre + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
   } else {
     emojiEl.textContent = cat.meta.emoji;
   }
@@ -295,6 +295,10 @@ function showCat(catKey) {
   document.getElementById('catHeaderTitle').textContent = titre;
   document.getElementById('catPageTitle').textContent   = titre;
 
+  // Bouton retour placé dans le bandeau compact
+  const back = document.querySelector('#page-cat .kids-back-btn');
+  if (back) { back.setAttribute('aria-label', 'Retour'); header.appendChild(back); }
+
   renderDuas(catKey);
   renderProgress(catKey);
 
@@ -309,6 +313,9 @@ function showHome() {
   renderHome();
   window.scrollTo(0, 0);
 }
+
+const KIDS_CONSIGNE = { fr:'Écoute, puis répète !', en:'Listen, then repeat!', es:'¡Escucha y repite!', de:'Hör zu und sprich nach!', it:'Ascolta e ripeti!', nl:'Luister en zeg na!', pt:'Ouve e repete!', tr:'Dinle ve tekrarla!' };
+const KIDS_ASTUCE   = { fr:'Astuce', en:'Tip', es:'Consejo', de:'Tipp', it:'Consiglio', nl:'Tip', pt:'Dica', tr:'İpucu' };
 
 function renderDuas(catKey) {
   const cat  = KIDS_DUAS[catKey];
@@ -335,7 +342,7 @@ function renderDuas(catKey) {
           '<button class="kids-audio-btn" id="audio-btn-' + duaKey + '" ' +
             'style="color:' + cat.meta.couleur + ';--accent:' + cat.meta.couleur + '" ' +
             'onclick="toggleAudio(\'' + duaKey + '\',\'' + dua.audio + '\')">' +
-            '<span>🔊</span>' +
+            '<span>▶\uFE0E</span>' +
           '</button>' +
         '</div>'
       : '';
@@ -343,7 +350,7 @@ function renderDuas(catKey) {
     // Bloc conseil islamique
     const conseilHtml = conseil
       ? '<div class="kids-dua-conseil" style="color:' + cat.meta.couleur + '; border-left-color:' + cat.meta.couleur + '">' +
-          '<span class="kids-dua-conseil-icon">💡</span>' +
+          '<span class="kids-dua-conseil-icon">💡 ' + (KIDS_ASTUCE[lang] || KIDS_ASTUCE.fr) + '</span>' +
           '<span class="kids-dua-conseil-text">' + conseil + '</span>' +
         '</div>'
       : '';
@@ -354,12 +361,14 @@ function renderDuas(catKey) {
         '<span class="kids-dua-moment-text">'  + moment + '</span>' +
       '</div>' +
       '<div class="kids-dua-body">' +
-        '<div class="kids-dua-traduction" style="color:' + cat.meta.couleur + '">' + traduction + '</div>' +
-        '<div class="kids-dua-phonetique">' + dua.phonetique  + '</div>' +
-        '<div class="kids-dua-arabe">'      + dua.arabe       + '</div>' +
-        conseilHtml +
+        '<div class="kids-dua-arabe">'      + dua.arabe      + '</div>' +
+        '<div class="kids-dua-phonetique">' + dua.phonetique + '</div>' +
+        '<div class="kids-dua-traduction">' + traduction     + '</div>' +
         audioBar +
+        (dua.audio ? '<div class="kids-dua-consigne">' + (KIDS_CONSIGNE[lang] || KIDS_CONSIGNE.fr) + '</div>' : '') +
+        conseilHtml +
       '</div>';
+    card.style.setProperty('--cat-c', cat.meta.couleur);
 
     list.appendChild(card);
 
@@ -403,7 +412,7 @@ function stopAudio() {
   }
   if (audioBtn) {
     audioBtn.classList.remove('playing');
-    audioBtn.querySelector('span').textContent = '🔊';
+    audioBtn.querySelector('span').textContent = '▶\uFE0E';
     audioBtn.style.setProperty('--p', 0);
     audioBtn = null;
   }
