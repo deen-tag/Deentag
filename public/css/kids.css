@@ -1059,3 +1059,31 @@ body.has-tabbar { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
 #kidsDuaList .kids-dua-consigne{ font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 18px; color: var(--ink); }
 #kidsDuaList .kids-dua-conseil{ align-self: stretch; flex-direction: column; align-items: center; border-left: 0; border-top: 2px dashed #E8C468; }
 #kidsDuaList .kids-dua-conseil-icon{ font-weight: 800; font-size: 13px; }
+
+/* Flèche retour : chevron centré */
+#catHeader .kids-back-btn{ position: relative; padding: 0; font-size: 0; }
+#catHeader .kids-back-btn::before{ content: ''; width: 30px; height: 30px; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Accueil : tableau des trophées et cartes assortis aux fiches */
+.kids-trophies{ overflow: hidden; border: 4px solid #E8C468; border-radius: 34px; background: #FFFAF2; box-shadow: 0 7px 0 #8A6A24; margin-bottom: 8px; }
+.kids-trophies-head{ display: flex; justify-content: space-between; padding: 11px 18px; background: #8A6A24; color: #fff;
+  font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 18px; }
+.kids-trophies-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 6px; padding: 16px 8px 12px; }
+.kids-trophy{ display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.kids-trophy-medal{ width: 66px; height: 66px; box-sizing: border-box; overflow: hidden; border-radius: 50%; border: 5px solid var(--cat-c);
+  box-shadow: 0 0 0 3px #E8C468; background: #fff; display: flex; align-items: center; justify-content: center; }
+.kids-trophy-medal img{ width: 100%; height: 100%; object-fit: cover; }
+.kids-trophies .kids-collection-stars, .kids-cat-card .kids-collection-stars{ font-size: 21px; color: #C9BFA8; }
+.kids-trophies .kids-collection-stars .earned, .kids-cat-card .kids-collection-stars .earned{ color: #B97A00; }
+
+.kids-grid{ gap: 24px 16px; }
+.kids-cat-card{ padding: 0 0 10px; gap: 8px; background: #FFFAF2; border: 4px solid var(--cat-c); border-radius: 34px;
+  box-shadow: 0 7px 0 color-mix(in srgb, var(--cat-c) 60%, #000); }
+.kids-cat-card::before{ display: none; }
+.kids-cat-card .kids-cat-label{ align-self: stretch; padding: 10px 4px; color: #fff; font-size: 17px; font-weight: 800;
+  background: color-mix(in srgb, var(--cat-c) 72%, #000); }
+.kids-cat-card .kids-cat-icon-wrap{ width: 100px; height: 100px; box-sizing: border-box; overflow: hidden; margin-top: 4px; border: 4px solid #E8C468; background: #fff; }
+.kids-cat-card .kids-cat-img{ width: 100%; height: 100%; }
+.kids-cat-card.done::after{ top: auto; bottom: 8px; }

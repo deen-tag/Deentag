@@ -191,20 +191,17 @@ function renderHome() {
     card.className  = 'kids-cat-card' + (badges.indexOf(catKey) !== -1 ? ' done' : '');
     card.setAttribute('data-cat', catKey);
 
-    // Fond couleurLight de la catégorie
-    card.style.background = cat.meta.couleurLight;
+    card.style.setProperty('--cat-c', cat.meta.couleur);
 
     // Image illustrée si disponible, sinon fallback emoji — posée sur un médaillon
     const mediaHtml = cat.meta.image
       ? '<div class="kids-cat-icon-wrap"><img class="kids-cat-img" src="' + cat.meta.image + '" alt="' + titre + '"></div>'
       : '<div class="kids-cat-icon-wrap"><span class="kids-cat-emoji">' + cat.meta.emoji + '</span></div>';
 
-    const countLabel = count > 1 ? t.invocations : t.invocation;
-
     card.innerHTML =
+      '<div class="kids-cat-label">' + titre + '</div>' +
       mediaHtml +
-      '<div class="kids-cat-label">'  + titre + '</div>' +
-      '<div class="kids-cat-count">'  + count + ' ' + countLabel + '</div>';
+      '<div class="kids-collection-stars">' + kidsStarsHtml(catKey) + '</div>';
     card.addEventListener('click', () => showCat(catKey));
     grid.appendChild(card);
   });
@@ -212,42 +209,42 @@ function renderHome() {
   renderCollection();
 }
 
+const KIDS_TROPHEES = { fr:'Mes trophées', en:'My trophies', es:'Mis trofeos', de:'Meine Pokale', it:'I miei trofei', nl:'Mijn trofeeën', pt:'Os meus troféus', tr:'Kupalarım' };
+
+// Une étoile par invocation de la catégorie, allumée si écoutée
+function kidsStarsHtml(catKey) {
+  const saved = loadStars(catKey);
+  return Object.keys(KIDS_DUAS[catKey]).filter(k => k !== 'meta')
+    .map(k => '<span' + (saved.indexOf(k) !== -1 ? ' class="earned"' : '') + '>★</span>').join('');
+}
+
 function renderCollection() {
   const wrap = document.getElementById('kidsCollection');
   if (!wrap) return;
-  const badges   = getBadges();
-  const catKeys  = Object.keys(KIDS_DUAS);
-  const lang     = kidsHomeGetLang();
-  const t        = kidsHomeT();
+  const lang    = kidsHomeGetLang();
+  const catKeys = Object.keys(KIDS_DUAS);
+  let total = 0, earned = 0;
+
+  const medals = catKeys.map(catKey => {
+    const cat   = KIDS_DUAS[catKey];
+    const titre = cat.meta.titre[lang] || cat.meta.titre[KIDS_HOME_LANGS[0]];
+    const keys  = Object.keys(cat).filter(k => k !== 'meta');
+    const saved = loadStars(catKey);
+    total  += keys.length;
+    earned += keys.filter(k => saved.indexOf(k) !== -1).length;
+    return '<div class="kids-trophy" style="--cat-c:' + cat.meta.couleur + '">' +
+        '<div class="kids-trophy-medal">' +
+          (cat.meta.image ? '<img src="' + cat.meta.image + '" alt="' + titre + '">' : cat.meta.emoji) +
+        '</div>' +
+        '<div class="kids-collection-stars">' + kidsStarsHtml(catKey) + '</div>' +
+      '</div>';
+  }).join('');
 
   wrap.innerHTML =
-    '<div class="kids-collection-head">' +
-      '<span class="kids-collection-title">' + (badges.length === 0 ? t.collectionEmpty : t.collection) + '</span>' +
-      '<span class="kids-collection-count">' + badges.length + ' / ' + catKeys.length + '</span>' +
-    '</div>' +
-    '<div class="kids-collection-row">' +
-      catKeys.map(catKey => {
-        const cat      = KIDS_DUAS[catKey];
-        const titre    = cat.meta.titre[lang] || cat.meta.titre[KIDS_HOME_LANGS[0]];
-        const unlocked = badges.indexOf(catKey) !== -1;
-        const iconHtml = cat.meta.image
-          ? '<img class="kids-coin-icon" src="' + cat.meta.image + '" alt="">'
-          : cat.meta.emoji;
-        // Une étoile par invocation de la catégorie, allumée si écoutée
-        const saved    = loadStars(catKey);
-        const stars    = Object.keys(cat).filter(k => k !== 'meta')
-          .map(k => '<span' + (saved.indexOf(k) !== -1 ? ' class="earned"' : '') + '>★</span>').join('');
-        return (
-          '<div class="kids-collection-item' + (unlocked ? ' unlocked' : '') + '">' +
-            '<div class="kids-coin' + (unlocked ? '' : ' locked') + '" style="--coin-c:' + cat.meta.couleur + '">' +
-              iconHtml +
-              (unlocked ? '' : '<span class="kids-coin-lock">🔒</span>') +
-            '</div>' +
-            '<span class="kids-collection-label">' + titre + '</span>' +
-            '<span class="kids-collection-stars">' + stars + '</span>' +
-          '</div>'
-        );
-      }).join('') +
+    '<div class="kids-trophies">' +
+      '<div class="kids-trophies-head"><span>' + (KIDS_TROPHEES[lang] || KIDS_TROPHEES.fr) + '</span>' +
+      '<span>★ ' + earned + ' / ' + total + '</span></div>' +
+      '<div class="kids-trophies-grid">' + medals + '</div>' +
     '</div>';
 }
 
