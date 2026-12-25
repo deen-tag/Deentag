@@ -1,3 +1,6 @@
 /* Médaillons : intérieur dépoli, contour poli (cristal le jour, émeraude la nuit) */
 body:not(.kids) img[src*="/images/nu/"]{background:url('/images/nu/verre-jour.svg') center/contain no-repeat;border-radius:50%}
 body.night:not(.kids) img[src*="/images/nu/"],[data-theme="night"] body:not(.kids) img[src*="/images/nu/"]{background-image:url('/images/nu/verre-nuit.svg')}
+/* Accueil : même verre que les roues (passe devant l'ancien fond medal-back de wheel.css) */
+body:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/verre-jour.svg')}
+body.night:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/verre-nuit.svg')}
