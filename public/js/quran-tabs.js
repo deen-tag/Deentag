@@ -11,12 +11,16 @@
     tr:['Kur\'an','Hafızlar','Devam et','Favoriler']
   };
 
-  function go(id) {
-    var el = document.getElementById(id);
+  // wheel.js remplace les grilles par des roues : on se repère sur des
+  // éléments qui restent en place (carte de reprise, titre Récitateur).
+  function reciters() { return document.querySelector('.reciter-title'); }
+
+  function goTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+  function goReciters() {
+    var el = reciters();
     if (!el) return;
-    if (id === 'reciterNavGrid' && el.previousElementSibling) el = el.previousElementSibling;
-    var y = el.getBoundingClientRect().top + window.scrollY - 120;
-    window.scrollTo({ top: id === 'quranNavGrid' ? 0 : y, behavior: 'smooth' });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
   }
 
   function openFavorites() {
@@ -27,17 +31,16 @@
   }
 
   function init() {
-    var grid = document.getElementById('quranNavGrid');
-    if (!grid || document.getElementById('quranNav')) return;
     var card = document.getElementById('resumeReadingCard');
+    if (!card || document.getElementById('quranNav')) return;
     var labels = L[window.location.pathname.split('/')[1]] || L.fr;
 
     var nav = document.createElement('div');
     nav.className = 'section-nav';
     nav.id = 'quranNav';
     var buttons = [
-      function () { go('quranNavGrid'); },
-      function () { go('reciterNavGrid'); },
+      goTop,
+      goReciters,
       function () { if (window.resumeLastRead) window.resumeLastRead(); },
       openFavorites
     ].map(function (action, i) {
@@ -49,7 +52,7 @@
       nav.appendChild(b);
       return b;
     });
-    grid.parentNode.insertBefore(nav, card || grid);
+    card.parentNode.insertBefore(nav, card);
 
     // « Reprendre » seulement s'il existe une dernière lecture
     function showResume() {
@@ -58,13 +61,14 @@
       buttons[2].hidden = !has;
     }
     showResume();
-    if (card) new MutationObserver(showResume).observe(card, { attributes: true });
+    new MutationObserver(showResume).observe(card, { attributes: true });
 
     // L'onglet allumé suit le défilement
     function onScroll() {
       if (!nav.isConnected) { window.removeEventListener('scroll', onScroll); return; }
-      var rec = document.getElementById('reciterNavGrid');
-      var low = !!rec && rec.getBoundingClientRect().top < window.innerHeight * 0.45;
+      var rec = reciters();
+      var low = !!rec && (rec.getBoundingClientRect().top < window.innerHeight * 0.45
+        || window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) && window.scrollY > 40;
       buttons[0].classList.toggle('active', !low);
       buttons[1].classList.toggle('active', low);
     }
