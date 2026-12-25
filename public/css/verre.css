@@ -57,3 +57,13 @@ body:not(.kids) :is(.wheel-rule,.bs-ornament,.ornament-row){display:none!importa
 .index-header #homeGreetingText .hg-word{font-size:20px!important;font-weight:600;letter-spacing:-.01em}
 .index-header #homeGreetingText .hg-name{font-size:14px;margin-top:2px}
 .index-header .home-greeting-wrap{width:100%;align-self:stretch}
+/* Jour : fini le beige doré, onglets et reprise de lecture en vert et ivoire */
+body.day:not(.kids) #sectionNav, body.day:not(.kids) *:has(> #sectionNav){background:#f7f5ee!important}
+body:not(.kids) #sectionNav, body:not(.kids) *:has(> #sectionNav){border-bottom:0!important;box-shadow:none!important}
+body.day:not(.kids) #sectionNav .section-chip:not(.active){background:#fffdf7!important;border-color:rgba(53,91,61,.28)!important;color:#27452e!important}
+body.day:not(.kids) .resume-reading-card{background:#fffdf7;border-color:rgba(53,91,61,.3);box-shadow:0 4px 12px rgba(33,50,38,.08)}
+body.day:not(.kids) .resume-reading-icon{background:rgba(53,91,61,.12);color:#355b3d}
+body.day:not(.kids) .resume-reading-label, body.day:not(.kids) .resume-reading-arrow{color:#355b3d}
+/* Lignes à étoile : vertes comme le pied de page */
+body.day:not(.kids) .index-ornament .index-ornament-line, body.day.page-quran:not(.kids) .ornament-row-line{background:linear-gradient(90deg,transparent,#355b3d 35%,#355b3d 65%,transparent)}
+body.day:not(.kids) .index-ornament .ornament-star, body.day.page-quran:not(.kids) .ornament-row .ornament-star{color:#355b3d}
