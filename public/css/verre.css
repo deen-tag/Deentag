@@ -1,9 +1,9 @@
 /* Médaillons : intérieur dépoli, contour poli (cristal le jour, émeraude la nuit) */
-body:not(.kids) img[src*="/images/nu/"]{background:url('/images/nu/cadre-jour.svg') center/contain no-repeat;border-radius:50%}
-body.night:not(.kids) img[src*="/images/nu/"],[data-theme="night"] body:not(.kids) img[src*="/images/nu/"]{background-image:url('/images/nu/cadre-nuit.svg')}
+body:not(.kids) img[src*="/images/nu/"]{background:url('/images/nu/anneau-jour.svg') center/contain no-repeat;border-radius:50%}
+body.night:not(.kids) img[src*="/images/nu/"],[data-theme="night"] body:not(.kids) img[src*="/images/nu/"]{background-image:url('/images/nu/anneau-nuit.svg')}
 /* Accueil : même verre que les roues (passe devant l'ancien fond medal-back de wheel.css) */
-body:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/cadre-jour.svg')}
-body.night:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/cadre-nuit.svg')}
+body:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/anneau-jour.svg')}
+body.night:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/anneau-nuit.svg')}
 /* Axe des roues : un seul fil sauge, qui s'efface vers le fond */
 .orbit-track{-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.28) 10%,#000 75%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.28) 10%,#000 75%)}
 .orbit-line:not(.orbit-line--outer){stroke:#9db88a;stroke-width:.9}
@@ -11,7 +11,7 @@ body:not(.night) .orbit-line:not(.orbit-line--outer){stroke:#718766}
 .orbit-line--outer,.orbit-bead{display:none}
 /* Illustrations plus petites dans le cadre (le cadre garde sa taille) */
 body:not(.kids) img[src*="/images/nu/"]{box-sizing:border-box!important;padding:8%!important;background-origin:border-box!important;background-clip:border-box!important;object-fit:contain}
-body:not(.kids) :is(.orbit-shade,.orbit-shine){-webkit-mask-image:url('/images/nu/cadre-nuit.svg')!important;mask-image:url('/images/nu/cadre-nuit.svg')!important}
+body:not(.kids) :is(.orbit-shade,.orbit-shine){-webkit-mask-image:url('/images/nu/anneau-nuit.svg')!important;mask-image:url('/images/nu/anneau-nuit.svg')!important}
 /* Récitateurs : le cadre ivoire remplace l'ancienne image cadre.webp */
 body:not(.kids) img.qnav-img[src$="/nu/cadre.webp"]{object-position:-9999px 0}
 body:not(.kids) #reciterNavGrid .rec-ar, body:not(.kids) .orbit-stage .rec-ar{color:#22372a;text-shadow:none}
@@ -21,3 +21,35 @@ body:not(.kids) .sw-num{top:65%;color:#3f5a42;background:transparent;border-colo
 body:not(.kids) .sw-progress{stroke:#718766}
 body:not(.kids) .sw-ar{font-size:calc(var(--medal-w,160px)*.17)}
 body:not(.kids) .sw-ar.is-long{font-size:calc(var(--medal-w,160px)*.125)}
+/* Invocations façon Apple : grands titres à gauche, de l'air, aucun décor */
+#catPager > .cat-section:first-child > .cat-section-header{display:flex}
+#catPager > .cat-section > .cat-section-header.cat-section-header{justify-content:flex-start;padding:0 22px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#catPager .cat-section-header .cat-section-title.cat-section-title{font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em;text-transform:none;color:var(--text);text-align:left}
+#catPager .cat-section-line{display:none}
+#catPager > .cat-section > .cat-section-sub.cat-section-sub{text-align:left;padding:0 22px;margin:4px 0 14px;font-style:normal;font-size:15px}
+#catPager > .cat-section.cat-section{margin:0 0 40px;padding:28px 0 0}
+#catPager .wheel-name.wheel-name{font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;font-size:22px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--text)}
+#catPager :is(.wheel-rule,.orbit-glow){display:none}
+/* Accueil façon Apple : salutation à gauche, aucun trait, noms simples */
+body[data-page="accueil"] :is(.index-ornament,.cat-label::after,.cat-label::before){display:none!important}
+body[data-page="accueil"] .index-header.index-header{text-align:left;padding:22px 22px 14px}
+body[data-page="accueil"] .home-greeting-wrap.home-greeting-wrap{align-items:flex-start;text-align:left;margin:0}
+body[data-page="accueil"] .home-greeting-btn.home-greeting-btn{margin:0;padding:0;justify-content:flex-start;text-align:left;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em;text-transform:none;font-style:normal;color:var(--text)}
+body[data-page="accueil"] .home-greeting-phrase{text-align:left}
+body:not(.kids) .home-nav-grid .cat-label.cat-label{font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;font-size:19px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--text);background:none}
+body:not(.kids) .home-nav-grid .cat-card::before{display:none}
+body #homeNavGrid .cat-card .cat-label.cat-label::after{display:none!important}
+.index-header .home-greeting-wrap{display:flex;flex-direction:column;align-items:flex-start!important;margin:0!important}
+.index-header #homeGreetingBtn{display:block;margin:0!important;padding:0!important;text-align:left!important}
+.index-header #homeGreetingBtn #homeGreetingText{display:block;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;font-size:28px!important;line-height:1.2;font-weight:700;letter-spacing:-.02em;text-transform:none;font-style:normal;color:var(--text);text-align:left}
+.index-header #homeGreetingText *{text-align:left;letter-spacing:inherit;text-transform:none}
+.index-header #homeGreetingText .hg-word{display:block;font-size:28px;font-style:normal;color:var(--text)}
+.index-header #homeGreetingText .hg-name{display:block;margin-top:4px;font-size:16px;font-weight:500;letter-spacing:0;color:#9db88a}
+body.day .index-header #homeGreetingText .hg-name{color:#4f6b48}
+/* Palette unique vert et ivoire, fond uni (hors Kids) */
+body.night:not(.kids){--bg:#151e1a;--gold:#9db88a;--gold-rgb:157,184,138;--dt-gold:#9db88a;--text:#f2f4ee;background:#151e1a!important}
+body.day:not(.kids){--bg:#f7f5ee;--gold:#355b3d;--gold-rgb:53,91,61;--dt-gold:#355b3d;--text:#213226;background:#f7f5ee!important}
+body:not(.kids)::before,body:not(.kids)::after{background-image:none!important}
+body:not(.kids) .orbit-glow{display:none}
+.orbit-line:not(.orbit-line--outer){stroke:var(--gold)!important}
+body:not(.kids) :is(.wheel-rule,.bs-ornament,.ornament-row){display:none!important}

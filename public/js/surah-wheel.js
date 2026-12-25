@@ -39,7 +39,7 @@
   /* Médaillon : une seule image (cadre doré, intérieur vert), commune aux 7 médaillons.
      L'anneau de mémorisation reste un petit tracé SVG, masqué tant qu'il n'est pas utilisé. */
   var MEDAL =
-    '<img class="sw-frame" src="/images/nu/cadre-nuit.svg" alt="" draggable="false" decoding="async">' +
+    '<img class="sw-frame" src="/images/nu/anneau-nuit.svg" alt="" draggable="false" decoding="async">' +
     '<svg class="sw-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="sw-progress" cx="100" cy="100" r="73" pathLength="100" transform="rotate(-90 100 100)"/></svg>';
 
   /* Libellés : [fr, en, es, de, it, nl, pt, tr] */
