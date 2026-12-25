@@ -174,3 +174,56 @@ body .app-topbar.dt-head .lang-menu { top: 46px; right: 0; left: auto; transform
 body .app-topbar--page ~ div .index-header .inv-search-toggle { left: auto; right: 110px; top: -51px; width: 40px; height: 40px; border-radius: 13px; }
 body .app-topbar.dt-head ~ div .index-header .inv-search-toggle.inv-search-toggle { border:1px solid rgba(91,123,82,.28); background:#fffdf7; box-shadow:0 3px 10px rgba(48,71,48,.10); color:#355b3d; }
 body.night .app-topbar.dt-head ~ div .index-header .inv-search-toggle.inv-search-toggle { border-color:rgba(169,189,143,.3); background:#243127; box-shadow:none; color:#d5e2c9; }
+
+/* ===== Couleurs de marque : accueil, langues, menu du bas ===== */
+body.day:not(.kids), body.night:not(.kids) { --bg-gradient: none; }
+
+/* Panneau des langues */
+body:not(.kids) .lang-menu.lang-menu {
+  min-width: 178px; padding: 6px; border-radius: 18px;
+  background: var(--bg2); border: 1px solid var(--card-border);
+  box-shadow: 0 14px 34px rgba(20,35,22,.22);
+}
+body:not(.kids) .lang-menu.lang-menu::before { display: none; }
+body:not(.kids) .lang-menu .lang-option {
+  min-height: 42px; padding: 0 12px; border-radius: 12px;
+  font: 550 14px Inter, "Segoe UI", sans-serif; letter-spacing: 0; color: var(--text);
+}
+body:not(.kids) .lang-menu .lang-option:hover,
+body:not(.kids) .lang-menu .lang-option:active { background: rgba(var(--gold-rgb),.13); color: var(--text); }
+
+/* Menu du bas */
+body.day:not(.kids) .app-tabbar.app-tabbar,
+body.night:not(.kids) .app-tabbar.app-tabbar {
+  background: var(--bg2); border-top: 1px solid var(--card-border);
+  border-radius: 22px 22px 0 0; box-shadow: 0 -8px 26px var(--shadow);
+}
+body:not(.kids) .app-tabbar.app-tabbar .tab span { font-family: Inter, "Segoe UI", sans-serif; text-transform: none; font-size: 11px; letter-spacing: 0; color: var(--text2); }
+body:not(.kids) .app-tabbar.app-tabbar .tab.active span { color: var(--gold); }
+body:not(.kids) .app-tabbar.app-tabbar .tab.active .tab-icon { background: rgba(var(--gold-rgb),.14); box-shadow: none; }
+body:not(.kids) .app-tabbar.app-tabbar .tab.active::after { background: var(--gold); box-shadow: none; }
+
+/* Accueil : horaires de prière et profil */
+body.day:not(.kids) .prayer-gauge.prayer-gauge { --pg-line: #5b7b52; --pg-arch-fill: rgba(120,150,111,.22); }
+body.night:not(.kids) .prayer-gauge.prayer-gauge { --pg-line: #a9bd8f; --pg-arch-fill: rgba(169,189,143,.16); }
+body:not(.kids) .prayer-gauge :is(.pg-next-name, .pg-next-time, .pg-label) { font-family: Inter, "Segoe UI", sans-serif; }
+body:not(.kids) .home-greeting-btn {
+  border: 1px solid var(--card-border); border-radius: 999px;
+  background: var(--bg2); color: var(--text); font-family: Inter, "Segoe UI", sans-serif;
+}
+
+/* ===== Écrans de chargement : nouveau symbole ===== */
+.app-splash, html[data-theme="night"] .app-splash { background: #f7f5ed; }
+html[data-theme="night"] .app-splash { background: #151d18; }
+.app-splash-logo, html[data-theme="night"] .app-splash-logo { width: 96px; height: 96px; background-image: url('/images/symbol.webp'); }
+html[data-theme="night"] .app-splash-logo { background-image: url('/images/symbol-night.webp'); }
+.app-splash-brand { font-family: Inter, "Segoe UI", sans-serif; font-weight: 650; letter-spacing: .14em; color: #355b3d; }
+html[data-theme="night"] .app-splash-brand { color: #c3d4b5; }
+
+/* ===== Panneau des prières ===== */
+body.day:not(.kids) .prayer-gauge.prayer-gauge { background: #fffdf7; border: 1px solid var(--card-border); box-shadow: var(--dt-shadow); --pg-glow: rgba(91,123,82,.6); }
+body.night:not(.kids) .prayer-gauge.prayer-gauge { background: #202b22; border: 1px solid var(--card-border); box-shadow: none; --pg-glow: rgba(169,189,143,.6); }
+body:not(.kids) .prayer-gauge.prayer-gauge[data-pg-state="close"] { --pg-glow: var(--dt-gold); }
+body:not(.kids) .prayer-gauge.prayer-gauge .pg-col.now { background: rgba(var(--gold-rgb),.13); border: 1px solid rgba(var(--gold-rgb),.35); border-radius: 16px; box-shadow: none; }
+body:not(.kids) .prayer-gauge .pg-label-time { font-family: Inter, "Segoe UI", sans-serif; font-weight: 600; }
+body:not(.kids) .prayer-gauge :is(.pg-countdown, .pg-city) { font-family: Inter, "Segoe UI", sans-serif; font-style: normal; }
