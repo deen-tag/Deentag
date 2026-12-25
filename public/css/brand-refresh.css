@@ -227,3 +227,15 @@ body:not(.kids) .prayer-gauge.prayer-gauge[data-pg-state="close"] { --pg-glow: v
 body:not(.kids) .prayer-gauge.prayer-gauge .pg-col.now { background: rgba(var(--gold-rgb),.13); border: 1px solid rgba(var(--gold-rgb),.35); border-radius: 16px; box-shadow: none; }
 body:not(.kids) .prayer-gauge .pg-label-time { font-family: Inter, "Segoe UI", sans-serif; font-weight: 600; }
 body:not(.kids) .prayer-gauge :is(.pg-countdown, .pg-city) { font-family: Inter, "Segoe UI", sans-serif; font-style: normal; }
+
+/* ===== Polices, onglets et cercles : toutes les pages adultes ===== */
+body:not(.kids) :is(.section-title, .cat-label, .wheel-name, .qnav-label, .reciter-title, .section-chip, .hg-name, .prayer-locate-btn, .dt-hero-title, .dt-hero-eyebrow, .dt-cta, .dt-sticky-btn) {
+  font-family: Inter, "Avenir Next", "Segoe UI", sans-serif;
+}
+body:not(.kids) .section-chip.section-chip { background: var(--bg2); border-color: var(--card-border); color: var(--text); box-shadow: none; }
+body:not(.kids) .section-chip.section-chip.active { background: #355b3d; border-color: #355b3d; color: #fffdf7; }
+body.night:not(.kids) .section-chip.section-chip.active { background: #a9bd8f; border-color: #a9bd8f; color: #151d18; }
+body:not(.kids) :is(.cat-label, .qnav-label, .pg-countdown) { border-color: var(--card-border); }
+body:not(.kids) .prayer-locate-btn { background: #355b3d; border-color: #355b3d; color: #fffdf7; }
+body.day:not(.kids) .section-chip.section-chip.active { background: #355b3d !important; border-color: #355b3d !important; color: #fffdf7 !important; }
+body.day:not(.kids) .section-chip.section-chip:not(.active) { border-color: rgba(91,123,82,.25) !important; }
