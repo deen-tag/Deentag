@@ -36,6 +36,7 @@ export default async function QuranPage({ params }) {
       <Script src="/js/nav.js" strategy="afterInteractive" />
       <Script src="/js/profiles.js" strategy="afterInteractive" />
       <Script src="/js/wheel.js" strategy="afterInteractive" />
+      <Script src="/js/quran-tabs.js" strategy="afterInteractive" />
     </>
   );
 }

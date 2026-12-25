@@ -67,3 +67,12 @@ body.day:not(.kids) .resume-reading-label, body.day:not(.kids) .resume-reading-a
 /* Lignes à étoile : vertes comme le pied de page */
 body.day:not(.kids) .index-ornament .index-ornament-line, body.day.page-quran:not(.kids) .ornament-row-line{background:linear-gradient(90deg,transparent,#355b3d 35%,#355b3d 65%,transparent)}
 body.day:not(.kids) .index-ornament .ornament-star, body.day.page-quran:not(.kids) .ornament-row .ornament-star{color:#355b3d}
+/* Coran : bande d'onglets à la place du bloc « Reprendre ma lecture » */
+body:not(.kids) #resumeReadingCard{display:none!important}
+body:not(.kids) #quranNav{justify-content:safe center;gap:6px;padding:9px 8px;border-bottom:0;-webkit-mask-image:none;mask-image:none}
+body:not(.kids) #quranNav .section-chip{padding:7px 10px;font-size:11px;letter-spacing:.02em}
+body:not(.kids) #quranNav .section-chip[hidden]{display:none}
+body.day:not(.kids) #quranNav{background:#f7f5ee}
+body.night:not(.kids) #quranNav{background:#151d18}
+body.day:not(.kids) #quranNav .section-chip:not(.active){background:#fffdf7;border:1px solid rgba(53,91,61,.28);color:#27452e}
+body.night:not(.kids) #quranNav .section-chip:not(.active){background:#243127;border-color:rgba(169,189,143,.25);color:#d5e2c9}
