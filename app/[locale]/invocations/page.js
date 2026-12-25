@@ -23,6 +23,10 @@ export default async function InvocationsPage({ params }) {
     <>
       <SetBodyMeta page="invocations"  />
       <Topbar locale={locale} />
+      <div className="app-splash" id="wheelSplash">
+        <div className="app-splash-logo"></div>
+        <div className="app-splash-brand">DEENTAG</div>
+      </div>
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <Footer locale={locale} />
       <Script src="/js/duas.js" strategy="afterInteractive" />

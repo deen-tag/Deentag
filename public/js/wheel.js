@@ -425,6 +425,10 @@
       var r = buildWheel(reciters, 'qnav-card', 'reciter');
       if (r) mount(r);
     }
+
+    // roue prête : on retire l'écran de chargement
+    var splash = document.getElementById('wheelSplash');
+    if (splash) splash.classList.add('hide');
   }
 
   window.DT_registerInit(init);

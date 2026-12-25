@@ -695,3 +695,7 @@ body.night .vw-jump button { background: #E8BC68; color: #0B2A2E; }
 }
 .sw-searchbtn:active { transform: scale(0.92); }
 .sw-searchbtn.on { box-shadow: 0 0 0 3px rgba(var(--gold-rgb),0.25); }
+
+/* Écran de chargement des roues : disparaît tout seul après 3 s par sécurité */
+#wheelSplash{ animation: wheelSplashOut 0s 3s forwards; }
+@keyframes wheelSplashOut{ to{ visibility: hidden; } }

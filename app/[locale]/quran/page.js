@@ -23,6 +23,10 @@ export default async function QuranPage({ params }) {
     <>
       <SetBodyMeta page="quran" extraClass="page-quran" />
       <Topbar locale={locale} quranSearch />
+      <div className="app-splash" id="wheelSplash">
+        <div className="app-splash-logo"></div>
+        <div className="app-splash-brand">DEENTAG</div>
+      </div>
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <Footer locale={locale} />
       <Script src="/js/surah-wheel.js" strategy="afterInteractive" />
