@@ -97,3 +97,10 @@ body:not(.kids) #catPager .cat-section[data-section="Circonstances"] .cat-sectio
 body:not(.kids) :is(#catPager,.page-quran) .wheel-plate .wheel-name.wheel-name, body.page-quran:not(.kids) .wheel-plate .wheel-name.wheel-name:not(.sw *){width:fit-content;max-width:88%;margin:6px auto 0;padding:5px 20px;border-radius:30px;font-size:17px;border:1px solid rgba(53,91,61,.3);background:#fffdf7}
 body.night:not(.kids) :is(#catPager,.page-quran) .wheel-plate .wheel-name.wheel-name, body.night.page-quran:not(.kids) .wheel-plate .wheel-name.wheel-name:not(.sw *){background:#243127;border-color:rgba(169,189,143,.3)}
 body:not(.kids) #catPager .wheel-plate{margin-top:-18px}
+/* Fenêtre de profil en vert, sans doré */
+body:not(.kids) .dt-standalone-sheet{border-color:var(--gold)!important}
+body:not(.kids) .dt-standalone-sheet .dt-handle{background:var(--gold)!important;opacity:.6}
+body.day:not(.kids) .dt-standalone-title.dt-standalone-title{color:#27452e}
+body.day:not(.kids) .dt-save-btn.dt-save-btn{background:#355b3d!important;border:0!important;color:#fffdf7!important}
+body.night:not(.kids) .dt-save-btn.dt-save-btn{background:#a9bd8f!important;border:0!important;color:#151d18!important}
+body.day:not(.kids) .dt-color-dot.selected{border-color:#fffdf7;box-shadow:0 0 0 2px #355b3d}
