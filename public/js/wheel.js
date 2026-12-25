@@ -159,7 +159,7 @@
       var depth = (c + 1) / 2; // 1 = devant, 0 = fond
       var x = w.width / 2 + Math.sin(t) * w.rx;
       var y = w.cy + c * w.ry;
-      var scale = 0.4 + 0.6 * Math.pow(depth, power);
+      var scale = 0.42 + 0.48 * Math.pow(depth, power);
       item.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
       var z = String(Math.round(depth * 100) + 1);
       if (item.style.zIndex !== z) item.style.zIndex = z;

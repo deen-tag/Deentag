@@ -1,12 +1,14 @@
 /* Médaillons : intérieur dépoli, contour poli (cristal le jour, émeraude la nuit) */
-body:not(.kids) img[src*="/images/nu/"]{background:url('/images/nu/verre-jour.svg') center/contain no-repeat;border-radius:50%}
-body.night:not(.kids) img[src*="/images/nu/"],[data-theme="night"] body:not(.kids) img[src*="/images/nu/"]{background-image:url('/images/nu/verre-nuit.svg')}
+body:not(.kids) img[src*="/images/nu/"]{background:url('/images/nu/cadre-jour.svg') center/contain no-repeat;border-radius:50%}
+body.night:not(.kids) img[src*="/images/nu/"],[data-theme="night"] body:not(.kids) img[src*="/images/nu/"]{background-image:url('/images/nu/cadre-nuit.svg')}
 /* Accueil : même verre que les roues (passe devant l'ancien fond medal-back de wheel.css) */
-body:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/verre-jour.svg')}
-body.night:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/verre-nuit.svg')}
-/* Axe des roues : piste en verre (bord clair de 1px, intérieur dépoli, sans perles) */
-.orbit-line.orbit-line--outer{stroke:color-mix(in srgb,#dcedd0 40%,var(--bg));stroke-width:18}
-.orbit-line:not(.orbit-line--outer){stroke:color-mix(in srgb,#a9c795 16%,var(--bg));stroke-width:16}
-body:not(.night) .orbit-line.orbit-line--outer{stroke:color-mix(in srgb,#2f5a3c 22%,var(--bg))}
-body:not(.night) .orbit-line:not(.orbit-line--outer){stroke:color-mix(in srgb,#fff 75%,var(--bg))}
-.orbit-bead{display:none}
+body:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/cadre-jour.svg')}
+body.night:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/cadre-nuit.svg')}
+/* Axe des roues : un seul fil sauge, qui s'efface vers le fond */
+.orbit-track{-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.28) 10%,#000 75%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.28) 10%,#000 75%)}
+.orbit-line:not(.orbit-line--outer){stroke:#9db88a;stroke-width:.9}
+body:not(.night) .orbit-line:not(.orbit-line--outer){stroke:#718766}
+.orbit-line--outer,.orbit-bead{display:none}
+/* Illustrations plus petites dans le cadre (le cadre garde sa taille) */
+body:not(.kids) img[src*="/images/nu/"]{box-sizing:border-box!important;padding:8%!important;background-origin:border-box!important;background-clip:border-box!important;object-fit:contain}
+body:not(.kids) :is(.orbit-shade,.orbit-shine){-webkit-mask-image:url('/images/nu/cadre-nuit.svg')!important;mask-image:url('/images/nu/cadre-nuit.svg')!important}

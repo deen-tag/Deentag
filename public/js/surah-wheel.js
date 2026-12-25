@@ -273,7 +273,7 @@
         var d = k - pos, t = d * STEP, depth = (Math.cos(t) + 1) / 2;
         var x = width / 2 + Math.sin(t) * rx;
         var y = cy + Math.cos(t) * ry - (1 - depth) * ry * 0.6;
-        it.node.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (0.4 + 0.6 * Math.pow(depth, 2.6)) + ')';
+        it.node.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (0.42 + 0.48 * Math.pow(depth, 2.6)) + ')';
         it.node.style.zIndex = Math.round(depth * 100) + 1;
         var ad = Math.abs(d);
         it.node.style.opacity = ad < 1 ? 1 - 0.2 * ad : Math.max(0, 0.8 - 0.4 * (ad - 1));
