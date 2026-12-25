@@ -711,6 +711,10 @@
     }, 100);
   }
 
+  window.addEventListener('dt:tabbar', function () {
+    var page = document.body.getAttribute('data-page');
+    if (page === 'kids' || page === 'quran-kids') injectKidsProfileTab();
+  });
   window.DT_registerInit(init);
 
 })();

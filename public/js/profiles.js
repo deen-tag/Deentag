@@ -1293,6 +1293,7 @@
     }
   }
 
+  window.addEventListener('dt:tabbar', injectProfileTab);
   window.DT_registerInit(init);
 
 })();

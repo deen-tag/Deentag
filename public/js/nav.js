@@ -205,7 +205,11 @@
     var hidden = false;
     var ticking = false;
     var THRESHOLD = 10;
+    var builtAt = Date.now();
     function update() {
+      // Au retour en arrière, le navigateur restaure le défilement :
+      // ce saut ne doit pas cacher la barre.
+      if (Date.now() - builtAt < 800) { lastY = window.scrollY || 0; ticking = false; return; }
       var y = window.scrollY || 0;
       var delta = y - lastY;
       if (delta > THRESHOLD && !hidden) { tabbar.classList.add('tabbar-hidden'); hidden = true; }
@@ -256,19 +260,32 @@
     maxWaitTimer = setTimeout(reveal, 400);
   }
 
+  var _currentKey = null;
+
   function init() {
-    // Application : évite d'empiler plusieurs barres d'une page à l'autre
-    if (IS_APP) {
-      document.querySelectorAll('.app-tabbar').forEach(function (el) { el.remove(); });
-      document.body.classList.remove('has-tabbar');
-    }
     var page = document.body.getAttribute('data-page');
-    var cfg = page && buildPages(navGetLocale())[page];
+    var locale = navGetLocale();
+    var cfg = page && buildPages(locale)[page];
+    var key = cfg ? page + '/' + locale : null;
+    var existing = document.querySelector('.app-tabbar');
+
+    // La bonne barre est déjà là : on la garde, simplement réaffichée
+    if (cfg && existing && existing === _builtTabbar && key === _currentKey) {
+      existing.classList.remove('tabbar-hidden');
+      return;
+    }
+
+    // Sinon on retire l'ancienne (évite une barre périmée ou en double)
+    document.querySelectorAll('.app-tabbar').forEach(function (el) { el.remove(); });
+    document.body.classList.remove('has-tabbar');
+    _currentKey = key;
     if (!cfg) return;
     var tabbar = buildNav(cfg);
     document.body.appendChild(tabbar);
     document.body.classList.add('has-tabbar');
     initSmartTabbar(tabbar);
+    // Les boutons Profil (profiles.js / kids-profiles.js) se rajoutent ici
+    window.dispatchEvent(new Event('dt:tabbar'));
 
     // Certains navigateurs ne repositionnent des éléments position:fixed
     // qu'au premier scroll — sans ça, aucun resize ne se déclenche et notre
@@ -283,7 +300,10 @@
 
   }
 
-  // Application : on attend que la page ait indiqué son nom (data-page)
-  window.DT_registerInit(IS_APP ? function () { setTimeout(init, 0); } : init);
+  // La page indique son nom (data-page) APRÈS le signal de navigation :
+  // on surveille donc directement cet attribut (clic, retour, avance).
+  new MutationObserver(init).observe(document.body, { attributes: true, attributeFilter: ['data-page'] });
+  window.addEventListener('pageshow', init);
+  init();
 
 })();
