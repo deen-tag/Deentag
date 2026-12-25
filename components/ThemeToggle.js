@@ -8,6 +8,7 @@ export default function ThemeToggle() {
     document.body.classList.remove('day', 'night');
     document.body.classList.add(next);
     localStorage.setItem('deentag_theme', next);
+    localStorage.setItem('deentag_theme_manual', '1');
   }
 
   return (

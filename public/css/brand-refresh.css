@@ -1,0 +1,176 @@
+/* DeenTag — identité Premium naturelle
+   Couleurs de marque : forêt, sauge, crème et or doux.
+   Chargé après les feuilles historiques pour moderniser sans retirer
+   les composants ni les interactions existantes. */
+
+:root {
+  --dt-forest: #355b3d;
+  --dt-sage: #78966f;
+  --dt-sage-soft: #a9bd9b;
+  --dt-cream: #f7f5ed;
+  --dt-paper: #fffdf7;
+  --dt-gold: #c5a66a;
+  --dt-ink: #26352a;
+  --dt-radius: 22px;
+  --dt-shadow: 0 12px 34px rgba(48, 71, 48, .09);
+}
+html, body { font-family: Inter, "Avenir Next", "Segoe UI", sans-serif; }
+body.day:not(.kids) {
+  --gold: var(--dt-forest);
+  --gold-dark: #294a32;
+  --gold-light: var(--dt-sage);
+  --gold-rgb: 53,91,61;
+  --bg: var(--dt-cream);
+  --bg2: var(--dt-paper);
+  --text: var(--dt-ink);
+  --text2: #637363;
+  --text3: #7d8b7b;
+  --card-bg: linear-gradient(145deg, #fffef9, #f1f3e9);
+  --card-border: rgba(91, 123, 82, .17);
+  --shadow: rgba(48, 71, 48, .09);
+  --arabic-color: #355b3d;
+  background: var(--dt-cream);
+  color: var(--dt-ink);
+}
+body.night:not(.kids) {
+  --gold: #a9bd8f;
+  --gold-dark: #d3bd88;
+  --gold-light: #91aa7f;
+  --gold-rgb: 169,189,143;
+  --bg: #151d18;
+  --bg2: #202b22;
+  --text: #edf0e7;
+  --text2: #b6c2b0;
+  --text3: #91a18d;
+  --card-bg: linear-gradient(145deg, #263329, #1d2921);
+  --card-border: rgba(169,189,143,.18);
+  --shadow: rgba(0,0,0,.25);
+  --arabic-color: #c6d8b8;
+  background: #151d18;
+  color: #edf0e7;
+}
+body:not(.kids) { letter-spacing: .005em; }
+body:not(.kids) .app-topbar {
+  background: color-mix(in srgb, var(--bg2) 88%, transparent);
+  border-bottom: 1px solid var(--card-border);
+  backdrop-filter: blur(18px);
+}
+body:not(.kids) .app-topbar-logo { object-fit: contain; }
+body:not(.kids) .theme-knob-btn,
+body:not(.kids) .lang-btn,
+body:not(.kids) .hd-circle {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  box-shadow: 0 4px 14px var(--shadow);
+}
+body:not(.kids) .index-header { padding-top: 20px; }
+body:not(.kids) .index-brand {
+  color: var(--dt-forest);
+  letter-spacing: .22em;
+  font-weight: 750;
+}
+body.night:not(.kids) .index-brand { color: #c3d4b5; }
+body:not(.kids) .index-ornament-line { background: var(--dt-gold); opacity: .7; }
+body:not(.kids) .ornament-star { color: var(--dt-gold); }
+body:not(.kids) .section-title {
+  color: var(--text);
+  letter-spacing: -.025em;
+  font-weight: 650;
+}
+body:not(.kids) .prayer-gauge {
+  border: 1px solid var(--card-border);
+  border-radius: var(--dt-radius);
+  background: var(--card-bg);
+  box-shadow: var(--dt-shadow);
+}
+body:not(.kids) .cat-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--dt-radius);
+  background: var(--card-bg);
+  box-shadow: var(--dt-shadow);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+body:not(.kids) .cat-card:active { transform: scale(.98); }
+@media (hover:hover) {
+  body:not(.kids) .cat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(120,150,111,.5);
+    box-shadow: 0 18px 38px var(--shadow);
+  }
+}
+body:not(.kids) .cat-label {
+  border-color: var(--card-border);
+  border-radius: 999px;
+  background: var(--bg2);
+  color: var(--text);
+}
+body:not(.kids) .site-footer {
+  border-top: 1px solid var(--card-border);
+  background: var(--bg2);
+}
+body:not(.kids) .site-footer-tagline,
+body:not(.kids) .site-footer-copy { color: var(--text2); }
+body:not(.kids) button,
+body:not(.kids) a { -webkit-tap-highlight-color: transparent; }
+body:not(.kids) :focus-visible {
+  outline: 3px solid rgba(197,166,106,.7);
+  outline-offset: 3px;
+}
+body:not(.kids) .bottom-sheet,
+body:not(.kids) .modal,
+body:not(.kids) .dt-modal {
+  border-color: var(--card-border);
+  border-radius: 24px 24px 0 0;
+}
+@media (min-width: 900px) {
+  html:not(.is-app) body:not(.kids) { max-width: 1120px; }
+  html:not(.is-app) body:not(.kids)::before,
+  html:not(.is-app) body:not(.kids) .dt-sticky {
+    left: calc(50% - 560px) !important;
+    right: calc(50% - 560px) !important;
+  }
+  html:not(.is-app) body:not(.kids).sheet-locked {
+    width: 1120px; left: calc(50% - 560px);
+  }
+  html:not(.is-app) body:has(#homeNavGrid) { max-width: 1120px; }
+  html:not(.is-app) body:has(#homeNavGrid)::before {
+    left: calc(50% - 560px) !important;
+    right: calc(50% - 560px) !important;
+  }
+  body:not(.kids) .home-nav-grid { gap: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.kids) *, body:not(.kids) *::before, body:not(.kids) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ===== En-tête : logo + nom à gauche, actions à droite ===== */
+.app-topbar.dt-head.dt-head, html.is-app .app-topbar.dt-head.dt-head {
+  height: 62px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+}
+.dt-head .dt-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; pointer-events: auto; }
+.dt-head .dt-symbol { width: 38px; height: 38px; object-fit: contain; }
+.dt-head .logo-night, body.night .dt-head .logo-day { display: none; }
+body.night .dt-head .logo-night { display: block; }
+.dt-head .dt-name { font: 650 21px/1 Inter, "Avenir Next", "Segoe UI", sans-serif; letter-spacing: -.02em; color: #355b3d; }
+body.night .dt-head .dt-name { color: #c3d4b5; }
+.dt-head .dt-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+body .dt-head .dt-actions .lang-btn, body .dt-head .dt-actions .theme-knob-btn, body .dt-head .dt-actions .hd-circle {
+  width: 40px; height: 40px; box-sizing: border-box; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 13px; border: 1px solid rgba(91,123,82,.28); background: #fffdf7;
+  box-shadow: 0 3px 10px rgba(48,71,48,.10); color: #355b3d; font-size: 12px; font-weight: 700;
+}
+body.night .dt-head .dt-actions .lang-btn, body.night .dt-head .dt-actions .theme-knob-btn, body.night .dt-head .dt-actions .hd-circle {
+  background: #243127; border-color: rgba(169,189,143,.3); color: #d5e2c9; box-shadow: none;
+}
+.dt-head .dt-actions .lang-caret { display: none; }
+body .dt-head .dt-actions .theme-knob-btn-inner { background: transparent; box-shadow: none; }
+body .app-topbar.dt-head .lang-menu { top: 46px; right: 0; left: auto; transform: none; z-index: 300; }
+.dt-head ~ .index-header .index-brand { display: none; }
+/* Loupe des invocations : à gauche du bouton jour/nuit */
+body .app-topbar--page ~ div .index-header .inv-search-toggle { left: auto; right: 110px; top: -51px; width: 40px; height: 40px; border-radius: 13px; }
+body .app-topbar.dt-head ~ div .index-header .inv-search-toggle.inv-search-toggle { border:1px solid rgba(91,123,82,.28); background:#fffdf7; box-shadow:0 3px 10px rgba(48,71,48,.10); color:#355b3d; }
+body.night .app-topbar.dt-head ~ div .index-header .inv-search-toggle.inv-search-toggle { border-color:rgba(169,189,143,.3); background:#243127; box-shadow:none; color:#d5e2c9; }

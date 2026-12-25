@@ -2,8 +2,7 @@ import Script from 'next/script';
 import Link from 'next/link';
 import { getMessages } from '../../lib/get-messages';
 import { LOCALES } from '../../lib/i18n-config';
-import LangMenu from '../../components/LangMenu';
-import ThemeToggle from '../../components/ThemeToggle';
+import Topbar from '../../components/Topbar';
 import SetBodyMeta from '../../components/SetBodyMeta';
 import Footer from '../../components/Footer';
 
@@ -25,21 +24,7 @@ export default async function HomePage({ params }) {
       </div>
 
       {/* TOPBAR */}
-      <div className="app-topbar app-topbar--home">
-        <div className="night-stars" id="nightStars"></div>
-        <div className="app-topbar-left">
-          <LangMenu currentLocale={locale} />
-        </div>
-        <div className="app-topbar-center">
-          <Link href={`/${locale}`} aria-label="Accueil">
-            <img src="/images/logo.webp" className="app-topbar-logo logo-day" alt="Deentag" />
-            <img src="/images/logo-night.webp" className="app-topbar-logo logo-night" alt="Deentag" />
-          </Link>
-        </div>
-        <div className="app-topbar-right">
-          <ThemeToggle />
-        </div>
-      </div>
+      <Topbar locale={locale} home />
 
       {/* HEADER */}
       <div className="index-header">

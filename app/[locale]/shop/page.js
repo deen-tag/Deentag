@@ -22,7 +22,7 @@ export default async function ShopPage({ params }) {
   return (
     <>
       <SetBodyMeta page="shop" extraClass="shop-page" />
-      <Topbar locale={locale} langMenu />
+      <Topbar locale={locale} />
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <Footer locale={locale} />
       <Script src="/js/duas.js" strategy="afterInteractive" />
