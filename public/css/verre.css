@@ -84,3 +84,16 @@ body.day:not(.kids) #catPager > .cat-section > .cat-section-sub.cat-section-sub{
 body.night:not(.kids) #catPager > .cat-section > .cat-section-sub.cat-section-sub{color:#aebcab!important;opacity:1}
 /* Coran et récitateurs : noms sous la roue comme sur Invocations */
 body.page-quran:not(.kids) .wheel-plate .wheel-name.wheel-name:not(.sw *){font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;font-size:22px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--text)}
+/* Catégories bien séparées : étoile entre deux, icône devant le titre */
+body:not(.kids) #catPager > .cat-section.cat-section{margin:0;padding:12px 0 0}
+body:not(.kids) #catPager > .cat-section + .cat-section::before{content:'✦';display:flex;align-items:center;justify-content:center;gap:10px;width:auto;height:14px;margin:0 40px 14px;font-size:13px;line-height:1;color:var(--gold);background:linear-gradient(90deg,transparent,var(--gold) 50%,transparent) 0 50%/calc(50% - 16px) 1px no-repeat,linear-gradient(90deg,transparent,var(--gold) 50%,transparent) 100% 50%/calc(50% - 16px) 1px no-repeat;position:static}
+body:not(.kids) #catPager .cat-section-header .cat-section-title.cat-section-title::before{content:'';display:inline-block;width:30px;height:30px;margin-right:9px;vertical-align:-4px;background:center/contain no-repeat}
+body:not(.kids) #catPager .cat-section[data-section="Quotidien"] .cat-section-title::before{background-image:url(/images/tab-quotidien.webp)!important}
+body:not(.kids) #catPager .cat-section[data-section="Adorations"] .cat-section-title::before{background-image:url(/images/tab-adorations.webp)!important}
+body:not(.kids) #catPager .cat-section[data-section="Épreuves & Émotions"] .cat-section-title::before{background-image:url(/images/tab-epreuves.webp)!important}
+body:not(.kids) #catPager .cat-section[data-section="Vie personnelle"] .cat-section-title::before{background-image:url(/images/tab-vie-perso.webp)!important}
+body:not(.kids) #catPager .cat-section[data-section="Circonstances"] .cat-section-title::before{background-image:url(/images/tab-circonstances.webp)!important}
+/* Nom sous la roue en pastille (Invocations, Coran, Récitateurs) */
+body:not(.kids) :is(#catPager,.page-quran) .wheel-plate .wheel-name.wheel-name, body.page-quran:not(.kids) .wheel-plate .wheel-name.wheel-name:not(.sw *){width:fit-content;max-width:88%;margin:6px auto 0;padding:5px 20px;border-radius:30px;font-size:17px;border:1px solid rgba(53,91,61,.3);background:#fffdf7}
+body.night:not(.kids) :is(#catPager,.page-quran) .wheel-plate .wheel-name.wheel-name, body.night.page-quran:not(.kids) .wheel-plate .wheel-name.wheel-name:not(.sw *){background:#243127;border-color:rgba(169,189,143,.3)}
+body:not(.kids) #catPager .wheel-plate{margin-top:-18px}
