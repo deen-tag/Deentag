@@ -53,3 +53,7 @@ body:not(.kids)::before,body:not(.kids)::after{background-image:none!important}
 body:not(.kids) .orbit-glow{display:none}
 .orbit-line:not(.orbit-line--outer){stroke:var(--gold)!important}
 body:not(.kids) :is(.wheel-rule,.bs-ornament,.ornament-row){display:none!important}
+/* Salutation plus discrète */
+.index-header #homeGreetingText .hg-word{font-size:20px!important;font-weight:600;letter-spacing:-.01em}
+.index-header #homeGreetingText .hg-name{font-size:14px;margin-top:2px}
+.index-header .home-greeting-wrap{width:100%;align-self:stretch}
