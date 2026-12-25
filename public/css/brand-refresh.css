@@ -248,3 +248,13 @@ body.shop-page :is(.dt-cta, .dt-sticky-btn) { background: #355b3d; color: #fffdf
 body.night.shop-page :is(.dt-cta, .dt-sticky-btn) { background: #a9bd8f; color: #151d18; }
 body.shop-page :is(.dt-content-card, .dt-chip, .dt-lang-chip) { background: var(--bg2); border-color: var(--card-border); box-shadow: none; }
 body:not(.kids) .site-footer-logo { width: 190px; height: auto; }
+
+/* ===== Mode nuit : restes bleu pétrole et dorés ===== */
+body.night:not(.kids) .index-header .section-title.section-title,
+body.night:not(.kids) .hg-name,
+body.night:not(.kids) .home-greeting-phrase { color: #c3d4b5 !important; }
+body.night:not(.kids) #sectionNav, body.night:not(.kids) *:has(> #sectionNav) { background: #151d18 !important; border-color: var(--card-border) !important; }
+body.night:not(.kids) #sectionNav .section-chip { background: #243127 !important; border-color: rgba(169,189,143,.25) !important; color: #d5e2c9 !important; }
+body.night:not(.kids) #sectionNav .section-chip.active { background: #a9bd8f !important; border-color: #a9bd8f !important; color: #151d18 !important; }
+body.night:not(.kids) .qnav-card { background: #202b22; }
+body.night:not(.kids) .qnav-label { background: #202b22; border-color: var(--card-border); color: #d5e2c9; }
