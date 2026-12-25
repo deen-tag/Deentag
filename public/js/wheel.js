@@ -137,7 +137,7 @@
     w.stage.style.setProperty('--medal', size + 'px');
     w.stage.style.height = height + 'px';
     w.svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    [[w.inner, 0], [w.outer, 9]].forEach(function (pair) {
+    [[w.inner, 0], [w.outer, 0]].forEach(function (pair) {
       pair[0].setAttribute('cx', width / 2);
       pair[0].setAttribute('cy', w.cy);
       pair[0].setAttribute('rx', w.rx + pair[1]);

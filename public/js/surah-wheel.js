@@ -244,7 +244,7 @@
       stage.style.setProperty('--medal-w', medalW + 'px');
       stage.style.setProperty('--medal-h', medalH + 'px');
       glow.style.top = cy + 'px';
-      [[inner, 0], [outer, 9]].forEach(function (p) {
+      [[inner, 0], [outer, 0]].forEach(function (p) {
         p[0].setAttribute('cx', width / 2);
         p[0].setAttribute('cy', cy);
         p[0].setAttribute('rx', rx + p[1]);

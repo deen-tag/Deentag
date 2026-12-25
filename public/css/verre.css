@@ -4,3 +4,9 @@ body.night:not(.kids) img[src*="/images/nu/"],[data-theme="night"] body:not(.kid
 /* Accueil : même verre que les roues (passe devant l'ancien fond medal-back de wheel.css) */
 body:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/verre-jour.svg')}
 body.night:not(.kids) .home-nav-grid .cat-icon-circle img.cat-icon[src*="/images/nu/"]{background-image:url('/images/nu/verre-nuit.svg')}
+/* Axe des roues : piste en verre (bord clair de 1px, intérieur dépoli, sans perles) */
+.orbit-line.orbit-line--outer{stroke:color-mix(in srgb,#dcedd0 40%,var(--bg));stroke-width:18}
+.orbit-line:not(.orbit-line--outer){stroke:color-mix(in srgb,#a9c795 16%,var(--bg));stroke-width:16}
+body:not(.night) .orbit-line.orbit-line--outer{stroke:color-mix(in srgb,#2f5a3c 22%,var(--bg))}
+body:not(.night) .orbit-line:not(.orbit-line--outer){stroke:color-mix(in srgb,#fff 75%,var(--bg))}
+.orbit-bead{display:none}
