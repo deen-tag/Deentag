@@ -82,29 +82,29 @@ export default async function HomePage({ params }) {
       <div className="home-nav-grid" id="homeNavGrid">
         <Link className="cat-card" href={`/${locale}/invocations`}>
           <div className="cat-icon-circle">
-            <img src="/images/icone-invocations.webp" className="cat-icon" alt={t.nav.invocations} />
-            <img src="/images/icone-invocations.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
+            <img src="/images/nu/icone-invocations.webp" className="cat-icon" alt={t.nav.invocations} />
+            <img src="/images/nu/icone-invocations.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
           </div>
           <div className="cat-label">{t.nav.invocations}</div>
         </Link>
         <Link className="cat-card" href={`/${locale}/quran`}>
           <div className="cat-icon-circle">
-            <img src="/images/icone-coran.webp" className="cat-icon" alt={t.nav.coran} />
-            <img src="/images/icone-coran.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
+            <img src="/images/nu/icone-coran.webp" className="cat-icon" alt={t.nav.coran} />
+            <img src="/images/nu/icone-coran.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
           </div>
           <div className="cat-label">{t.nav.coran}</div>
         </Link>
         <Link className="cat-card" href={`/${locale}/kids`}>
           <div className="cat-icon-circle">
-            <img src="/images/icone-enfants-coran.webp" className="cat-icon" alt={t.nav.enfants} />
-            <img src="/images/icone-enfants-coran.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
+            <img src="/images/nu/icone-enfants-coran.webp" className="cat-icon" alt={t.nav.enfants} />
+            <img src="/images/nu/icone-enfants-coran.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
           </div>
           <div className="cat-label">{t.nav.enfants}</div>
         </Link>
         <Link className="cat-card" href={`/${locale}/shop`}>
           <div className="cat-icon-circle">
-            <img src="/images/icone-boutique-nfc.webp" className="cat-icon" alt={t.nav.boutique} />
-            <img src="/images/icone-boutique-nfc.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
+            <img src="/images/nu/icone-boutique-nfc.webp" className="cat-icon" alt={t.nav.boutique} />
+            <img src="/images/nu/icone-boutique-nfc.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
           </div>
           <div className="cat-label">{t.nav.boutique}</div>
         </Link>
