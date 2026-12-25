@@ -239,3 +239,12 @@ body:not(.kids) :is(.cat-label, .qnav-label, .pg-countdown) { border-color: var(
 body:not(.kids) .prayer-locate-btn { background: #355b3d; border-color: #355b3d; color: #fffdf7; }
 body.day:not(.kids) .section-chip.section-chip.active { background: #355b3d !important; border-color: #355b3d !important; color: #fffdf7 !important; }
 body.day:not(.kids) .section-chip.section-chip:not(.active) { border-color: rgba(91,123,82,.25) !important; }
+
+/* ===== Boutique ===== */
+body.shop-page, body.shop-page :is([class*="dt-"], [class*="dt-"] *, input, button, summary) { font-family: Inter, "Avenir Next", "Segoe UI", sans-serif; }
+body.shop-page :is([class*="quote"], [class*="sub"], em, i) { font-style: normal; }
+body.shop-page :is(.dt-h2, .dt-hero-title) { letter-spacing: -.02em; font-weight: 700; }
+body.shop-page :is(.dt-cta, .dt-sticky-btn) { background: #355b3d; color: #fffdf7; border-radius: 14px; box-shadow: 0 8px 20px rgba(48,71,48,.18); }
+body.night.shop-page :is(.dt-cta, .dt-sticky-btn) { background: #a9bd8f; color: #151d18; }
+body.shop-page :is(.dt-content-card, .dt-chip, .dt-lang-chip) { background: var(--bg2); border-color: var(--card-border); box-shadow: none; }
+body:not(.kids) .site-footer-logo { width: 190px; height: auto; }
