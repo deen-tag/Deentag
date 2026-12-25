@@ -39,8 +39,8 @@
   /* Médaillon : une seule image (cadre doré, intérieur vert), commune aux 7 médaillons.
      L'anneau de mémorisation reste un petit tracé SVG, masqué tant qu'il n'est pas utilisé. */
   var MEDAL =
-    '<img class="sw-frame" src="/images/surah/medal.webp" alt="" draggable="false" decoding="async">' +
-    '<svg class="sw-ring" viewBox="0 0 200 244" aria-hidden="true"><path class="sw-progress" d="' + ARCH + '" pathLength="100" transform="translate(100 122) scale(.9) translate(-100 -122)"/></svg>';
+    '<img class="sw-frame" src="/images/nu/cadre-nuit.svg" alt="" draggable="false" decoding="async">' +
+    '<svg class="sw-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="sw-progress" cx="100" cy="100" r="73" pathLength="100" transform="rotate(-90 100 100)"/></svg>';
 
   /* Libellés : [fr, en, es, de, it, nl, pt, tr] */
   var CODES = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt', 'tr'];
@@ -235,7 +235,7 @@
       if (!width) return;
       var vh = window.innerHeight;
       var medalW = Math.round(Math.max(104, Math.min(200, width * 0.46, (vh - 430) * 0.62)));
-      var medalH = Math.round(medalW * 1.257);
+      var medalH = medalW;
       var height = Math.round(medalH * 1.22);
       rx = Math.min(width * 0.5, 230);
       ry = medalH * 0.13;

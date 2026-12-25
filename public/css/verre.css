@@ -12,3 +12,12 @@ body:not(.night) .orbit-line:not(.orbit-line--outer){stroke:#718766}
 /* Illustrations plus petites dans le cadre (le cadre garde sa taille) */
 body:not(.kids) img[src*="/images/nu/"]{box-sizing:border-box!important;padding:8%!important;background-origin:border-box!important;background-clip:border-box!important;object-fit:contain}
 body:not(.kids) :is(.orbit-shade,.orbit-shine){-webkit-mask-image:url('/images/nu/cadre-nuit.svg')!important;mask-image:url('/images/nu/cadre-nuit.svg')!important}
+/* Récitateurs : le cadre ivoire remplace l'ancienne image cadre.webp */
+body:not(.kids) img.qnav-img[src$="/nu/cadre.webp"]{object-position:-9999px 0}
+body:not(.kids) #reciterNavGrid .rec-ar, body:not(.kids) .orbit-stage .rec-ar{color:#22372a;text-shadow:none}
+/* Sourates : même cadre rond */
+body:not(.kids) .sw-ar{left:17%;right:17%;top:23%;height:40%;color:#22372a;text-shadow:none}
+body:not(.kids) .sw-num{top:65%;color:#3f5a42;background:transparent;border-color:rgba(63,90,66,.35);text-shadow:none}
+body:not(.kids) .sw-progress{stroke:#718766}
+body:not(.kids) .sw-ar{font-size:calc(var(--medal-w,160px)*.17)}
+body:not(.kids) .sw-ar.is-long{font-size:calc(var(--medal-w,160px)*.125)}
