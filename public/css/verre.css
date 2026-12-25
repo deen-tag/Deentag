@@ -76,3 +76,11 @@ body.day:not(.kids) #quranNav{background:#f7f5ee}
 body.night:not(.kids) #quranNav{background:#151d18}
 body.day:not(.kids) #quranNav .section-chip:not(.active){background:#fffdf7;border:1px solid rgba(53,91,61,.28);color:#27452e}
 body.night:not(.kids) #quranNav .section-chip:not(.active){background:#243127;border-color:rgba(169,189,143,.25);color:#d5e2c9}
+/* Médaillons du fond moins effacés */
+body:not(.night):not(.kids) .orbit-stage .item .orbit-shade{opacity:calc((1 - var(--depth,1))*.3)}
+body.night:not(.kids) .orbit-stage .item .orbit-shade{opacity:calc((1 - var(--depth,1))*.35)}
+/* Sous-titres plus lisibles */
+body.day:not(.kids) #catPager > .cat-section > .cat-section-sub.cat-section-sub{color:#4a5e50!important;opacity:1}
+body.night:not(.kids) #catPager > .cat-section > .cat-section-sub.cat-section-sub{color:#aebcab!important;opacity:1}
+/* Coran et récitateurs : noms sous la roue comme sur Invocations */
+body.page-quran:not(.kids) .wheel-plate .wheel-name.wheel-name:not(.sw *){font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;font-size:22px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--text)}

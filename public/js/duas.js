@@ -297,7 +297,7 @@ var DUAS = {
     meta: {
       icon: '/images/nu/lit.webp',
       sousTitre: { fr: 'Au lever et au coucher', en: 'Upon waking and sleeping', es: 'Al despertar y al dormir', de: 'Beim Aufwachen und Schlafen', it: 'Al risveglio e al sonno', nl: 'Bij het wakker worden en slapen', pt: 'Ao acordar e dormir', tr: 'Uyanırken ve uyurken' },
-      titre: { fr: 'Réveil & Couché', en: 'Wake & Sleep', es: 'Despertar & Dormir' , de: 'Aufwachen & Schlafen', it: 'Sveglio & Sonno', nl: 'Wakker & Slapen', pt: 'Acordar & Dormir', tr: 'Uyanış & Uyku'},
+      titre: { fr: 'Réveil & Coucher', en: 'Wake & Sleep', es: 'Despertar & Dormir' , de: 'Aufwachen & Schlafen', it: 'Sveglio & Sonno', nl: 'Wakker & Slapen', pt: 'Acordar & Dormir', tr: 'Uyanış & Uyku'},
       closingDua: { fr: 'Que tes nuits soient protégées et tes réveils remplis de baraka', en: 'May your nights be protected and your mornings filled with baraka', es: 'Que tus noches sean protegidas y tus mañanas llenas de baraka' , de: 'Mögen deine Nächte beschützt und deine Morgen voller Baraka sein', it: 'Che le tue notti siano protette e i tuoi risvegli pieni di baraka', nl: 'Mogen je nachten beschermd zijn en je ochtenden gevuld met baraka', pt: 'Que as tuas noites sejam protegidas e os teus despertares cheios de baraka', tr: 'Gecelerinin korunaklı, sabahlarının bereketli olması dileğiyle'}
     },
     acc1: {

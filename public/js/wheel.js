@@ -128,7 +128,7 @@
     if (!width) return;
     // Grand écran (hors appli Android) : roue plus grande ; téléphone inchangé.
     var big = window.innerWidth >= 900 && !document.documentElement.classList.contains('is-app');
-    var size = Math.round(Math.min(width * 0.57, big ? 300 : 218));
+    var size = Math.round(Math.min(width * 0.50, big ? 264 : 192));
     w.width = width;
     w.rx = Math.min(width * 0.35, big ? 330 : 160);
     w.ry = size * 0.48;
