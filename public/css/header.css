@@ -2,8 +2,8 @@
    En-têtes : accueil (marque) et pages intérieures
    ============================================================ */
 
-.app-topbar--home, .app-topbar--page { --hd-line: rgba(168,127,44,0.55); --hd-ink: #7A5A14; --hd-fill: rgba(255,250,236,0.6); }
-body.night .app-topbar--home, body.night .app-topbar--page { --hd-line: rgba(221,176,92,0.5); --hd-ink: #E8C06A; --hd-fill: rgba(15,52,61,0.75); }
+.app-topbar--home, .app-topbar--page { --hd-line: rgba(155,122,57,0.55); --hd-ink: #685226; --hd-fill: rgba(255,250,236,0.6); }
+body.night .app-topbar--home, body.night .app-topbar--page { --hd-line: rgba(202,172,111,0.5); --hd-ink: #d1b681; --hd-fill: rgba(30,46,35,0.75); }
 
 .app-topbar--home .night-stars { display: none !important; }
 
@@ -37,20 +37,20 @@ body.night .app-topbar--home .theme-knob-btn-inner, body.night .app-topbar--page
   position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 .app-topbar--home ~ .index-header .home-greeting-wrap { margin: 4px auto 4px; }
-.app-topbar--home ~ .index-header .home-greeting-btn { padding: 0 12px; border: 0; background: none; border-radius: 12px; }
+.app-topbar--home ~ .index-header .home-greeting-btn { padding: 0 12px; border: 0; background: none; border-radius: 13px; }
 .app-topbar--home ~ .index-header .home-greeting-dot,
 .app-topbar--home ~ .index-header .home-greeting-phrase { display: none; }
 .app-topbar--home ~ .index-header #homeGreetingText {
   display: flex; flex-direction: column; align-items: center; gap: 1px;
-  font-family: 'Spectral', serif; font-size: 14px; font-weight: 400; font-style: italic;
+  font-family: 'Inter', serif; font-size: 14px; font-weight: 400; font-style: italic;
   letter-spacing: 0.01em; text-transform: none; color: var(--text2);
 }
 .hg-name {
   max-width: 80vw; overflow: hidden; text-overflow: ellipsis;
-  font-family: 'Cinzel', serif; font-style: normal; font-weight: 600; font-size: 16px; letter-spacing: 0.08em;
-  color: #7A5A14;
+  font-family: 'Inter', serif; font-style: normal; font-weight: 600; font-size: 16px; letter-spacing: 0.08em;
+  color: #685226;
 }
-body.night .hg-name { color: #E8C06A; }
+body.night .hg-name { color: #d1b681; }
 .hg-name::after { content: ' ›'; }
 
 /* ---------- Pages intérieures : recherche · logo · thème, titre dessous ---------- */
@@ -63,9 +63,9 @@ body.night .hg-name { color: #E8C06A; }
 .app-topbar--page ~ div .index-header .section-title,
 html.is-app .app-topbar--page ~ div .index-header .section-title {
   order: 0; margin: 0; padding: 0 20px;
-  font-size: 20px; font-style: normal !important; line-height: 1.2; color: #7A5A14;
+  font-size: 20px; font-style: normal !important; line-height: 1.2; color: #685226;
 }
-body.night .app-topbar--page ~ div .index-header .section-title { color: #E8C06A; }
+body.night .app-topbar--page ~ div .index-header .section-title { color: #d1b681; }
 .app-topbar--page ~ div .index-ornament,
 html.is-app .app-topbar--page ~ div .index-ornament { display: flex; order: 1; max-width: 340px; margin: 0 auto; }
 
@@ -73,33 +73,14 @@ html.is-app .app-topbar--page ~ div .index-ornament { display: flex; order: 1; m
 .app-topbar--page ~ div .inv-search-toggle { top: -51px; bottom: auto; left: 14px; right: auto; width: 44px; height: 44px; z-index: 201; }
 
 /* Onglet actif bien visible ; titre "Quotidien" non répété sous les onglets */
-body #sectionNav .section-chip.active { background: #E8C06A; border-color: #E8C06A; color: #0C2B33; }
+body #sectionNav .section-chip.active { background: #d1b681; border-color: #d1b681; color: #19261d; }
 #catPager > .cat-section:first-child > .cat-section-header { display: none; }
 #catPager > .cat-section:first-child > .cat-section-sub { margin-top: 12px; }
 .app-topbar--home .lang-caret { display: none; }
 .app-topbar--page ~ div .index-header .section-title { font-style: normal !important; }
 
-/* ---------- Boutons "Joyau" : monture d'or, cœur émaillé, filet intérieur ---------- */
-.app-topbar--home .lang-btn, .app-topbar .hd-circle,
-.app-topbar--home .theme-knob-btn, .app-topbar--page .theme-knob-btn,
-.app-topbar--page ~ div .index-header .inv-search-toggle {
-  --core: #fbf4e2; --filet: rgba(168,127,44,0.45);
-  width: 44px; height: 44px; border: 3.5px solid transparent;
-  background:
-    linear-gradient(var(--core), var(--core)) padding-box,
-    linear-gradient(135deg, #fbe9a6 0%, #b8862a 30%, #f4d57c 55%, #80580f 80%, #ddb650 100%) border-box;
-  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 3px 8px rgba(90,62,10,0.35);
-  color: #7A5A14;
-}
-body.night .app-topbar--home .lang-btn, body.night .app-topbar .hd-circle,
-body.night .app-topbar--home .theme-knob-btn, body.night .app-topbar--page .theme-knob-btn,
-body.night .app-topbar--page ~ div .index-header .inv-search-toggle {
-  --core: #0c2f38; --filet: rgba(232,192,106,0.4);
-  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 4px 10px rgba(0,0,0,0.5);
-  color: #F4D57C;
-}
 .app-topbar--page ~ div .index-header .inv-search-toggle.is-open,
-body.night .app-topbar--page ~ div .index-header .inv-search-toggle.is-open { --core: #E8C06A; color: #0C2B33; }
+body.night .app-topbar--page ~ div .index-header .inv-search-toggle.is-open { --core: #d1b681; color: #19261d; }
 .app-topbar--home .lang-btn { font-weight: 700; }
 .app-topbar--home .lang-btn:active, .app-topbar .hd-circle:active, .app-topbar .theme-knob-btn:active { transform: scale(0.92); }
 .app-topbar .theme-knob-btn-inner { width: 30px; height: 30px; }
@@ -107,82 +88,68 @@ body.night .app-topbar--page ~ div .index-header .inv-search-toggle.is-open { --
 
 /* ---------- Jour : encadrés crème et or (au lieu du gris-vert) ---------- */
 body.day #sectionNav .section-chip:not(.active) {
-  background: linear-gradient(180deg, #fffcf3, #f6eed8); border-color: rgba(168,127,44,0.55); color: #6E5215;
+  background: linear-gradient(180deg, #fffcf3, #f6eed8); border-color: rgba(155,122,57,0.55); color: #604c23;
 }
-body.day #sectionNav { border-bottom-color: rgba(168,127,44,0.28); }
+body.day #sectionNav { border-bottom-color: rgba(155,122,57,0.28); }
 body.day .resume-reading-card {
-  background: linear-gradient(180deg, #fffcf3, #f7f0dc); border-color: rgba(168,127,44,0.55);
-  box-shadow: 0 4px 12px rgba(110,78,15,0.10);
+  background: linear-gradient(180deg, #fffcf3, #f7f0dc); border-color: rgba(155,122,57,0.55);
+  box-shadow: 0 4px 12px rgba(91,72,34,0.10);
 }
-body.day .resume-reading-icon { background: rgba(200,150,45,0.16); color: #8B6914; }
-body.day .resume-reading-label { color: #7A5A14; }
-body.day .resume-reading-arrow { color: #8B6914; }
+body.day .resume-reading-icon { background: rgba(179,141,66,0.16); color: #745c2b; }
+body.day .resume-reading-label { color: #685226; }
+body.day .resume-reading-arrow { color: #745c2b; }
 
 /* ---------- Jour : lignes ornementales en or dégradé ---------- */
 body.day:not(.kids) .index-ornament-line,
 body.day.page-quran .ornament-row-line {
-  background: linear-gradient(90deg, transparent, #b8902f 35%, #b8902f 65%, transparent);
+  background: linear-gradient(90deg, transparent, #a9853e 35%, #a9853e 65%, transparent);
 }
 body.day:not(.kids) .index-ornament .ornament-star,
-body.day.page-quran .ornament-row .ornament-star { color: #b8862a; }
+body.day.page-quran .ornament-row .ornament-star { color: #a5823d; }
 body.day:not(.kids) .wheel-rule,
 body.day:not(.kids) .home-nav-grid .cat-card .cat-label::after,
 body.day:not(.kids) .cat-grid--static-pair .cat-card .cat-label::after {
-  background: linear-gradient(90deg, transparent, #b8902f, transparent);
+  background: linear-gradient(90deg, transparent, #a9853e, transparent);
 }
 
 /* ---------- Accueil : la salutation respire au-dessus du bloc prière ---------- */
 .app-topbar--home ~ .index-header .home-greeting-wrap { margin-bottom: 11px; }
 
-/* ---------- Panneaux (Profil, listes, lecture) : ✕ et boutons voisins en "Joyau" ---------- */
+/* ---------- Boutons des panneaux : même modèle que l'en-tête ---------- */
 body:not(.kids) .surah-topbar .theme-knob-btn,
 body:not(.kids) .dua-topbar .theme-knob-btn,
 body:not(.kids) #dtStandaloneClose.theme-knob-btn {
-  --core: #fbf4e2; --filet: rgba(168,127,44,0.45);
-  width: 44px; height: 44px; box-sizing: border-box; padding: 0; flex: 0 0 44px;
+  width: 40px; height: 40px; flex: 0 0 40px; box-sizing: border-box; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 50%; border: 3.5px solid transparent;
-  background:
-    linear-gradient(var(--core), var(--core)) padding-box,
-    linear-gradient(135deg, #fbe9a6 0%, #b8862a 30%, #f4d57c 55%, #80580f 80%, #ddb650 100%) border-box;
-  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 3px 8px rgba(90,62,10,0.35);
-  color: #7A5A14;
-}
-body.night:not(.kids) .surah-topbar .theme-knob-btn,
-body.night:not(.kids) .dua-topbar .theme-knob-btn,
-body.night:not(.kids) #dtStandaloneClose.theme-knob-btn {
-  --core: #0c2f38; --filet: rgba(232,192,106,0.4);
-  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 4px 10px rgba(0,0,0,0.5);
-  color: #F4D57C;
+  border-radius: 13px; border: 1px solid var(--card-border); background: var(--bg2);
+  box-shadow: none; color: var(--gold);
 }
 body:not(.kids) .surah-topbar .theme-knob-btn .theme-knob-btn-inner,
 body:not(.kids) .dua-topbar .theme-knob-btn .theme-knob-btn-inner,
-body:not(.kids) #dtStandaloneClose .theme-knob-btn-inner {
-  width: 30px; height: 30px; background: transparent; box-shadow: none;
-}
+body:not(.kids) #dtStandaloneClose.theme-knob-btn .theme-knob-btn-inner { width: 30px; height: 30px; background: transparent; box-shadow: none; }
 body:not(.kids) .surah-topbar .theme-knob-btn .theme-knob-btn-inner > svg:not(.tt-sun):not(.tt-moon),
 body:not(.kids) .dua-topbar .theme-knob-btn .theme-knob-btn-inner > svg:not(.tt-sun):not(.tt-moon),
-body:not(.kids) #dtStandaloneClose .theme-knob-btn-inner > svg { width: 17px; height: 17px; color: inherit; }
+body:not(.kids) #dtStandaloneClose.theme-knob-btn .theme-knob-btn-inner > svg:not(.tt-sun):not(.tt-moon) { width: 17px; height: 17px; color: inherit; }
 
 /* ---------- Menu des langues (adulte) : annule les styles Kids chargés partout ---------- */
 body:not(.kids) .app-topbar .lang-menu {
   min-width: 170px; padding: 6px 0; gap: 0;
-  background: #F5F0E3; border: 1px solid rgba(168,127,44,0.55);
+  background: #F5F0E3; border: 1px solid rgba(155,122,57,0.55);
   box-shadow: 0 8px 22px rgba(60,45,10,0.18);
 }
-body.night:not(.kids) .app-topbar .lang-menu { background: #0D1F26; box-shadow: 0 8px 24px rgba(0,0,0,0.55); }
+body.night:not(.kids) .app-topbar .lang-menu { background: #141f17; box-shadow: 0 8px 24px rgba(0,0,0,0.55); }
 body:not(.kids) .app-topbar .lang-menu::before { display: none; }
 body:not(.kids) .app-topbar .lang-option {
   padding: 10px 18px; border-radius: 0; text-decoration: none;
-  font-family: 'Spectral', serif; font-weight: 500; font-size: 14px; letter-spacing: 0.02em; color: #10433F;
+  font-family: 'Inter', serif; font-weight: 500; font-size: 14px; letter-spacing: 0.02em; color: #213226;
 }
 body.night:not(.kids) .app-topbar .lang-option { color: #F2EEE2; }
-body:not(.kids) .app-topbar .lang-option:active { background: rgba(168,127,44,0.18); }
+body:not(.kids) .app-topbar .lang-option:active { background: rgba(155,122,57,0.18); }
 
 /* ---------- Jour, option A : titres et actions en vert, filets et bordures en or ---------- */
 body.day:not(.kids) .app-topbar--page ~ div .index-header .section-title,
-body.day:not(.kids) .hg-name { color: #10433F; }
-body.day:not(.kids) .dt-save-btn { background: #10433F; border: 2px solid #C9A84C; color: #F5F0E3; }
+body.day:not(.kids) .hg-name { color: #213226; }
+body.day:not(.kids) .dt-save-btn { background: #213226; border: 2px solid #c09c55; color: #F5F0E3; }
 
 
 /* ===== Recherche en ligne du Coran (loupe de l'en-tête) ===== */
@@ -203,7 +170,7 @@ body.qs-open .wheel-plate { display: none !important; }
 .qs-field:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(var(--gold-rgb),0.10); }
 .qs-input {
   flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
-  color: var(--text); font-family: 'Spectral', serif; font-size: 16px; padding: 12px 0;
+  color: var(--text); font-family: 'Inter', serif; font-size: 16px; padding: 12px 0;
 }
 .qs-input::placeholder { color: var(--text3); opacity: 0.8; }
 .qs-clear {
@@ -226,13 +193,13 @@ body.qs-open .wheel-plate { display: none !important; }
   flex-shrink: 0; min-width: 34px; height: 34px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   border: 1px solid rgba(var(--gold-rgb),0.5); color: var(--gold);
-  font-family: 'Cinzel', serif; font-size: 12px;
+  font-family: 'Inter', serif; font-size: 12px;
 }
 .qs-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.qs-name { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.04em; color: var(--text); }
-.qs-meta { font-family: 'Spectral', serif; font-style: italic; font-size: 12.5px; color: var(--text3); }
+.qs-name { font-family: 'Inter', serif; font-size: 14px; letter-spacing: 0.04em; color: var(--text); }
+.qs-meta { font-family: 'Inter', serif; font-style: italic; font-size: 12.5px; color: var(--text3); }
 .qs-ar { font-family: 'Amiri', 'Scheherazade New', serif; font-size: 22px; color: var(--gold); }
 .qs-empty { padding: 24px; text-align: center; color: var(--text3); }
-body.day .qs-field { background: linear-gradient(180deg, #fffcf3, #f7f0dc); border-color: rgba(168,127,44,0.55); color: #8B6914; }
-body.day .qs-num, body.day .qs-ar { color: #8B6914; border-color: rgba(168,127,44,0.55); }
-body.day .qs-item { border-bottom-color: rgba(168,127,44,0.25); }
+body.day .qs-field { background: linear-gradient(180deg, #fffcf3, #f7f0dc); border-color: rgba(155,122,57,0.55); color: #745c2b; }
+body.day .qs-num, body.day .qs-ar { color: #745c2b; border-color: rgba(155,122,57,0.55); }
+body.day .qs-item { border-bottom-color: rgba(155,122,57,0.25); }

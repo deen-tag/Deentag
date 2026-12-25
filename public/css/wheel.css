@@ -53,7 +53,7 @@
 .orbit-glow {
   position: absolute; left: 50%; width: 280px; height: 280px; margin: -140px 0 0 -140px;
   border-radius: 50%; pointer-events: none;
-  background: radial-gradient(rgba(255, 211, 107, 0.34), rgba(255, 211, 107, 0.09) 40%, transparent 68%);
+  background: radial-gradient(rgba(215,192,147, 0.34), rgba(215,192,147, 0.09) 40%, transparent 68%);
 }
 .orbit-ring { position: absolute; left: 0; top: 0; width: 0; height: 0; }
 .item { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
@@ -96,7 +96,7 @@ body.night .orbit-stage .item .qnav-card {
 }
 body:not(.night) .orbit-stage .item .cat-card,
 body:not(.night) .orbit-stage .item .qnav-card {
-  filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.22));
+  filter: drop-shadow(0 10px 10px rgba(73,58,27, 0.22));
 }
 /* Fond plein de l'arche (forme = /images/medal-fill.png, commune à tous les
    médaillons). Masque l'ellipse et les perles qui passaient à travers
@@ -106,7 +106,7 @@ body:not(.night) .orbit-stage .item .qnav-card {
   width: var(--medal); height: var(--medal); pointer-events: none;
   -webkit-mask: url("/images/medal-fill.png") center / contain no-repeat;
   mask: url("/images/medal-fill.png") center / contain no-repeat;
-  background: radial-gradient(ellipse at 50% 56%, #2A5557 0%, #11353B 55%, #08181E 100%);
+  background: radial-gradient(ellipse at 50% 56%, #344d3b 0%, #1e2e23 55%, #0f1711 100%);
 }
 body:not(.night) .orbit-back {
   background: radial-gradient(ellipse at 50% 56%, #FBF7EA 0%, #F1EBD7 60%, #E7DFC6 100%);
@@ -114,7 +114,7 @@ body:not(.night) .orbit-back {
 .orbit-shade {
   position: absolute; left: calc(var(--medal) / -2); top: calc(var(--medal) / -2);
   width: var(--medal); height: var(--medal);
-  pointer-events: none; background: #03141b; will-change: opacity;
+  pointer-events: none; background: #0c120e; will-change: opacity;
   opacity: calc((1 - var(--depth, 1)) * 0.6);
 }
 body:not(.night) .orbit-shade {
@@ -141,7 +141,7 @@ body:not(.night) .orbit-shade {
 .wheel-plate { text-align: center; padding: 6px 12px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .wheel-name {
   min-height: 28px;
-  font-family: 'Cinzel', serif; font-size: 21px; font-weight: 700; line-height: 1.3;
+  font-family: 'Inter', serif; font-size: 21px; font-weight: 700; line-height: 1.3;
   letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--gold);
 }
@@ -174,11 +174,11 @@ body:not(.night) .wheel-name { color: var(--gold-dark); }
 .cat-grid--static-pair .cat-icon-circle::before {
   content: ''; position: absolute; left: 50%; top: 54%; z-index: 0;
   width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(rgba(255, 211, 107, 0.30), rgba(255, 211, 107, 0.08) 42%, transparent 68%);
+  background: radial-gradient(rgba(215,192,147, 0.30), rgba(215,192,147, 0.08) 42%, transparent 68%);
 }
 .cat-grid--static-pair .cat-icon-circle .cat-icon { max-height: 172px; }
 body.night .cat-grid--static-pair .cat-icon-circle .cat-icon { filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5)); }
-body:not(.night) .cat-grid--static-pair .cat-icon-circle .cat-icon { filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.22)); }
+body:not(.night) .cat-grid--static-pair .cat-icon-circle .cat-icon { filter: drop-shadow(0 10px 10px rgba(73,58,27, 0.22)); }
 body:not(.night) .cat-grid--static-pair .cat-icon-circle::before { opacity: 0.55; }
 
 /* Le nom devient une « plaque » comme sous la roue : plus de pilule. */
@@ -238,7 +238,7 @@ body.day:not(.kids) .home-nav-grid .cat-icon-circle .cat-icon {
   background-image: url("/images/medal-back-day.png");
 }
 body.night:not(.kids) .home-nav-grid .cat-icon-circle .cat-icon { filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5)); }
-body.day:not(.kids) .home-nav-grid .cat-icon-circle .cat-icon { filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.22)); }
+body.day:not(.kids) .home-nav-grid .cat-icon-circle .cat-icon { filter: drop-shadow(0 10px 10px rgba(73,58,27, 0.22)); }
 
 /* Halo doré derrière le médaillon */
 body:not(.kids) .home-nav-grid .cat-card::before {
@@ -247,7 +247,7 @@ body:not(.kids) .home-nav-grid .cat-card::before {
   width: calc(var(--home-medal) * 1.1); height: calc(var(--home-medal) * 1.1);
   margin: calc(var(--home-medal) * -0.55) 0 0 calc(var(--home-medal) * -0.55);
   border-radius: 50%;
-  background: radial-gradient(rgba(255, 211, 107, 0.30), rgba(255, 211, 107, 0.08) 42%, transparent 68%);
+  background: radial-gradient(rgba(215,192,147, 0.30), rgba(215,192,147, 0.08) 42%, transparent 68%);
 }
 body.day:not(.kids) .home-nav-grid .cat-card::before { opacity: 0.55; }
 
@@ -273,7 +273,7 @@ body:not(.kids) .home-nav-grid .cat-card.shine-play::after { opacity: 1; animati
 
 .radial-overlay {
   position: fixed; inset: 0; z-index: 500;
-  background: rgba(20,15,5,0.64);
+  background: rgba(11,14,12,0.64);
   display: flex; align-items: center; justify-content: center;
   opacity: 0; pointer-events: none;
   transition: opacity 0.22s ease;
@@ -300,7 +300,7 @@ body:not(.kids) .home-nav-grid .cat-card.shine-play::after { opacity: 1; animati
 .radial-wave {
   position: absolute; top: 50%; left: 50%; z-index: 1;
   width: 14px; height: 14px; border-radius: 50%;
-  border: 1.5px solid rgba(197,160,40,0.9);
+  border: 1.5px solid rgba(173,137,64,0.9);
   transform: translate(-50%,-50%); opacity: 0; pointer-events: none;
   transition: width 0.2s cubic-bezier(0.16,0.84,0.44,1),
               height 0.2s cubic-bezier(0.16,0.84,0.44,1),
@@ -311,7 +311,7 @@ body:not(.kids) .home-nav-grid .cat-card.shine-play::after { opacity: 1; animati
 
 .radial-lines { position: absolute; top: 50%; left: 50%; width: 0; height: 0; overflow: visible; z-index: 0; pointer-events: none; }
 .radial-line {
-  stroke: rgba(197,160,40,0.5); stroke-width: 1;
+  stroke: rgba(173,137,64,0.5); stroke-width: 1;
   stroke-dasharray: 260; stroke-dashoffset: 260;
 }
 .radial-line.draw { transition: stroke-dashoffset 0.22s cubic-bezier(0.65,0,0.35,1); stroke-dashoffset: 0; }
@@ -324,11 +324,11 @@ body:not(.kids) .home-nav-grid .cat-card.shine-play::after { opacity: 1; animati
 .radial-bubble {
   position: absolute; top: 50%; left: 50%; z-index: 2;
   width: auto; max-width: 126px; min-height: 44px; /* cible tactile mini */
-  border-radius: 14px;
+  border-radius: 13px;
   background: linear-gradient(160deg, rgba(253,248,236,0.98) 0%, rgba(243,233,208,0.95) 100%);
   border: 1.5px solid rgba(var(--gold-rgb, 201,168,76), 0.7);
   box-shadow:
-    0 8px 20px rgba(90,65,10,0.22),
+    0 8px 20px rgba(73,58,27,0.22),
     inset 0 1px 0 rgba(255,255,255,0.75),
     inset 0 0 0 1px rgba(var(--gold-rgb, 201,168,76), 0.18);
   display: flex; align-items: center; justify-content: center;
@@ -341,7 +341,7 @@ body:not(.kids) .home-nav-grid .cat-card.shine-play::after { opacity: 1; animati
 .radial-bubble::before,
 .radial-bubble::after {
   content: ''; position: absolute; width: 7px; height: 7px;
-  background: linear-gradient(135deg, #f0dc93, #b3852a);
+  background: linear-gradient(135deg, #decba5, #a17f3c);
   transform: rotate(45deg);
   box-shadow: 0 1px 2px rgba(60,40,5,0.35);
 }
@@ -355,10 +355,10 @@ body:not(.kids) .home-nav-grid .cat-card.shine-play::after { opacity: 1; animati
 .radial-bubble.pop {
   transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.06);
 }
-.radial-bubble:active { box-shadow: 0 1px 4px rgba(150,115,30,0.22); }
+.radial-bubble:active { box-shadow: 0 1px 4px rgba(131,104,49,0.22); }
 
 .radial-bubble-title {
-  font-family: 'Spectral', serif; font-size: 12.5px; font-weight: 600;
+  font-family: 'Inter', serif; font-size: 12.5px; font-weight: 600;
   letter-spacing: 0.01em; line-height: 1.3;
   color: #2B463F; text-align: center;
   overflow-wrap: anywhere;
@@ -366,28 +366,28 @@ body:not(.kids) .home-nav-grid .cat-card.shine-play::after { opacity: 1; animati
 .radial-bubble.is-sunnah { border-color: rgba(var(--gold-rgb, 201,168,76), 0.85); }
 
 /* ----- Nuit ----- */
-body.night .radial-overlay { background: rgba(2, 10, 14, 0.78); }
+body.night .radial-overlay { background: rgba(6,10,7, 0.78); }
 body.night .radial-bubble {
-  background: linear-gradient(160deg, rgba(24, 68, 77, 0.97) 0%, rgba(7, 24, 31, 0.98) 100%);
-  border-color: rgba(232, 188, 104, 0.62);
+  background: linear-gradient(160deg, rgba(40,61,46, 0.97) 0%, rgba(15,23,17, 0.98) 100%);
+  border-color: rgba(208,181,128, 0.62);
   box-shadow:
     0 10px 24px rgba(0, 0, 0, 0.55),
     inset 0 1px 0 rgba(255, 236, 190, 0.14),
-    inset 0 0 0 1px rgba(232, 188, 104, 0.14);
+    inset 0 0 0 1px rgba(208,181,128, 0.14);
 }
 body.night .radial-bubble::before,
 body.night .radial-bubble::after { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }
 body.night .radial-bubble:active {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(232, 188, 104, 0.5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(208,181,128, 0.5);
 }
 body.night .radial-bubble-title { color: #F2EEE2; }
 /* Les sunnahs se distinguent par l'or, pas seulement par le liseré */
 body.night .radial-bubble.is-sunnah {
-  border-color: rgba(242, 206, 133, 0.9);
-  background: linear-gradient(160deg, rgba(58, 62, 52, 0.97) 0%, rgba(14, 28, 30, 0.98) 100%);
+  border-color: rgba(219,198,156, 0.9);
+  background: linear-gradient(160deg, rgba(58, 62, 52, 0.97) 0%, rgba(18,26,20, 0.98) 100%);
 }
-body.night .radial-bubble.is-sunnah .radial-bubble-title { color: #F2CE85; }
-body:not(.night) .radial-bubble.is-sunnah .radial-bubble-title { color: #7A5A12; }
+body.night .radial-bubble.is-sunnah .radial-bubble-title { color: #dbc69c; }
+body:not(.night) .radial-bubble.is-sunnah .radial-bubble-title { color: #665126; }
 
 .radial-hint {
   position: absolute; bottom: 6%; left: 0; right: 0;
@@ -399,17 +399,17 @@ body:not(.night) .radial-bubble.is-sunnah .radial-bubble-title { color: #7A5A12;
    ROUE DES SOURATES (js/surah-wheel.js) — réutilise .orbit-* et .wheel-*
    ========================================================================== */
 .sw-stage { height: 270px; cursor: grab; outline: none; }
-.sw-stage:focus-visible { box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), 0.6); border-radius: 16px; }
+.sw-stage:focus-visible { box-shadow: inset 0 0 0 1px rgba(var(--gold-rgb), 0.6); border-radius: 13px; }
 .sw-medal {
   position: absolute; cursor: pointer;
   width: var(--medal-w, 160px); height: var(--medal-h, 195px);
   left: calc(var(--medal-w, 160px) / -2); top: calc(var(--medal-h, 195px) / -2);
-  filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.22));
+  filter: drop-shadow(0 10px 10px rgba(73,58,27, 0.22));
 }
 body.night .sw-medal { filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5)); }
 .sw-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
-  --sw-fill: #1F5A45; --sw-metal: #C9A84C; --sw-leaf: #6E8B4A; }
-body.night .sw-frame { --sw-metal: #E8BC68; --sw-leaf: #55744A; }
+  --sw-fill: #1F5A45; --sw-metal: #c09c55; --sw-leaf: #6E8B4A; }
+body.night .sw-frame { --sw-metal: #d0b580; --sw-leaf: #55744A; }
 .sw-fill { fill: url(#swGreen); }
 .sw-gold { fill: none; stroke: url(#swGold); stroke-width: 6; stroke-linejoin: round; }
 .sw-progress { fill: none; stroke: #FFF1BF; stroke-width: 4; stroke-linecap: round; }
@@ -429,8 +429,8 @@ body.night .sw-frame { --sw-metal: #E8BC68; --sw-leaf: #55744A; }
 .sw-num {
   position: absolute; left: 50%; top: 67%; transform: translateX(-50%);
   min-width: 2.6em; padding: 3px 8px; border-radius: 999px; text-align: center;
-  border: 1px solid #C9A84C; background: rgba(0, 0, 0, 0.22);
-  font-family: 'Cinzel', serif; font-size: calc(var(--medal-w, 160px) * 0.075); color: #F6E3A8;
+  border: 1px solid #c09c55; background: rgba(0, 0, 0, 0.22);
+  font-family: 'Inter', serif; font-size: calc(var(--medal-w, 160px) * 0.075); color: #F6E3A8;
 }
 .sw-medal.is-memorized .sw-num::after { content: ' ✓'; }
 .sw .wheel-plate { padding-bottom: 4px; }
@@ -446,23 +446,23 @@ body.night .sw-frame { --sw-metal: #E8BC68; --sw-leaf: #55744A; }
 .sw-results { position: absolute; left: 16px; right: 16px; top: 100%; z-index: 200; }
 .sw-result {
   display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; padding: 0 16px;
-  background: var(--bg); color: var(--text); border: 1px solid rgba(var(--gold-rgb), 0.35); border-radius: 12px;
-  margin-bottom: 4px; font-family: 'Spectral', serif; font-size: 15px; cursor: pointer;
+  background: var(--bg); color: var(--text); border: 1px solid rgba(var(--gold-rgb), 0.35); border-radius: 13px;
+  margin-bottom: 4px; font-family: 'Inter', serif; font-size: 15px; cursor: pointer;
 }
 .sw-result-ar { font-family: 'Amiri', serif; font-size: 20px; color: var(--gold); }
 .sw-resume {
-  display: block; width: calc(100% - 32px); margin: 0 auto 6px; min-height: 42px; border-radius: 14px; cursor: pointer;
+  display: block; width: calc(100% - 32px); margin: 0 auto 6px; min-height: 42px; border-radius: 13px; cursor: pointer;
   border: 1px solid rgba(var(--gold-rgb), 0.35); background: rgba(var(--gold-rgb), 0.07); color: var(--text);
-  font-family: 'Spectral', serif; font-size: 14px;
+  font-family: 'Inter', serif; font-size: 14px;
 }
 .sw-chips, .sw-juz { display: flex; gap: 6px; overflow-x: auto; padding: 2px 12px; scrollbar-width: none; touch-action: pan-x; }
 .sw-chip {
   flex: none; height: 40px; padding: 0 12px; border-radius: 999px; cursor: pointer;
   border: 1px solid rgba(var(--gold-rgb), 0.35); background: transparent; color: var(--text);
-  font-family: 'Spectral', serif; font-size: 13px;
+  font-family: 'Inter', serif; font-size: 13px;
 }
 .sw-chip.is-on { background: var(--gold); color: var(--bg); }
-.sw-juzbtn { width: 40px; padding: 0; font-family: 'Cinzel', serif; }
+.sw-juzbtn { width: 40px; padding: 0; font-family: 'Inter', serif; }
 .sw .wheel-plate { padding: 0 12px; }
 .sw .wheel-sub { margin-top: 2px; }
 .sw .wheel-rule { margin-top: 4px; }
@@ -476,18 +476,18 @@ body.night .sw-frame { --sw-metal: #E8BC68; --sw-leaf: #55744A; }
 .sw-heart.is-on svg { fill: currentColor; }
 .sw-read {
   height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--gold); color: var(--bg); cursor: pointer;
-  font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: 'Inter', serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .sw-status { min-height: 18px; text-align: center; font-size: 12px; color: var(--text3); }
 .sw-juzhead { display: flex; justify-content: space-between; padding: 0 18px 2px; font-size: 12px; color: var(--text3); }
-.sw-juzlabel { font-family: 'Cinzel', serif; letter-spacing: 0.14em; text-transform: uppercase; }
+.sw-juzlabel { font-family: 'Inter', serif; letter-spacing: 0.14em; text-transform: uppercase; }
 .sw-footer { display: flex; align-items: center; gap: 12px; padding: 8px 18px 0; }
 .sw-mem { flex: 1; font-size: 13px; color: var(--text); }
 .sw-membar { height: 5px; margin-top: 5px; border-radius: 3px; background: rgba(var(--gold-rgb), 0.22); }
 .sw-membar i { display: block; height: 100%; border-radius: 3px; background: var(--gold); }
 .sw-toggle {
   min-height: 40px; margin-left: auto; border: 0; background: none; color: var(--text3); cursor: pointer;
-  font-family: 'Spectral', serif; font-style: italic; font-size: 14px; text-decoration: underline; text-underline-offset: 3px;
+  font-family: 'Inter', serif; font-style: italic; font-size: 14px; text-decoration: underline; text-underline-offset: 3px;
 }
 .sw-empty { display: none; padding: 48px 24px; text-align: center; font-style: italic; color: var(--text3); }
 .sw.is-empty .sw-empty { display: block; }
@@ -522,8 +522,8 @@ body.day .sw-resume,
 body.day .sw-chip:not(.is-on) {
   background-color: #FFFBF0;
   background-image: linear-gradient(#FFFDF6, #F8F0DC);
-  border-color: rgba(176, 134, 40, 0.5);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 6px rgba(120, 90, 20, 0.12);
+  border-color: rgba(158,125,58, 0.5);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 6px rgba(102,81,38, 0.12);
 }
 body.day .sw-search .bs-search-input {
   background-image:
@@ -534,19 +534,19 @@ body.day .sw-search .bs-search-input {
 body.night .sw-search .bs-search-input,
 body.night .sw-resume,
 body.night .sw-chip:not(.is-on) {
-  background-color: rgba(10, 42, 48, 0.75);
-  border-color: rgba(232, 188, 104, 0.45);
+  background-color: rgba(23,35,26, 0.75);
+  border-color: rgba(208,181,128, 0.45);
   box-shadow: 0 1px 0 rgba(255, 235, 170, 0.08) inset;
 }
 .sw-resume { border-width: 1px; font-style: italic; }
-.sw-chip.is-on { background: #0F4A44; color: #F6E3A8; border-color: #C9A84C; }
+.sw-chip.is-on { background: #243529; color: #F6E3A8; border-color: #c09c55; }
 
 /* ===== maj12 : équilibre de l'écran, boutons crème et doré, médaillons plus lisibles ===== */
 body:not(.kids) .sw-search .bs-search-input,
 body:not(.kids).page-quran .bs-search-input { padding-left: 46px !important; }
 
 /* « Reprendre » plus discret, filtres plus fins : la roue remonte */
-.sw-resume { min-height: 34px; margin-bottom: 4px; font-size: 13.5px; border-radius: 12px; }
+.sw-resume { min-height: 34px; margin-bottom: 4px; font-size: 13.5px; border-radius: 13px; }
 .sw-chip { height: 34px; font-size: 13px; }
 .sw-chips { padding-bottom: 0; }
 .sw-stage { margin-top: 0; }
@@ -560,11 +560,11 @@ body:not(.kids).page-quran .bs-search-input { padding-left: 46px !important; }
 /* Boutons ronds : crème et doré */
 body.day .sw-round {
   background-color: #FFFBF0; background-image: linear-gradient(#FFFDF6, #F8F0DC);
-  border-color: rgba(176, 134, 40, 0.6); color: #0F4A44;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 6px rgba(120, 90, 20, 0.14);
+  border-color: rgba(158,125,58, 0.6); color: #243529;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 6px rgba(102,81,38, 0.14);
 }
-body.night .sw-round { background: rgba(10, 42, 48, 0.75); border-color: rgba(232, 188, 104, 0.55); color: #F6E3A8; }
-body .sw-round.is-on { background: #0F4A44; color: #F6E3A8; border-color: #C9A84C; }
+body.night .sw-round { background: rgba(23,35,26, 0.75); border-color: rgba(208,181,128, 0.55); color: #F6E3A8; }
+body .sw-round.is-on { background: #243529; color: #F6E3A8; border-color: #c09c55; }
 
 /* Pied : respire et se colle vers le bas */
 .sw-footer { margin-top: 22px; padding-top: 6px; }
@@ -575,8 +575,8 @@ body .sw-round.is-on { background: #0F4A44; color: #F6E3A8; border-color: #C9A84
 .sw-ring { display: none; }
 /* Ombre : seulement sur le médaillon de devant (plus fluide pendant la rotation) */
 .sw-medal, body.night .sw-medal { filter: none; }
-.item.is-front .sw-medal { filter: drop-shadow(0 10px 10px rgba(90, 65, 10, 0.28)); }
-body.night .item.is-front .sw-medal { filter: drop-shadow(0 0 14px rgba(232, 188, 104, 0.28)) drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5)); }
+.item.is-front .sw-medal { filter: drop-shadow(0 10px 10px rgba(73,58,27, 0.28)); }
+body.night .item.is-front .sw-medal { filter: drop-shadow(0 0 14px rgba(208,181,128, 0.28)) drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5)); }
 /* Nom arabe et numéro, posés sur le vert de l'image */
 .sw-ar { left: 17%; right: 17%; top: 22%; height: 40%; font-size: calc(var(--medal-w, 160px) * 0.2); }
 .sw-ar.is-long { font-size: calc(var(--medal-w, 160px) * 0.15); }
@@ -593,13 +593,13 @@ body.night .item.is-front .sw-medal { filter: drop-shadow(0 0 14px rgba(232, 188
 .vw-seg { display: none; }
 #surahView.vw-ready .vw-seg, .vw-seg { display: flex; }
 .vw-seg { gap: 4px; margin: 6px 16px 4px; padding: 3px; border-radius: 99px; border: 1.5px solid rgba(var(--gold-rgb), .6); background: linear-gradient(#FFFDF6, #F8F0DC); flex: none; }
-body.night .vw-seg { background: rgba(10, 42, 48, .75); border-color: rgba(232, 188, 104, .5); }
-.vw-seg button { flex: 1; height: 32px; border: 0; border-radius: 99px; background: transparent; color: #0F4A44; font: 500 12px 'Cinzel', serif; letter-spacing: .05em; cursor: pointer; padding: 0 6px; }
+body.night .vw-seg { background: rgba(23,35,26, .75); border-color: rgba(208,181,128, .5); }
+.vw-seg button { flex: 1; height: 32px; border: 0; border-radius: 99px; background: transparent; color: #243529; font: 500 12px 'Inter', serif; letter-spacing: .05em; cursor: pointer; padding: 0 6px; }
 body.night .vw-seg button { color: #F6E3A8; }
 .vw-seg button.vw-ar { font: 700 17px 'Amiri', serif; letter-spacing: 0; }
 .vw-seg button.vw-list { flex: 0 0 38px; display: grid; place-items: center; padding: 0; }
-.vw-seg button.on { background: #0F4A44; color: #F6E3A8; }
-body.night .vw-seg button.on { background: #E8BC68; color: #0B2A2E; }
+.vw-seg button.on { background: #243529; color: #F6E3A8; }
+body.night .vw-seg button.on { background: #d0b580; color: #17221a; }
 
 /* Mode actif : un seul texte à la fois */
 #surahView.vw-on.vw-ar .verse-phonetic, #surahView.vw-on.vw-ar .verse-translation { display: none !important; }
@@ -615,7 +615,7 @@ body:not(.kids) #surahView.vw-on .verse-block::before, body:not(.kids) #surahVie
 #surahView.vw-on .surah-view-divider, #surahView.vw-on .basmala-block { display: none; }
 #surahView.vw-on .verse-block {
   scroll-snap-align: center; scroll-margin: 0;
-  margin: 8px 6px; padding: 12px 12px 10px; border: 1.5px solid transparent; border-radius: 22px;
+  margin: 8px 6px; padding: 12px 12px 10px; border: 1.5px solid transparent; border-radius: 20px;
   align-items: center; text-align: center;
   opacity: calc(1 - var(--vw, 1) * .72); transform: scale(calc(1 - var(--vw, 1) * .2));
   transition: opacity .2s, transform .2s, background .25s, border-color .25s, box-shadow .25s;
@@ -625,38 +625,38 @@ body:not(.kids) #surahView.vw-on .verse-block::before, body:not(.kids) #surahVie
 #surahView.vw-on .verse-block:not(.vw-c) .verse-memorize-btn { visibility: hidden; }
 #surahView.vw-on .verse-block .verse-memorize-btn { align-self: center; }
 #surahView.vw-on .verse-block.vw-c {
-  background: linear-gradient(#0E4B3E, #0A3A31); border-color: #E8BC68;
-  box-shadow: 0 0 0 4px rgba(201, 168, 76, .2), 0 12px 26px rgba(0, 0, 0, .25);
+  background: linear-gradient(#243529, #1b291f); border-color: #d0b580;
+  box-shadow: 0 0 0 4px rgba(192,156,85, .2), 0 12px 26px rgba(0, 0, 0, .25);
   opacity: 1; transform: scale(1);
 }
 #surahView.vw-on .verse-block.vw-c .verse-arabic { color: #F6E3A8; }
-#surahView.vw-on .verse-block.vw-c .verse-phonetic { color: #E8BC68; }
+#surahView.vw-on .verse-block.vw-c .verse-phonetic { color: #d0b580; }
 #surahView.vw-on .verse-block.vw-c .verse-translation { color: #EDE5CF; }
-#surahView.vw-on .verse-block.vw-c .verse-num-badge { border-color: #E8BC68; color: #F6E3A8; background: rgba(0, 0, 0, .25); }
-#surahView.vw-on .verse-block.vw-c .verse-copy-btn { color: #E8BC68; border-color: rgba(232, 188, 104, .5); }
-#surahView.vw-on .verse-block.vw-c .verse-memorize-btn { color: #F6E3A8; border-color: rgba(232, 188, 104, .6); }
-#surahView.vw-on .verse-block.playing { background: linear-gradient(#0E4B3E, #0A3A31); }
+#surahView.vw-on .verse-block.vw-c .verse-num-badge { border-color: #d0b580; color: #F6E3A8; background: rgba(0, 0, 0, .25); }
+#surahView.vw-on .verse-block.vw-c .verse-copy-btn { color: #d0b580; border-color: rgba(208,181,128, .5); }
+#surahView.vw-on .verse-block.vw-c .verse-memorize-btn { color: #F6E3A8; border-color: rgba(208,181,128, .6); }
+#surahView.vw-on .verse-block.playing { background: linear-gradient(#243529, #1b291f); }
 
 /* Choix du mode (première ouverture) */
 .vw-choose { position: absolute; left: 0; right: 0; bottom: 0; top: 140px; z-index: 6; padding: 14px 18px 24px; overflow: auto; background: linear-gradient(#F6EFD9, #EDE3C6); }
-body.night .vw-choose { background: linear-gradient(#0A1B1E, #07262B); }
+body.night .vw-choose { background: linear-gradient(#101812, #141e17); }
 .vw-choose[hidden] { display: none; }
-.vw-choose h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .08em; text-align: center; margin: 0; color: #0F4A44; }
+.vw-choose h2 { font: 600 17px 'Inter', serif; letter-spacing: .08em; text-align: center; margin: 0; color: #243529; }
 body.night .vw-choose h2 { color: #F6E3A8; }
-.vw-choose p { text-align: center; font: italic 13.5px 'Spectral', serif; margin: 2px 0 14px; color: var(--text3); }
+.vw-choose p { text-align: center; font: italic 13.5px 'Inter', serif; margin: 2px 0 14px; color: var(--text3); }
 .vw-card { border: 1.5px solid rgba(var(--gold-rgb), .7); border-radius: 20px; padding: 12px 14px; margin-bottom: 10px; text-align: center; cursor: pointer; background: linear-gradient(#FFFDF6, #F8F0DC); box-shadow: 0 3px 10px rgba(0, 0, 0, .12); }
-body.night .vw-card { background: linear-gradient(#12292D, #0D2125); }
+body.night .vw-card { background: linear-gradient(#19261d, #141e17); }
 .vw-card:active { transform: scale(.985); }
-.vw-card b { display: block; font: 600 13px 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: #0F4A44; margin-top: 2px; }
+.vw-card b { display: block; font: 600 13px 'Inter', serif; letter-spacing: .16em; text-transform: uppercase; color: #243529; margin-top: 2px; }
 body.night .vw-card b { color: #F6E3A8; }
-.vw-card small { font: italic 12.5px 'Spectral', serif; color: var(--text3); }
-.vw-s.ar { font: 400 27px/1.9 'Amiri', serif; direction: rtl; color: var(--arabic-color, #0E4B3C); }
-.vw-s.ph { font: italic 17px 'Spectral', serif; color: #8A6A22; padding: 12px 0; }
-body.night .vw-s.ph { color: #D8B56A; }
-.vw-s.tr { padding: 12px 0; font: 17px 'Spectral', serif; }
+.vw-card small { font: italic 12.5px 'Inter', serif; color: var(--text3); }
+.vw-s.ar { font: 400 27px/1.9 'Amiri', serif; direction: rtl; color: var(--arabic-color, #243529); }
+.vw-s.ph { font: italic 17px 'Inter', serif; color: #7e632e; padding: 12px 0; }
+body.night .vw-s.ph { color: #ccaf76; }
+.vw-s.tr { padding: 12px 0; font: 17px 'Inter', serif; }
 .vw-dots { letter-spacing: .3em; opacity: .5; }
-.vw-rem { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font: 500 10.5px 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); cursor: pointer; }
-.vw-rem input { accent-color: #0F4A44; }
+.vw-rem { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font: 500 10.5px 'Inter', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); cursor: pointer; }
+.vw-rem input { accent-color: #243529; }
 .vw-rem span { display: none; }
 
 /* ===== maj16 : finitions de la roulette de versets ===== */
@@ -667,7 +667,7 @@ body.night .vw-s.ph { color: #D8B56A; }
 #surahView.vw-on .verse-block .verse-memorize-btn { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); margin: 0; }
 /* Boutons du lecteur : même anneau doré que la croix, jour et nuit */
 body .surah-audio-bar .audio-prev-btn, body .surah-audio-bar .audio-next-btn, body .surah-audio-bar .audio-speed-btn {
-  border: 2px solid transparent; color: #0F4A44;
+  border: 2px solid transparent; color: #243529;
   background: var(--knob-face) padding-box, var(--gold-metal) border-box;
 }
 body.night .surah-audio-bar .audio-prev-btn, body.night .surah-audio-bar .audio-next-btn, body.night .surah-audio-bar .audio-speed-btn {
@@ -675,12 +675,12 @@ body.night .surah-audio-bar .audio-prev-btn, body.night .surah-audio-bar .audio-
 }
 /* Saut à un numéro de verset */
 .vw-jump { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 8; display: flex; gap: 8px; padding: 8px; border-radius: 99px; border: 1.5px solid rgba(var(--gold-rgb), .7); background: linear-gradient(#FFFDF6, #F8F0DC); box-shadow: 0 8px 22px rgba(0, 0, 0, .25); }
-body.night .vw-jump { background: #0D2125; border-color: rgba(232, 188, 104, .6); }
+body.night .vw-jump { background: #141e17; border-color: rgba(208,181,128, .6); }
 .vw-jump[hidden] { display: none; }
-.vw-jump input { width: 86px; height: 36px; border: 1px solid rgba(var(--gold-rgb), .5); border-radius: 99px; text-align: center; font: 600 16px 'Cinzel', serif; background: transparent; color: #0F4A44; outline: none; }
+.vw-jump input { width: 86px; height: 36px; border: 1px solid rgba(var(--gold-rgb), .5); border-radius: 99px; text-align: center; font: 600 16px 'Inter', serif; background: transparent; color: #243529; outline: none; }
 body.night .vw-jump input { color: #F6E3A8; }
-.vw-jump button { height: 36px; padding: 0 16px; border: 0; border-radius: 99px; background: #0F4A44; color: #F6E3A8; font: 600 12px 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; }
-body.night .vw-jump button { background: #E8BC68; color: #0B2A2E; }
+.vw-jump button { height: 36px; padding: 0 16px; border: 0; border-radius: 99px; background: #243529; color: #F6E3A8; font: 600 12px 'Inter', serif; letter-spacing: .08em; text-transform: uppercase; }
+body.night .vw-jump button { background: #d0b580; color: #17221a; }
 
 
 /* Loupe ronde de la recherche de sourate (même style que les boutons ronds du site) */

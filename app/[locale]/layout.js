@@ -33,7 +33,7 @@ export async function generateMetadata({ params }) {
       images: [`${SITE_URL}/images/logo.webp`],
       type: 'website',
     },
-    themeColor: '#0F0D08',
+    themeColor: '#151d18',
     icons: { icon: '/favicon.png' },
   };
 }

@@ -42,7 +42,7 @@
 
   /* Horaires de prière : pleine largeur de la page, plus grands */
   html:not(.is-app) body:has(#homeNavGrid) .prayer-gauge {
-    margin: 8px 40px 28px; padding: 14px 24px 16px; border-radius: 28px;
+    margin: 8px 40px 28px; padding: 14px 24px 16px; border-radius: 20px;
   }
   html:not(.is-app) body:has(#homeNavGrid) .prayer-gauge .pg-col { height: 104px; padding-top: 10px; }
   html:not(.is-app) body:has(#homeNavGrid) .prayer-gauge .pg-icon { width: 46px; height: 37px; }
@@ -68,7 +68,7 @@
 /* Icônes des 4 cartes : médaillons dorés du site au lieu des emojis */
 .shop-page .dt-content-icon--medal {
   display: block; width: 58px; height: 58px; font-size: 0; margin: 0 0 10px; opacity: 1;
-  object-fit: contain; filter: drop-shadow(0 2px 4px rgba(90,65,10,0.18));
+  object-fit: contain; filter: drop-shadow(0 2px 4px rgba(73,58,27,0.18));
 }
 
 /* La barre « Réserver » ne cache plus la navigation du bas :
@@ -205,8 +205,8 @@ body.shop-page .dt-price-old {
 body.shop-page .dt-buy-price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 6px; }
 body.shop-page .dt-buy-price .dt-price-old { font-size: 16px; }
 body.shop-page .dt-promo-badge {
-  align-self: center; font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-  color: #fff; background: linear-gradient(135deg, #1f5a50, #b8923a); padding: 4px 9px; border-radius: 999px;
+  align-self: center; font-family: 'Inter', serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  color: #fff; background: linear-gradient(135deg, #304937, #b18c41); padding: 4px 9px; border-radius: 999px;
   margin-left: 6px; line-height: 1;
 }
 body.shop-page .dt-sticky-price .dt-price-old { font-size: 11px; display: block; margin: 0 0 2px; }
@@ -217,7 +217,7 @@ body.shop-page .dt-hero {
   min-height: 0; display: block; overflow: visible; background: transparent; padding: 64px 16px 6px;
 }
 body.shop-page .dt-hero-img {
-  position: relative; inset: auto; height: 212px; border-radius: 26px; overflow: hidden;
+  position: relative; inset: auto; height: 212px; border-radius: 20px; overflow: hidden;
   border: 1.5px solid rgba(var(--gold-rgb), 0.6);
   box-shadow: 0 14px 38px rgba(70, 48, 8, 0.20), 0 0 0 5px rgba(var(--gold-rgb), 0.10);
 }
@@ -257,16 +257,16 @@ body.shop-page .dt-chip { color: var(--text2); border-color: var(--card-border);
   width: 44px; height: 44px; box-sizing: border-box; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 50%; font-size: 12px; letter-spacing: 0.06em; text-indent: 0.06em;
-  white-space: nowrap; overflow: hidden; color: #7A5A14;
-  --core: #fbf4e2; --filet: rgba(168,127,44,0.45);
+  white-space: nowrap; overflow: hidden; color: #685226;
+  --core: #fbf4e2; --filet: rgba(155,122,57,0.45);
   border: 3.5px solid transparent;
   background:
     linear-gradient(var(--core), var(--core)) padding-box,
-    linear-gradient(135deg, #fbe9a6 0%, #b8862a 30%, #f4d57c 55%, #80580f 80%, #ddb650 100%) border-box;
-  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 3px 8px rgba(90,62,10,0.35);
+    linear-gradient(135deg, #fbe9a6 0%, #a5823d 30%, #d9c397 55%, #685227 80%, #c7a766 100%) border-box;
+  box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 3px 8px rgba(73,58,27,0.35);
 }
 body.night .app-topbar--page .lang-btn {
-  --core: #0c2f38; --filet: rgba(232,192,106,0.4); color: #F4D57C;
+  --core: #1b291f; --filet: rgba(209,182,129,0.4); color: #d9c397;
   box-shadow: inset 0 0 0 2px var(--core), inset 0 0 0 3px var(--filet), 0 4px 10px rgba(0,0,0,0.5);
 }
 .app-topbar--page .lang-btn .lang-caret { display: none; }
@@ -309,12 +309,12 @@ body:has(#homeNavGrid) .site-footer { padding-top: 10px; padding-bottom: calc(36
 .site-footer-brand { display: inline-block; line-height: 0; }
 .site-footer-logo { width: 46px; height: auto; }
 .site-footer-tagline {
-  margin: 0; max-width: 420px; font-family: 'Spectral', serif; font-style: italic;
+  margin: 0; max-width: 420px; font-family: 'Inter', serif; font-style: italic;
   font-size: 14px; line-height: 1.6; color: var(--text2);
 }
 .site-footer-links {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px;
-  font-family: 'Cinzel', serif; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  font-family: 'Inter', serif; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
 }
 .site-footer-links a { color: var(--text2); text-decoration: none; padding: 6px 2px; }
 .site-footer-links a:hover { color: var(--gold); }

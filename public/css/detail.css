@@ -4,12 +4,12 @@
    n'est jamais touché.
    ============================================================ */
 body.day:not(.kids) {
-  --dt-or:#a98228; --dt-filet:rgba(169,130,40,.30); --dt-carte:linear-gradient(170deg,#FFFDF8 0%,#F8F2E3 100%);
-  --dt-ombre:0 1px 2px rgba(80,60,20,.06), 0 8px 22px -10px rgba(110,80,20,.28);
+  --dt-or:#997938; --dt-filet:rgba(153,121,56,.30); --dt-carte:linear-gradient(170deg,#FFFDF8 0%,#F8F2E3 100%);
+  --dt-ombre:0 1px 2px rgba(73,58,27,.06), 0 8px 22px -10px rgba(95,75,35,.28);
   --dt-arche:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%2040%27%20fill%3D%27none%27%20stroke%3D%27%23a98228%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20stroke-width%3D%271.4%27%20d%3D%27M4%2037H62C80%2037%2078%2019%2097%2017C110%2015%20117%2010%20120%203C123%2010%20130%2015%20143%2017C162%2019%20160%2037%20178%2037H236%27/%3E%3Cpath%20stroke-width%3D%27.7%27%20opacity%3D%27.6%27%20d%3D%27M70%2037C86%2036%2084%2024%20100%2022C111%2021%20117%2017%20120%2012C123%2017%20129%2021%20140%2022C156%2024%20154%2036%20170%2037%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2728%27%20r%3D%272.4%27%20fill%3D%27%23a98228%27%20stroke%3D%27none%27/%3E%3C/svg%3E");
 }
 body.night:not(.kids) {
-  --dt-or:#DDB05C; --dt-filet:rgba(221,176,92,.24); --dt-carte:linear-gradient(170deg,#143A43 0%,#0C262E 100%);
+  --dt-or:#caac6f; --dt-filet:rgba(202,172,111,.24); --dt-carte:linear-gradient(170deg,#233428 0%,#17231a 100%);
   --dt-ombre:0 1px 2px rgba(0,0,0,.30), 0 10px 24px -10px rgba(0,0,0,.65);
   --dt-arche:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%2040%27%20fill%3D%27none%27%20stroke%3D%27%23DDB05C%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20stroke-width%3D%271.4%27%20d%3D%27M4%2037H62C80%2037%2078%2019%2097%2017C110%2015%20117%2010%20120%203C123%2010%20130%2015%20143%2017C162%2019%20160%2037%20178%2037H236%27/%3E%3Cpath%20stroke-width%3D%27.7%27%20opacity%3D%27.6%27%20d%3D%27M70%2037C86%2036%2084%2024%20100%2022C111%2021%20117%2017%20120%2012C123%2017%20129%2021%20140%2022C156%2024%20154%2036%20170%2037%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2728%27%20r%3D%272.4%27%20fill%3D%27%23DDB05C%27%20stroke%3D%27none%27/%3E%3C/svg%3E");
 }
@@ -18,7 +18,7 @@ body.night:not(.kids) {
 body:not(.kids) .surah-item {
   display:grid; grid-template-columns:46px minmax(0,1fr) auto; column-gap:14px; align-items:center;
   margin:0 4px 8px; padding:9px 18px 9px 12px; min-height:74px;
-  background:var(--dt-carte); border:1px solid var(--dt-filet); border-radius:16px; box-shadow:var(--dt-ombre);
+  background:var(--dt-carte); border:1px solid var(--dt-filet); border-radius:13px; box-shadow:var(--dt-ombre);
 }
 body:not(.kids) .surah-info { min-width:0; }
 body:not(.kids) .surah-num {
@@ -34,8 +34,8 @@ body:not(.kids) .surah-separator { display:none; }
 body:not(.kids).page-quran .bs-search-input { border:1px solid var(--dt-filet); border-radius:999px; padding:12px 20px; }
 
 /* ---------- Commun : mêmes codes que l'accueil (bloc prière, boutons Joyau, filets ✦) ---------- */
-body.day:not(.kids)   { --j-coeur:#fbf4e2; --j-cadre:rgba(168,127,44,.65); --j-fil:#b8902f; --j-bloc:linear-gradient(170deg,#FFFCF3 0%,#F4ECD6 100%); --j-ombre:0 8px 20px rgba(120,90,20,.18); --j-titre:#10433F; --j-fond:radial-gradient(120% 55% at 50% 0%,#FFFDF4 0%,#F5F0E1 55%,#EDE8D5 100%); }
-body.night:not(.kids) { --j-coeur:#0c2f38; --j-cadre:rgba(232,192,106,.60); --j-fil:#DDB05C; --j-bloc:linear-gradient(170deg,#10343D 0%,#081F27 100%); --j-ombre:0 10px 24px rgba(0,4,6,.55); --j-titre:#E8BC68; --j-fond:radial-gradient(120% 55% at 50% 0%,#12454F 0%,#0A252E 50%,#06141A 100%); }
+body.day:not(.kids)   { --j-coeur:#fbf4e2; --j-cadre:rgba(155,122,57,.65); --j-fil:#a9853e; --j-bloc:linear-gradient(170deg,#FFFCF3 0%,#F4ECD6 100%); --j-ombre:0 8px 20px rgba(102,81,38,.18); --j-titre:#213226; --j-fond:radial-gradient(120% 55% at 50% 0%,#FFFDF4 0%,#F5F0E1 55%,#EDE8D5 100%); }
+body.night:not(.kids) { --j-coeur:#1b291f; --j-cadre:rgba(209,182,129,.60); --j-fil:#caac6f; --j-bloc:linear-gradient(170deg,#1f2e23 0%,#131c15 100%); --j-ombre:0 10px 24px rgba(2,4,3,.55); --j-titre:#d0b580; --j-fond:radial-gradient(120% 55% at 50% 0%,#273a2c 0%,#16221a 50%,#0d130f 100%); }
 body:not(.kids).page-quran .bottom-sheet.sheet--full,
 body:not(.kids) .bottom-sheet:has(#duaScroll .accordion) { background:var(--j-fond); }
 
@@ -58,10 +58,10 @@ body:not(.kids) #surahScroll .ornament-star { color:var(--j-fil); }
 body:not(.kids) .basmala-block { padding:14px 8px 18px; margin:0; font-size:30px; border:0; }
 body:not(.kids) .verse-block {
   position:relative; margin:0; padding:20px 8px 34px;
-  border:1.5px solid transparent; border-radius:26px;
+  border:1.5px solid transparent; border-radius:20px;
 }
 body:not(.kids) .verse-block::after { content:''; position:absolute; left:12%; right:12%; bottom:8px; height:1px; }
-body:not(.kids) .verse-block::before { content:'✦'; position:absolute; left:50%; bottom:0; transform:translateX(-50%); z-index:1; padding:0 10px; font-size:12px; line-height:17px; color:var(--j-fil); background:var(--j-coeur); border-radius:9px; }
+body:not(.kids) .verse-block::before { content:'✦'; position:absolute; left:50%; bottom:0; transform:translateX(-50%); z-index:1; padding:0 10px; font-size:12px; line-height:17px; color:var(--j-fil); background:var(--j-coeur); border-radius:10px; }
 body:not(.kids) .verse-block.playing { background:var(--j-bloc); border-color:var(--j-cadre); box-shadow:var(--j-ombre); margin-bottom:8px; }
 body:not(.kids) .verse-block.playing::after, body:not(.kids) .verse-block.playing::before { display:none; }
 body:not(.kids) .verse-number { margin-bottom:12px; }
@@ -69,8 +69,8 @@ body:not(.kids) .verse-num-badge,
 body:not(.kids) .verse-copy-btn {
   width:38px; height:38px; box-sizing:border-box; border-radius:50%; border:2.5px solid transparent;
   background:linear-gradient(var(--j-coeur),var(--j-coeur)) padding-box,
-             linear-gradient(135deg,#fbe9a6 0%,#b8862a 30%,#f4d57c 55%,#80580f 80%,#ddb650 100%) border-box;
-  box-shadow:0 3px 8px rgba(40,25,0,.28);
+             linear-gradient(135deg,#fbe9a6 0%,#a5823d 30%,#d9c397 55%,#685227 80%,#c7a766 100%) border-box;
+  box-shadow:0 3px 8px rgba(17,23,19,.28);
 }
 body:not(.kids) .verse-num-badge { font-size:12px; font-weight:600; }
 body:not(.kids) .verse-arabic { font-size:29px; line-height:2.1; margin-bottom:10px; }
@@ -79,7 +79,7 @@ body:not(.kids) .verse-memorize-btn { margin-top:12px; border-color:var(--j-cadr
 body:not(.kids) .surah-audio-bar,
 body.night:not(.kids) .surah-audio-bar {
   margin:0 10px calc(10px + env(safe-area-inset-bottom,0px)); padding:10px 14px;
-  background:var(--j-bloc); border:1.5px solid var(--j-cadre); border-radius:28px; box-shadow:var(--j-ombre);
+  background:var(--j-bloc); border:1.5px solid var(--j-cadre); border-radius:20px; box-shadow:var(--j-ombre);
 }
 body:not(.kids) .audio-verse-label, body:not(.kids) .audio-verse-num { color:var(--j-titre); }
 
@@ -104,9 +104,9 @@ body:not(.kids) #duaScroll .arabic-block      { order:1; margin:14px 0 10px; fon
 body:not(.kids) #duaScroll .phonetic-block    { order:2; margin:0 0 8px; background:none; }
 body:not(.kids) #duaScroll .translation-block { order:3; margin:0; }
 body:not(.kids) #duaScroll .audio-solo-bar    { order:4; }
-body:not(.kids) #duaScroll .hadith-block      { order:5; margin-top:8px; padding:18px; line-height:1.75; background:var(--j-bloc); border:1.5px solid var(--j-cadre); border-radius:28px; box-shadow:var(--j-ombre); }
+body:not(.kids) #duaScroll .hadith-block      { order:5; margin-top:8px; padding:18px; line-height:1.75; background:var(--j-bloc); border:1.5px solid var(--j-cadre); border-radius:20px; box-shadow:var(--j-ombre); }
 body:not(.kids) #duaScroll .hadith-block::before { display:none; }
 body:not(.kids) #duaScroll .authentic-badge   { opacity:1; border-color:var(--j-cadre); color:var(--j-fil); }
-body:not(.kids) #duaScroll .dua-action-bar    { order:6; justify-content:space-between; gap:0; margin-top:14px; padding:8px 0; background:var(--j-bloc); border:1.5px solid var(--j-cadre); border-radius:28px; box-shadow:var(--j-ombre); }
+body:not(.kids) #duaScroll .dua-action-bar    { order:6; justify-content:space-between; gap:0; margin-top:14px; padding:8px 0; background:var(--j-bloc); border:1.5px solid var(--j-cadre); border-radius:20px; box-shadow:var(--j-ombre); }
 body:not(.kids) #duaScroll .dua-action-icon   { flex:1; height:44px; border-radius:0; border:0; opacity:1; color:var(--j-fil); }
 body:not(.kids) #duaScroll .dua-action-icon + .dua-action-icon { border-left:1px solid var(--j-cadre); }

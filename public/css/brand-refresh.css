@@ -9,7 +9,7 @@
   --dt-sage-soft: #a9bd9b;
   --dt-cream: #f7f5ed;
   --dt-paper: #fffdf7;
-  --dt-gold: #c5a66a;
+  --dt-gold: #c5a76a;
   --dt-ink: #26352a;
   --dt-radius: 22px;
   --dt-shadow: 0 12px 34px rgba(48, 71, 48, .09);
@@ -34,7 +34,7 @@ body.day:not(.kids) {
 }
 body.night:not(.kids) {
   --gold: #a9bd8f;
-  --gold-dark: #d3bd88;
+  --gold-dark: #d3ba88;
   --gold-light: #91aa7f;
   --gold-rgb: 169,189,143;
   --bg: #151d18;
@@ -113,14 +113,14 @@ body:not(.kids) .site-footer-copy { color: var(--text2); }
 body:not(.kids) button,
 body:not(.kids) a { -webkit-tap-highlight-color: transparent; }
 body:not(.kids) :focus-visible {
-  outline: 3px solid rgba(197,166,106,.7);
+  outline: 3px solid rgba(197,167,106,.7);
   outline-offset: 3px;
 }
 body:not(.kids) .bottom-sheet,
 body:not(.kids) .modal,
 body:not(.kids) .dt-modal {
   border-color: var(--card-border);
-  border-radius: 24px 24px 0 0;
+  border-radius: 20px 20px 0 0;
 }
 @media (min-width: 900px) {
   html:not(.is-app) body:not(.kids) { max-width: 1120px; }
@@ -180,13 +180,13 @@ body.day:not(.kids), body.night:not(.kids) { --bg-gradient: none; }
 
 /* Panneau des langues */
 body:not(.kids) .lang-menu.lang-menu {
-  min-width: 178px; padding: 6px; border-radius: 18px;
+  min-width: 178px; padding: 6px; border-radius: 20px;
   background: var(--bg2); border: 1px solid var(--card-border);
   box-shadow: 0 14px 34px rgba(20,35,22,.22);
 }
 body:not(.kids) .lang-menu.lang-menu::before { display: none; }
 body:not(.kids) .lang-menu .lang-option {
-  min-height: 42px; padding: 0 12px; border-radius: 12px;
+  min-height: 42px; padding: 0 12px; border-radius: 13px;
   font: 550 14px Inter, "Segoe UI", sans-serif; letter-spacing: 0; color: var(--text);
 }
 body:not(.kids) .lang-menu .lang-option:hover,
@@ -196,7 +196,7 @@ body:not(.kids) .lang-menu .lang-option:active { background: rgba(var(--gold-rgb
 body.day:not(.kids) .app-tabbar.app-tabbar,
 body.night:not(.kids) .app-tabbar.app-tabbar {
   background: var(--bg2); border-top: 1px solid var(--card-border);
-  border-radius: 22px 22px 0 0; box-shadow: 0 -8px 26px var(--shadow);
+  border-radius: 20px 20px 0 0; box-shadow: 0 -8px 26px var(--shadow);
 }
 body:not(.kids) .app-tabbar.app-tabbar .tab span { font-family: Inter, "Segoe UI", sans-serif; text-transform: none; font-size: 11px; letter-spacing: 0; color: var(--text2); }
 body:not(.kids) .app-tabbar.app-tabbar .tab.active span { color: var(--gold); }
@@ -224,7 +224,7 @@ html[data-theme="night"] .app-splash-brand { color: #c3d4b5; }
 body.day:not(.kids) .prayer-gauge.prayer-gauge { background: #fffdf7; border: 1px solid var(--card-border); box-shadow: var(--dt-shadow); --pg-glow: rgba(91,123,82,.6); }
 body.night:not(.kids) .prayer-gauge.prayer-gauge { background: #202b22; border: 1px solid var(--card-border); box-shadow: none; --pg-glow: rgba(169,189,143,.6); }
 body:not(.kids) .prayer-gauge.prayer-gauge[data-pg-state="close"] { --pg-glow: var(--dt-gold); }
-body:not(.kids) .prayer-gauge.prayer-gauge .pg-col.now { background: rgba(var(--gold-rgb),.13); border: 1px solid rgba(var(--gold-rgb),.35); border-radius: 16px; box-shadow: none; }
+body:not(.kids) .prayer-gauge.prayer-gauge .pg-col.now { background: rgba(var(--gold-rgb),.13); border: 1px solid rgba(var(--gold-rgb),.35); border-radius: 13px; box-shadow: none; }
 body:not(.kids) .prayer-gauge .pg-label-time { font-family: Inter, "Segoe UI", sans-serif; font-weight: 600; }
 body:not(.kids) .prayer-gauge :is(.pg-countdown, .pg-city) { font-family: Inter, "Segoe UI", sans-serif; font-style: normal; }
 
@@ -244,7 +244,7 @@ body.day:not(.kids) .section-chip.section-chip:not(.active) { border-color: rgba
 body.shop-page, body.shop-page :is([class*="dt-"], [class*="dt-"] *, input, button, summary) { font-family: Inter, "Avenir Next", "Segoe UI", sans-serif; }
 body.shop-page :is([class*="quote"], [class*="sub"], em, i) { font-style: normal; }
 body.shop-page :is(.dt-h2, .dt-hero-title) { letter-spacing: -.02em; font-weight: 700; }
-body.shop-page :is(.dt-cta, .dt-sticky-btn) { background: #355b3d; color: #fffdf7; border-radius: 14px; box-shadow: 0 8px 20px rgba(48,71,48,.18); }
+body.shop-page :is(.dt-cta, .dt-sticky-btn) { background: #355b3d; color: #fffdf7; border-radius: 13px; box-shadow: 0 8px 20px rgba(48,71,48,.18); }
 body.night.shop-page :is(.dt-cta, .dt-sticky-btn) { background: #a9bd8f; color: #151d18; }
 body.shop-page :is(.dt-content-card, .dt-chip, .dt-lang-chip) { background: var(--bg2); border-color: var(--card-border); box-shadow: none; }
 body:not(.kids) .site-footer-logo { width: 190px; height: auto; }
