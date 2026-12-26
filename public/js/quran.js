@@ -1399,7 +1399,7 @@ const FAMOUS_SURAHS = [1, 2, 18, 36, 55, 56, 67, 112, 113, 114];
 const THEMES = [
   {
     id: 'morning',
-    ar: '🌅',
+    ar: '<img src="/images/prieres/fajr.webp" alt="">',
     label: { fr:'Matin', en:'Morning', es:'Mañana', de:'Morgen', it:'Mattino', nl:'Ochtend', pt:'Manhã', tr:'Sabah' },
     sub: { fr:'Sourates du matin', en:'Morning surahs', es:'Suras de mañana', de:'Morgensuren', it:'Sure del mattino', nl:'Ochtendsoera\'s', pt:'Suras da manhã', tr:'Sabah sureleri' },
     items: [
@@ -1410,7 +1410,7 @@ const THEMES = [
   },
   {
     id: 'evening',
-    ar: '🌙',
+    ar: '<img src="/images/prieres/isha.webp" alt="">',
     label: { fr:'Soir', en:'Evening', es:'Tarde', de:'Abend', it:'Sera', nl:'Avond', pt:'Noite', tr:'Akşam' },
     sub: { fr:'Sourates du soir', en:'Evening surahs', es:'Suras de tarde', de:'Abendsuren', it:'Sure della sera', nl:'Avondsoera\'s', pt:'Suras da noite', tr:'Akşam sureleri' },
     items: [
@@ -1423,7 +1423,7 @@ const THEMES = [
   },
   {
     id: 'friday',
-    ar: '💚',
+    ar: '<img src="/images/nu/mosquee.webp" alt="">',
     label: { fr:'Vendredi', en:'Friday', es:'Viernes', de:'Freitag', it:'Venerdì', nl:'Vrijdag', pt:'Sexta', tr:'Cuma' },
     sub: { fr:'Al-Kahf — sourate du vendredi', en:'Al-Kahf — Friday surah', es:'Al-Kahf — sura del viernes', de:'Al-Kahf — Freitagssure', it:'Al-Kahf — sura del venerdì', nl:'Al-Kahf — vrijdagsoera', pt:'Al-Kahf — sura da sexta', tr:'Al-Kehf — Cuma suresi' },
     items: [
@@ -1432,7 +1432,7 @@ const THEMES = [
   },
   {
     id: 'protection',
-    ar: '🛡️',
+    ar: '<img src="/images/tab-epreuves.webp" alt="">',
     label: { fr:'Protection', en:'Protection', es:'Protección', de:'Schutz', it:'Protezione', nl:'Bescherming', pt:'Proteção', tr:'Koruma' },
     sub: { fr:'Versets et sourates protectrices', en:'Protective verses and surahs', es:'Versos y suras de protección', de:'Schutzverse und -suren', it:'Versetti e sure protettive', nl:'Beschermende verzen en soera\'s', pt:'Versos e suras de proteção', tr:'Koruyucu ayet ve sureler' },
     items: [
@@ -1445,7 +1445,7 @@ const THEMES = [
   },
   {
     id: 'trial',
-    ar: '💔',
+    ar: '<img src="/images/nu/tristesse.webp" alt="">',
     label: { fr:'Épreuve', en:'Trial', es:'Prueba', de:'Prüfung', it:'Prova', nl:'Beproeving', pt:'Provação', tr:'Sınav' },
     sub: { fr:'Sourates pour les moments difficiles', en:'Surahs for difficult times', es:'Suras para momentos difíciles', de:'Suren für schwierige Zeiten', it:'Sure per i momenti difficili', nl:'Soera\'s voor moeilijke tijden', pt:'Suras para momentos difíceis', tr:'Zor anlar için sureler' },
     items: [
@@ -1456,7 +1456,7 @@ const THEMES = [
   },
   {
     id: 'healing',
-    ar: '🌿',
+    ar: '<img src="/images/nu/maladie.webp" alt="">',
     label: { fr:'Guérison', en:'Healing', es:'Curación', de:'Heilung', it:'Guarigione', nl:'Genezing', pt:'Cura', tr:'Şifa' },
     sub: { fr:'Ruqya — sourates de guérison', en:'Ruqya — healing surahs', es:'Ruqya — suras de curación', de:'Ruqya — Heilungssuren', it:'Ruqya — sure di guarigione', nl:'Ruqya — genezingssoera\'s', pt:'Ruqya — suras de cura', tr:'Rukye — şifa sureleri' },
     items: [
@@ -1865,7 +1865,7 @@ function openThemePassages(theme, lang) {
   const navTitle = document.getElementById('bsNavTitle');
   const navAr    = document.getElementById('bsNavAr');
   if (navTitle) navTitle.textContent = theme.label[lang] || theme.label.fr;
-  if (navAr)    navAr.textContent    = theme.ar;
+  if (navAr)    navAr.textContent    = '';
 
   list.innerHTML = '';
 
