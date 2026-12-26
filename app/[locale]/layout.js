@@ -8,6 +8,12 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
+// Image de partage : sur un aperçu Vercel, on la prend sur la branche elle-même.
+const SHARE_BASE =
+  process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_BRANCH_URL
+    ? `https://${process.env.VERCEL_BRANCH_URL}`
+    : SITE_URL;
+
 export async function generateMetadata({ params }) {
   const { locale } = params;
   const t = await getMessages(locale);
@@ -30,7 +36,7 @@ export async function generateMetadata({ params }) {
       title: t.meta.ogTitle,
       description: t.meta.ogDescription,
       url: `${SITE_URL}/${locale}`,
-      images: [`${SITE_URL}/images/logo.webp`],
+      images: [`${SHARE_BASE}/images/partage.png`],
       type: 'website',
     },
     themeColor: '#151d18',
