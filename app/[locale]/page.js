@@ -96,8 +96,8 @@ export default async function HomePage({ params }) {
         </Link>
         <Link className="cat-card" href={`/${locale}/kids`}>
           <div className="cat-icon-circle">
-            <img src="/images/nu/icone-enfants-coran.webp" className="cat-icon" alt={t.nav.enfants} />
-            <img src="/images/nu/icone-enfants-coran.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
+            <img src="/images/nu/enfants-adulte.webp" className="cat-icon" alt={t.nav.enfants} />
+            <img src="/images/nu/enfants-adulte.webp" className="cat-icon cat-icon--back" alt="" aria-hidden="true" />
           </div>
           <div className="cat-label">{t.nav.enfants}</div>
         </Link>
