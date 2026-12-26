@@ -59,19 +59,7 @@
     var avatarEl = document.getElementById('topbarProfileAvatar');
     if (!avatarEl) return;
 
-    var profile = window.DT.getActiveProfile ? window.DT.getActiveProfile() : null;
-
-    if (!profile) {
-      avatarEl.innerHTML = window.DT._domeHTML ? window.DT._domeHTML('+', '#C9A84C', 24) : '';
-      return;
-    }
-
-    var initial = (profile.name || '?').charAt(0).toUpperCase();
-    if (profile.photo && window.DT._domePhotoHTML) {
-      avatarEl.innerHTML = window.DT._domePhotoHTML(profile.photo, 24, profile.id);
-    } else if (window.DT._domeHTML) {
-      avatarEl.innerHTML = window.DT._domeHTML(initial, profile.color || '#C9A84C', 24);
-    }
+    avatarEl.innerHTML = ''; // plus d'avatar
   }
 
   window.DT_refreshAccountCardLang = renderAccountCard;

@@ -104,3 +104,10 @@ body.day:not(.kids) .dt-standalone-title.dt-standalone-title{color:#27452e}
 body.day:not(.kids) .dt-save-btn.dt-save-btn{background:#355b3d!important;border:0!important;color:#fffdf7!important}
 body.night:not(.kids) .dt-save-btn.dt-save-btn{background:#a9bd8f!important;border:0!important;color:#151d18!important}
 body.day:not(.kids) .dt-color-dot.selected{border-color:#fffdf7;box-shadow:0 0 0 2px #355b3d}
+/* Page de suivi du profil : même vert et ivoire, même police */
+body.day:not(.kids) .dt-pro{--ink:#27452e;--soft:#4a5e50;--gold-line:rgba(53,91,61,.35);--hair:rgba(53,91,61,.2);--gold-ink:#355b3d;--case:#fffdf7}
+body.night:not(.kids) .dt-pro{--ink:#c5d7b4;--soft:#aebcab;--gold-line:rgba(169,189,143,.35);--hair:rgba(169,189,143,.18);--gold-ink:#a9bd8f;--case:#202b22}
+body:not(.kids) .dt-pro, body:not(.kids) .dt-pro *{font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif!important;font-style:normal!important}
+body.day:not(.kids) .dt-add-btn.dt-add-btn{border-color:rgba(53,91,61,.35)!important;color:#27452e!important;background:#fffdf7!important}
+body.day:not(.kids) .dt-ornament .dt-orn-star{color:#355b3d!important}
+body.day:not(.kids) .dt-ornament .dt-orn-line{background:linear-gradient(90deg,transparent,#355b3d,transparent)!important;opacity:.5}

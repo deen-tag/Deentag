@@ -877,11 +877,6 @@
       if (profiles.length <= 1) {
         html += '<button type="button" class="dtp-hero-edit" aria-label="'+t('editProfile')+'" onclick="window.DT.editProfile(\''+profile.id+'\')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>';
       }
-      html += '<div class="dtp-frame"><div class="dtp-frame-core">'
-        + (profile.photo ? '<img src="'+profile.photo+'" alt="">' : '')
-        + '</div><img class="dtp-frame-gold" src="/images/cadre/cadre.webp" alt="">'
-        + (profile.photo ? '' : '<span class="dtp-frame-initial">'+initial+'</span>')
-        + '</div>';
       html += '<div class="dtp-hero-name">'+escapeHtml(profile.name)+'</div>';
       if (weekStats.activeDays > 0) {
         var dayLabel = weekStats.activeDays === 1 ? t('activeDayLabel') : t('activeDaysLabel');
@@ -975,7 +970,6 @@
         var pColor   = p.color || PROFILE_COLORS[0];
         var pInitial = (p.name || '?').charAt(0).toUpperCase();
         html += '<div class="dt-profile-row'+(isActive?' active-row':'')+'" onclick="window.DT.selectProfile(\''+p.id+'\')">';
-        html += '<div style="flex-shrink:0;">'+domeHTML(pInitial, pColor, 36)+'</div>';
         html += '<div style="flex:1;"><div class="dt-p-name">'+escapeHtml(p.name)+'</div><div class="dt-p-stats">'+pCount+' '+t('memorized').toLowerCase()+'</div></div>';
         if (isActive) html += '<div class="dt-p-dot"></div>';
         html += '<button class="dt-p-edit" title="'+t('editProfile')+' — '+escapeHtml(p.name)+'" aria-label="'+t('editProfile')+'" onclick="event.stopPropagation();window.DT.editProfile(\''+p.id+'\')">✎</button>';
@@ -1119,22 +1113,6 @@
       html += '<div style="text-align:center;font-size:14px;line-height:1.5;color:var(--gold,#C9A84C);margin-bottom:18px;">' + t('onboardText') + '</div>';
     }
 
-    // Avatar
-    html += '<div style="text-align:center;margin-bottom:20px;">';
-    html += '<div id="dt-av-preview" style="width:72px;height:82px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">';
-    html += isEdit ? domeHTML((profile.name||'?').charAt(0).toUpperCase(), profile.color||PROFILE_COLORS[0], 64)
-                   : '<div id="dt-av-init">'+domeHTML('?', PROFILE_COLORS[colorIdx], 64)+'</div>';
-    html += '</div>';
-    html += '<label style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:0.05em;">📷 Photo<input type="file" id="dt-photo" accept="image/*" style="display:none;" onchange="window.DT._onPhoto(this)"></label>';
-    html += '</div>';
-
-    // Couleurs
-    html += '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:18px;">';
-    PROFILE_COLORS.forEach(function(c, i){
-      html += '<div onclick="window.DT._pickColor(\''+c+'\','+i+')" class="dt-color-dot'+(i===colorIdx?' selected':'')+'" style="background:'+c+';" data-ci="'+i+'"></div>';
-    });
-    html += '</div>';
-
     html += '<input id="dt-name" class="dt-form-input" type="text" placeholder="'+t('name')+'" maxlength="20" value="'+(isEdit?escapeHtml(profile.name):'')+'">';
 
     html += '<div style="display:flex;gap:10px;">';
@@ -1236,15 +1214,7 @@
     var icon = btn.querySelector('.tab-icon');
     var lbl  = btn.querySelector('span');
     if (!icon) return;
-    if (p) {
-      var color   = p.color || PROFILE_COLORS[0];
-      var initial = (p.name||'?').charAt(0).toUpperCase();
-      icon.innerHTML = p.photo
-        ? '<div style="position:relative;width:44px;height:53px;"><div style="width:44px;height:53px;overflow:hidden;clip-path:path(\''+archClipPath(44,53)+'\');"><img src="'+p.photo+'" style="width:44px;height:53px;object-fit:cover;"></div>'+archBorderSVG(44,53)+'</div>'
-        : domeHTML(initial, color, 40);
-    } else {
-      icon.innerHTML = defaultIcon();
-    }
+    icon.innerHTML = defaultIcon();
     if (lbl) lbl.textContent = p ? p.name.split(' ')[0] : t('profiles');
   }
 
