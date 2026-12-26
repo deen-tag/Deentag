@@ -111,3 +111,6 @@ body:not(.kids) .dt-pro, body:not(.kids) .dt-pro *{font-family:-apple-system,Bli
 body.day:not(.kids) .dt-add-btn.dt-add-btn{border-color:rgba(53,91,61,.35)!important;color:#27452e!important;background:#fffdf7!important}
 body.day:not(.kids) .dt-ornament .dt-orn-star{color:#355b3d!important}
 body.day:not(.kids) .dt-ornament .dt-orn-line{background:linear-gradient(90deg,transparent,#355b3d,transparent)!important;opacity:.5}
+
+/* Nuit : petites icônes vert foncé éclaircies */
+body.night:not(.kids) :is(img[src*="/images/tab-"],img[src*="/images/nav-invocations"],img[src*="/images/nav-coran"],img[src*="/images/nav-boutique"]){filter:brightness(1.75) saturate(.8)}
