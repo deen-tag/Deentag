@@ -47,7 +47,7 @@
 .kids-splash.hide { opacity: 0; pointer-events: none; }
 .kids-splash-logo {
   width: 96px; height: 96px;
-  background-image: url('../images/kids_logo.webp');
+  background-image: url('../images/kids/mascotte.webp');
   background-size: contain; background-repeat: no-repeat; background-position: center;
   opacity: 0; animation: kidsSplashLogoIn 0.55s ease 0.05s forwards;
 }

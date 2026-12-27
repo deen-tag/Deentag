@@ -99,7 +99,7 @@
     }
     modal.innerHTML =
       '<div class="kids-exit-box" onclick="event.stopPropagation()">' +
-        '<img src="/images/kids_logo.webp" alt="Deentag Kids" class="kids-exit-logo">' +
+        '<img src="/images/kids/mascotte.webp" alt="Deentag Kids" class="kids-exit-logo">' +
         '<div class="kids-exit-emoji">👋</div>' +
         '<div class="kids-exit-title">' + t.exitTitle + '</div>' +
         '<div class="kids-exit-sub">' + t.exitSub + '</div>' +
@@ -122,9 +122,9 @@
   }
 
   var KIDS_IMGS = {
-    adulte: '/images/icone-adulte-nav.webp',
-    duas:   '/images/icone-invocations-nav.webp',
-    coran:  '/images/icone-coran-nav.webp'
+    adulte: '/images/kids/nav-adulte.webp',
+    duas:   '/images/kids/nav-invocations.webp',
+    coran:  '/images/kids/nav-coran.webp'
   };
 
   function kidsTabs(locale, adulteHref) {
