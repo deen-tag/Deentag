@@ -11,8 +11,8 @@ var KIDS_DUAS = {
     meta: {
       emoji: '🍽️',
       image: '/images/kids/repas.webp',
-      couleur: '#FF6B6B',
-      couleurLight: '#FFE5E5',
+      couleur: '#E2664A',
+      couleurLight: '#FCE7DF',
       titre: { fr:'Les Repas', en:'Meals', es:'Las Comidas', de:'Die Mahlzeiten', it:'I Pasti', nl:'De Maaltijden', pt:'As Refeições', tr:'Yemekler' },
     },
     dua1: {
@@ -39,8 +39,8 @@ var KIDS_DUAS = {
     meta: {
       emoji: '😴',
       image: '/images/kids/dodo.webp',
-      couleur: '#6C63FF',
-      couleurLight: '#EEECFF',
+      couleur: '#3F86C9',
+      couleurLight: '#E3F0FA',
       titre: { fr:'Le Dodo', en:'Bedtime', es:'A Dormir', de:'Schlafenszeit', it:'La Nanna', nl:'Slaaptijd', pt:'A Dormir', tr:'Uyku Zamanı' },
     },
     dua1: {
@@ -67,8 +67,8 @@ var KIDS_DUAS = {
     meta: {
       emoji: '🚿',
       image: '/images/kids/ablution.webp',
-      couleur: '#00B4D8',
-      couleurLight: '#E0F7FA',
+      couleur: '#2A9D9A',
+      couleurLight: '#E0F3F1',
       titre: { fr:'L\'Ablution', en:'Ablution', es:'La Ablución', de:'Die Waschung', it:'L\'Abluzione', nl:'De Wassing', pt:'A Ablução', tr:'Abdest' },
     },
     dua1: {
@@ -95,8 +95,8 @@ var KIDS_DUAS = {
     meta: {
       emoji: '🚽',
       image: '/images/kids/toilettes.webp',
-      couleur: '#52B788',
-      couleurLight: '#E8F5E9',
+      couleur: '#4F9D5D',
+      couleurLight: '#E7F4E3',
       titre: { fr:'Les Toilettes', en:'The Toilet', es:'El Baño', de:'Die Toilette', it:'Il Bagno', nl:'Het Toilet', pt:'A Casa de Banho', tr:'Tuvalet' },
     },
     dua1: {
@@ -123,8 +123,8 @@ var KIDS_DUAS = {
     meta: {
       emoji: '🏠',
       image: '/images/kids/maison.webp',
-      couleur: '#F4A261',
-      couleurLight: '#FFF3E0',
+      couleur: '#D98E32',
+      couleurLight: '#FDF0DA',
       titre: { fr:'La Maison', en:'The House', es:'La Casa', de:'Das Haus', it:'La Casa', nl:'Het Huis', pt:'A Casa', tr:'Ev' },
     },
     dua1: {
@@ -151,7 +151,7 @@ var KIDS_DUAS = {
     meta: {
       emoji: '🚗',
       image: '/images/kids/transport.webp',
-      couleur: '#E76F51',
+      couleur: '#C4553F',
       couleurLight: '#FBE9E7',
       titre: { fr:'Le Transport', en:'Transport', es:'El Transporte', de:'Der Transport', it:'Il Trasporto', nl:'Vervoer', pt:'O Transporte', tr:'Ulaşım' },
     },

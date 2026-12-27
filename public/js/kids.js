@@ -513,7 +513,7 @@ function createConfetti() {
 function launchConfetti() {
   const container = document.getElementById('confettiContainer');
   container.innerHTML = '';
-  const colors = ['#FF6B6B','#6C63FF','#00B4D8','#52B788','#F4A261','#FFD166','#06D6A0'];
+  const colors = ['#E2664A','#3F86C9','#2A9D9A','#4F9D5D','#D98E32','#FFD166','#2F7D4F'];
 
   for (let i = 0; i < 60; i++) {
     const piece = document.createElement('div');

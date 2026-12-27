@@ -63,17 +63,17 @@ const KIDS_VERSET_WORD = {
   it:'Versetto', nl:'Vers', pt:'Verso', tr:'Ayet'
 };
 const KIDS_SETTINGS_I18N = {
-  fr:{ title:'⚙️ Réglages', arabic:'🔤 Arabe', phonetic:'🗣️ Phonétique', translation:'🌍 Traduction', sizeCaption:'Taille du texte', small:'Petit', medium:'Moyen', large:'Grand' },
-  en:{ title:'⚙️ Settings', arabic:'🔤 Arabic', phonetic:'🗣️ Phonetic', translation:'🌍 Translation', sizeCaption:'Text size', small:'Small', medium:'Medium', large:'Large' },
-  es:{ title:'⚙️ Ajustes', arabic:'🔤 Árabe', phonetic:'🗣️ Fonética', translation:'🌍 Traducción', sizeCaption:'Tamaño del texto', small:'Pequeño', medium:'Mediano', large:'Grande' },
-  de:{ title:'⚙️ Einstellungen', arabic:'🔤 Arabisch', phonetic:'🗣️ Phonetik', translation:'🌍 Übersetzung', sizeCaption:'Textgröße', small:'Klein', medium:'Mittel', large:'Groß' },
-  it:{ title:'⚙️ Impostazioni', arabic:'🔤 Arabo', phonetic:'🗣️ Fonetica', translation:'🌍 Traduzione', sizeCaption:'Dimensione testo', small:'Piccolo', medium:'Medio', large:'Grande' },
-  nl:{ title:'⚙️ Instellingen', arabic:'🔤 Arabisch', phonetic:'🗣️ Fonetiek', translation:'🌍 Vertaling', sizeCaption:'Tekstgrootte', small:'Klein', medium:'Middel', large:'Groot' },
-  pt:{ title:'⚙️ Configurações', arabic:'🔤 Árabe', phonetic:'🗣️ Fonética', translation:'🌍 Tradução', sizeCaption:'Tamanho do texto', small:'Pequeno', medium:'Médio', large:'Grande' },
-  tr:{ title:'⚙️ Ayarlar', arabic:'🔤 Arapça', phonetic:'🗣️ Fonetik', translation:'🌍 Çeviri', sizeCaption:'Metin boyutu', small:'Küçük', medium:'Orta', large:'Büyük' }
+  fr:{ title:'Réglages', arabic:'Arabe', phonetic:'Phonétique', translation:'Traduction', sizeCaption:'Taille du texte', small:'Petit', medium:'Moyen', large:'Grand' },
+  en:{ title:'Settings', arabic:'Arabic', phonetic:'Phonetic', translation:'Translation', sizeCaption:'Text size', small:'Small', medium:'Medium', large:'Large' },
+  es:{ title:'Ajustes', arabic:'Árabe', phonetic:'Fonética', translation:'Traducción', sizeCaption:'Tamaño del texto', small:'Pequeño', medium:'Mediano', large:'Grande' },
+  de:{ title:'Einstellungen', arabic:'Arabisch', phonetic:'Phonetik', translation:'Übersetzung', sizeCaption:'Textgröße', small:'Klein', medium:'Mittel', large:'Groß' },
+  it:{ title:'Impostazioni', arabic:'Arabo', phonetic:'Fonetica', translation:'Traduzione', sizeCaption:'Dimensione testo', small:'Piccolo', medium:'Medio', large:'Grande' },
+  nl:{ title:'Instellingen', arabic:'Arabisch', phonetic:'Fonetiek', translation:'Vertaling', sizeCaption:'Tekstgrootte', small:'Klein', medium:'Middel', large:'Groot' },
+  pt:{ title:'Configurações', arabic:'Árabe', phonetic:'Fonética', translation:'Tradução', sizeCaption:'Tamanho do texto', small:'Pequeno', medium:'Médio', large:'Grande' },
+  tr:{ title:'Ayarlar', arabic:'Arapça', phonetic:'Fonetik', translation:'Çeviri', sizeCaption:'Metin boyutu', small:'Küçük', medium:'Orta', large:'Büyük' }
 };
 
-const KIDS_COLORS_LIST = ['#FF6B6B','#6C63FF','#00B4D8','#52B788','#F4A261','#E76F51','#E85D9A','#8E44AD'];
+const KIDS_COLORS_LIST = ['#E2664A','#3F86C9','#2A9D9A','#4F9D5D','#D98E32','#C4553F','#D9728A','#8B6BB1'];
 
 // Cartes accueil : Fatiha + sourates 114→85 + Coran entier
 const KIDS_CARD_IDS = [1, 114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,
@@ -240,7 +240,7 @@ function kidsOpenSurah(surahId) {
   if (!surah) return;
 
   // Header page lecture
-  const color = KIDS_COLORS_LIST[KIDS_CARD_IDS.indexOf(surahId) % KIDS_COLORS_LIST.length] || '#6C63FF';
+  const color = KIDS_COLORS_LIST[KIDS_CARD_IDS.indexOf(surahId) % KIDS_COLORS_LIST.length] || '#3F86C9';
   const headerEl = document.getElementById('surahReadHeader');
   if (headerEl) {
     const top = headerEl.closest('.kids-topbar');
@@ -394,7 +394,7 @@ function kidsShowVerse(verseNum, autoplay = false) {
   const phonet = kidsVerseData.phonetic[i] ? kidsVerseData.phonetic[i].text : '';
   const transl = kidsVerseData.transl[i]   ? kidsVerseData.transl[i].text   : '';
 
-  const color     = KIDS_COLORS_LIST[(KIDS_CARD_IDS.indexOf(kidsCurrentSurah)) % KIDS_COLORS_LIST.length] || '#6C63FF';
+  const color     = KIDS_COLORS_LIST[(KIDS_CARD_IDS.indexOf(kidsCurrentSurah)) % KIDS_COLORS_LIST.length] || '#3F86C9';
   const typeLabel = surah.type === 'mecquoise' ? (KIDS_MECCAN[lang] || 'Meccan') : (KIDS_MEDINAN[lang] || 'Medinan');
 
   const phonHtml = kidsShowPhonetic
@@ -509,7 +509,7 @@ function kidsRenderProgress(surah) {
     }
   } else {
     // Barre de progression + compteur
-    const color = KIDS_COLORS_LIST[(KIDS_CARD_IDS.indexOf(kidsCurrentSurah)) % KIDS_COLORS_LIST.length] || '#6C63FF';
+    const color = KIDS_COLORS_LIST[(KIDS_CARD_IDS.indexOf(kidsCurrentSurah)) % KIDS_COLORS_LIST.length] || '#3F86C9';
     const wrap = document.createElement('div');
     wrap.className = 'kids-progress-bar-wrap';
     wrap.innerHTML = `
@@ -586,7 +586,7 @@ function kidsAnimateStarReward(verseNum) {
 }
 
 function kidsStarImpactBurst(x, y) {
-  const colors = ['#FFD166', '#FFB703', '#FF6B6B', '#F4A261', '#FFE066'];
+  const colors = ['#FFD166', '#FFB703', '#E2664A', '#D98E32', '#FFE066'];
   for (let i = 0; i < 12; i++) {
     const angle = (Math.PI * 2 * i) / 12;
     const dist  = 24 + Math.random() * 18;
@@ -635,7 +635,7 @@ function kidsShowBravo() {
 
   const badgeEl = document.getElementById('bravoBadge');
   if (badgeEl) {
-    const color = KIDS_COLORS_LIST[KIDS_CARD_IDS.indexOf(kidsCurrentSurah) % KIDS_COLORS_LIST.length] || '#6C63FF';
+    const color = KIDS_COLORS_LIST[KIDS_CARD_IDS.indexOf(kidsCurrentSurah) % KIDS_COLORS_LIST.length] || '#3F86C9';
     badgeEl.innerHTML = `<div class="kids-coin kids-coin-earned" style="--coin-c:${color}">${kidsCurrentSurah}</div>`;
   }
 
@@ -655,7 +655,7 @@ function kidsLaunchConfetti() {
   const container = document.getElementById('confettiContainer');
   if (!container) return;
   container.innerHTML = '';
-  const colors = ['#FF6B6B','#6C63FF','#00B4D8','#52B788','#F4A261','#FFD166','#E85D9A'];
+  const colors = ['#E2664A','#3F86C9','#2A9D9A','#4F9D5D','#D98E32','#FFD166','#D9728A'];
   for (let i = 0; i < 55; i++) {
     const piece = document.createElement('div');
     piece.className = 'confetti-piece';

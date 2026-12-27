@@ -7,14 +7,14 @@
   var KIDS_MAX_PROFILES = 5; // Même limite que le mode adulte (profils partagés)
 
   var KP_I18N = {
-    fr:{ who:'👤 C\'est qui ?', addBtn:'＋ Nouveau profil', newTitle:'✨ Nouveau profil', editTitle:'✏️ Modifier le profil', namePh:'Prénom', cancel:'Annuler', create:'Créer ✓', save:'Sauvegarder ✓', dupName:'Ce prénom existe déjà', onlyOne:'Tu ne peux pas supprimer le seul profil !', confirmDel:function(n){ return 'Supprimer le profil de ' + n + ' ? 😢'; }, deleteBtn:'Supprimer', ok:'Compris', tabLabel:'Profil' },
-    en:{ who:'👤 Who is it?', addBtn:'＋ New profile', newTitle:'✨ New profile', editTitle:'✏️ Edit profile', namePh:'First name', cancel:'Cancel', create:'Create ✓', save:'Save ✓', dupName:'This name already exists', onlyOne:'You can\'t delete the only profile!', confirmDel:function(n){ return 'Delete ' + n + '\'s profile? 😢'; }, deleteBtn:'Delete', ok:'Got it', tabLabel:'Profile' },
-    es:{ who:'👤 ¿Quién es?', addBtn:'＋ Nuevo perfil', newTitle:'✨ Nuevo perfil', editTitle:'✏️ Editar perfil', namePh:'Nombre', cancel:'Cancelar', create:'Crear ✓', save:'Guardar ✓', dupName:'Este nombre ya existe', onlyOne:'¡No puedes eliminar el único perfil!', confirmDel:function(n){ return '¿Eliminar el perfil de ' + n + '? 😢'; }, deleteBtn:'Eliminar', ok:'Entendido', tabLabel:'Perfil' },
-    de:{ who:'👤 Wer ist das?', addBtn:'＋ Neues Profil', newTitle:'✨ Neues Profil', editTitle:'✏️ Profil bearbeiten', namePh:'Vorname', cancel:'Abbrechen', create:'Erstellen ✓', save:'Speichern ✓', dupName:'Dieser Name existiert bereits', onlyOne:'Du kannst das einzige Profil nicht löschen!', confirmDel:function(n){ return 'Profil von ' + n + ' löschen? 😢'; }, deleteBtn:'Löschen', ok:'Verstanden', tabLabel:'Profil' },
-    it:{ who:'👤 Chi è?', addBtn:'＋ Nuovo profilo', newTitle:'✨ Nuovo profilo', editTitle:'✏️ Modifica profilo', namePh:'Nome', cancel:'Annulla', create:'Crea ✓', save:'Salva ✓', dupName:'Questo nome esiste già', onlyOne:'Non puoi eliminare l\'unico profilo!', confirmDel:function(n){ return 'Eliminare il profilo di ' + n + '? 😢'; }, deleteBtn:'Elimina', ok:'Ho capito', tabLabel:'Profilo' },
-    nl:{ who:'👤 Wie is het?', addBtn:'＋ Nieuw profiel', newTitle:'✨ Nieuw profiel', editTitle:'✏️ Profiel bewerken', namePh:'Voornaam', cancel:'Annuleren', create:'Aanmaken ✓', save:'Opslaan ✓', dupName:'Deze naam bestaat al', onlyOne:'Je kan het enige profiel niet verwijderen!', confirmDel:function(n){ return 'Profiel van ' + n + ' verwijderen? 😢'; }, deleteBtn:'Verwijderen', ok:'Begrepen', tabLabel:'Profiel' },
-    pt:{ who:'👤 Quem é?', addBtn:'＋ Novo perfil', newTitle:'✨ Novo perfil', editTitle:'✏️ Editar perfil', namePh:'Nome', cancel:'Cancelar', create:'Criar ✓', save:'Guardar ✓', dupName:'Este nome já existe', onlyOne:'Não podes eliminar o único perfil!', confirmDel:function(n){ return 'Eliminar o perfil de ' + n + '? 😢'; }, deleteBtn:'Eliminar', ok:'Entendido', tabLabel:'Perfil' },
-    tr:{ who:'👤 Bu kim?', addBtn:'＋ Yeni profil', newTitle:'✨ Yeni profil', editTitle:'✏️ Profili düzenle', namePh:'İsim', cancel:'İptal', create:'Oluştur ✓', save:'Kaydet ✓', dupName:'Bu isim zaten var', onlyOne:'Tek profili silemezsin!', confirmDel:function(n){ return n + ' profili silinsin mi? 😢'; }, deleteBtn:'Sil', ok:'Anladım', tabLabel:'Profil' }
+    fr:{ who:'C\'est qui ?', addBtn:'＋ Nouveau profil', newTitle:'Nouveau profil', editTitle:'Modifier le profil', namePh:'Prénom', cancel:'Annuler', create:'Créer ✓', save:'Sauvegarder ✓', dupName:'Ce prénom existe déjà', onlyOne:'Tu ne peux pas supprimer le seul profil !', confirmDel:function(n){ return 'Supprimer le profil de ' + n + ' ? 😢'; }, deleteBtn:'Supprimer', ok:'Compris', tabLabel:'Profil' },
+    en:{ who:'Who is it?', addBtn:'＋ New profile', newTitle:'New profile', editTitle:'Edit profile', namePh:'First name', cancel:'Cancel', create:'Create ✓', save:'Save ✓', dupName:'This name already exists', onlyOne:'You can\'t delete the only profile!', confirmDel:function(n){ return 'Delete ' + n + '\'s profile? 😢'; }, deleteBtn:'Delete', ok:'Got it', tabLabel:'Profile' },
+    es:{ who:'¿Quién es?', addBtn:'＋ Nuevo perfil', newTitle:'Nuevo perfil', editTitle:'Editar perfil', namePh:'Nombre', cancel:'Cancelar', create:'Crear ✓', save:'Guardar ✓', dupName:'Este nombre ya existe', onlyOne:'¡No puedes eliminar el único perfil!', confirmDel:function(n){ return '¿Eliminar el perfil de ' + n + '? 😢'; }, deleteBtn:'Eliminar', ok:'Entendido', tabLabel:'Perfil' },
+    de:{ who:'Wer ist das?', addBtn:'＋ Neues Profil', newTitle:'Neues Profil', editTitle:'Profil bearbeiten', namePh:'Vorname', cancel:'Abbrechen', create:'Erstellen ✓', save:'Speichern ✓', dupName:'Dieser Name existiert bereits', onlyOne:'Du kannst das einzige Profil nicht löschen!', confirmDel:function(n){ return 'Profil von ' + n + ' löschen? 😢'; }, deleteBtn:'Löschen', ok:'Verstanden', tabLabel:'Profil' },
+    it:{ who:'Chi è?', addBtn:'＋ Nuovo profilo', newTitle:'Nuovo profilo', editTitle:'Modifica profilo', namePh:'Nome', cancel:'Annulla', create:'Crea ✓', save:'Salva ✓', dupName:'Questo nome esiste già', onlyOne:'Non puoi eliminare l\'unico profilo!', confirmDel:function(n){ return 'Eliminare il profilo di ' + n + '? 😢'; }, deleteBtn:'Elimina', ok:'Ho capito', tabLabel:'Profilo' },
+    nl:{ who:'Wie is het?', addBtn:'＋ Nieuw profiel', newTitle:'Nieuw profiel', editTitle:'Profiel bewerken', namePh:'Voornaam', cancel:'Annuleren', create:'Aanmaken ✓', save:'Opslaan ✓', dupName:'Deze naam bestaat al', onlyOne:'Je kan het enige profiel niet verwijderen!', confirmDel:function(n){ return 'Profiel van ' + n + ' verwijderen? 😢'; }, deleteBtn:'Verwijderen', ok:'Begrepen', tabLabel:'Profiel' },
+    pt:{ who:'Quem é?', addBtn:'＋ Novo perfil', newTitle:'Novo perfil', editTitle:'Editar perfil', namePh:'Nome', cancel:'Cancelar', create:'Criar ✓', save:'Guardar ✓', dupName:'Este nome já existe', onlyOne:'Não podes eliminar o único perfil!', confirmDel:function(n){ return 'Eliminar o perfil de ' + n + '? 😢'; }, deleteBtn:'Eliminar', ok:'Entendido', tabLabel:'Perfil' },
+    tr:{ who:'Bu kim?', addBtn:'＋ Yeni profil', newTitle:'Yeni profil', editTitle:'Profili düzenle', namePh:'İsim', cancel:'İptal', create:'Oluştur ✓', save:'Kaydet ✓', dupName:'Bu isim zaten var', onlyOne:'Tek profili silemezsin!', confirmDel:function(n){ return n + ' profili silinsin mi? 😢'; }, deleteBtn:'Sil', ok:'Anladım', tabLabel:'Profil' }
   };
   function kpLang() { return localStorage.getItem('deentag_lang') || 'fr'; }
   function kpT() { return KP_I18N[kpLang()] || KP_I18N.fr; }
@@ -36,6 +36,7 @@
 
   /* ── Dôme kids : réutilise la même arche que le mode adulte (cohérence visuelle) ── */
   function kidsDome(profile, size) {
+    return ''; // plus d'avatar : prénom seul, comme côté adulte
     size = size || 52;
     var color   = profile.color || '#C9A84C';
     var initial = (profile.name || '?').charAt(0).toUpperCase();
@@ -116,8 +117,7 @@
       var isActive = p.id === activeId;
       var div = document.createElement('div');
       div.className = 'kids-profile-item' + (isActive ? ' active' : '');
-      div.style.cssText = 'position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;';
-
+      
       var domeEl  = document.createElement('div');
       domeEl.className = 'kids-profile-dome';
       domeEl.style.cursor = 'pointer';
@@ -129,15 +129,15 @@
       nameEl.textContent = p.name;
 
       var actionsEl = document.createElement('div');
-      actionsEl.style.cssText = 'display:flex;gap:10px;margin-top:6px;';
+      actionsEl.className = 'kids-profile-row-actions';
 
       var editBtn = document.createElement('button');
-      editBtn.textContent = '✏️';
-      editBtn.style.cssText = 'background:#BAE1FF;border:none;border-radius:20px;padding:6px 12px;font-size:14px;font-family:Baloo 2,cursive;font-weight:700;color:#1a4a6e;cursor:pointer;';
+      editBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
+      editBtn.className = 'kids-profile-action';
 
       var delBtn = document.createElement('button');
-      delBtn.textContent = '🗑️';
-      delBtn.style.cssText = 'background:#FFB3BA;border:none;border-radius:20px;padding:6px 12px;font-size:14px;font-family:Baloo 2,cursive;font-weight:700;color:#8B1a1a;cursor:pointer;';
+      delBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+      delBtn.className = 'kids-profile-action';
 
       if (isActive) {
         var checkEl = document.createElement('div');
@@ -148,7 +148,6 @@
 
       actionsEl.appendChild(editBtn);
       actionsEl.appendChild(delBtn);
-      div.appendChild(domeEl);
       div.appendChild(nameEl);
       div.appendChild(actionsEl);
 
@@ -210,10 +209,6 @@
 
     box.innerHTML =
       '<div class="kids-profile-title">' + kpT().newTitle + '</div>' +
-      '<div id="kp-dome-preview" class="kids-profile-form-preview">' +
-        kidsDome({ id:'preview', name:'?', color: window._kidsSelColor, photo: null }, 52) +
-      '</div>' +
-      '<div class="kids-profile-colors">' + dots + '</div>' +
       '<input id="kp-name" class="kids-profile-input" type="text" placeholder="' + kpT().namePh + '" maxlength="12">' +
       '<div class="kids-profile-actions">' +
         '<button class="kids-profile-btn" onclick="openKidsProfileModal()">' + kpT().cancel + '</button>' +
@@ -247,7 +242,7 @@
     var lbl  = btn.querySelector('span');
     if (icon) {
       icon.innerHTML = p
-        ? '<div style="width:44px;height:50px;display:flex;align-items:center;justify-content:center;">'+kidsDome(p, 38)+'</div>'
+        ? kidsDefaultIcon()
         : kidsDefaultIcon();
       icon.style.background = 'transparent';
     }
@@ -550,10 +545,6 @@
 
     box.innerHTML =
       '<div class="kids-profile-title">' + kpT().editTitle + '</div>' +
-      '<div id="kp-dome-preview" class="kids-profile-form-preview">' +
-        kidsDome(p, 52) +
-      '</div>' +
-      '<div class="kids-profile-colors">' + dots + '</div>' +
       '<input id="kp-name" class="kids-profile-input" type="text" value="' + kEsc(p.name) + '" maxlength="12">' +
       '<div class="kids-profile-actions">' +
         '<button class="kids-profile-btn" onclick="openKidsProfileModal()">' + kpT().cancel + '</button>' +
