@@ -194,3 +194,8 @@ body:not(.kids) #audioPlayBtn::before{background:#355b3d!important;border-color:
 body:not(.kids) #audioPlayBtn svg{position:relative;z-index:1}
 body.night:not(.kids) #audioPlayBtn::before{background:#a9bd8f!important;border-color:#a9bd8f!important}
 body:not(.kids) .surah-topbar::after{background:rgba(53,91,61,.18)!important}
+
+/* Plus de place : titre de page masqué (le menu du bas l'indique déjà), symbole agrandi sans hausser l'en-tête */
+body:not(.kids) .app-topbar--page ~ div .index-header :is(.section-title,.index-ornament){position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body:not(.kids) .app-topbar--page ~ div .index-header.index-header{padding:0 0 12px}
+body .dt-head .dt-symbol.dt-symbol{width:46px;height:46px;margin:-4px 0}
