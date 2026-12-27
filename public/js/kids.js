@@ -551,14 +551,14 @@ function showWelcomeToast(name) {
     'width:80vw','max-width:300px',
     'opacity:0',
     'transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1)',
-    'border:3px solid #C9A84C'
+    'border:1px solid rgba(47,125,79,.25)'
   ].join(';');
 
   toast.innerHTML =
     '<img src="/images/kids/mascotte.webp" alt="" style="width:96px;height:96px;object-fit:contain">' +
     '<div style="font-family:Baloo 2,cursive;font-size:20px;font-weight:800;color:#2C4A3E;margin-bottom:6px;">' + t.welcomeTitle(name) + '</div>' +
     '<div style="font-family:Baloo 2,cursive;font-size:14px;color:#5a7a6a;line-height:1.5;margin-bottom:20px;">' + t.welcomeSub + '</div>' +
-    '<button onclick="document.getElementById(\'kidsWelcomeToast\').remove();if(typeof renderHome===\'function\')renderHome();" style="background:linear-gradient(135deg,#C9A84C,#e8c96d);border:none;border-radius:50px;padding:10px 28px;font-family:Baloo 2,cursive;font-weight:800;font-size:14px;color:#fff;cursor:pointer;">' + t.welcomeBtn + '</button>';
+    '<button onclick="document.getElementById(\'kidsWelcomeToast\').remove();if(typeof renderHome===\'function\')renderHome();" style="background:#2F7D4F;border:none;border-radius:50px;padding:10px 28px;font-family:Baloo 2,cursive;font-weight:800;font-size:14px;color:#fff;cursor:pointer;">' + t.welcomeBtn + '</button>';
 
   document.body.appendChild(toast);
   launchConfetti();

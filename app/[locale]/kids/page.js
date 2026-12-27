@@ -19,7 +19,7 @@ export default async function KidsPage({ params }) {
 
   return (
     <>
-      <SetBodyMeta page="kids" extraClass="page-kids" />
+      <SetBodyMeta page="kids" extraClass="page-kids kids" />
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <Script src="/js/kids-duas.js" strategy="afterInteractive" />
       <Script src="/js/kids.js" strategy="afterInteractive" />

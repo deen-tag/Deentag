@@ -82,7 +82,7 @@
       '.kids-exit-cancel,.kids-exit-continue{flex:1;padding:12px;border-radius:50px;border:none;' +
       'font-family:"Baloo 2",cursive;font-weight:800;font-size:14px;cursor:pointer;}' +
       '.kids-exit-cancel{background:#eee;color:#555;}' +
-      '.kids-exit-continue{background:linear-gradient(135deg,#C9A84C,#e8c96d);color:#fff;}';
+      '.kids-exit-continue{background:#2F7D4F;color:#fff;}';
     document.head.appendChild(style);
   }
 

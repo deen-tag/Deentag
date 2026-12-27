@@ -19,7 +19,7 @@ export default async function QuranKidsPage({ params }) {
 
   return (
     <>
-      <SetBodyMeta page="quran-kids" extraClass="page-quran-kids" />
+      <SetBodyMeta page="quran-kids" extraClass="page-quran-kids kids" />
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <Script src="/js/quran.js" strategy="afterInteractive" />
       <Script src="/js/quran-kids.js" strategy="afterInteractive" />
