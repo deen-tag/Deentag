@@ -15,38 +15,38 @@ const KIDS_STARS_KEY   = 'deentag_kids_stars';
 const KIDS_HOME_LANGS = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt', 'tr'];
 
 const KIDS_HOME_I18N = {
-  fr:{ subtitle:'Choisis une catégorie !', collection:'✨ Ta collection', collectionEmpty:'Ta collection t\'attend ✨', invocation:'invocation', invocations:'invocations',
-       bravoTitle:'Bravo !', bravoSub:'Tu as écouté toutes les invocations !', bravoBtn:'Continuer 🎉',
-       who:'👤 C\'est qui ?', addBtn:'＋ Nouveau profil', back:'Retour',
-       welcomeTitle:function(n){ return 'Bienvenue ' + n + ' !'; }, welcomeSub:'Bismillah ! Ton aventure commence maintenant ! 🚀', welcomeBtn:'C\'est parti ! ✨' },
-  en:{ subtitle:'Choose a category!', collection:'✨ Your collection', collectionEmpty:'Your collection awaits ✨', invocation:'prayer', invocations:'prayers',
-       bravoTitle:'Well done!', bravoSub:'You listened to all the prayers!', bravoBtn:'Continue 🎉',
-       who:'👤 Who is it?', addBtn:'＋ New profile', back:'Back',
-       welcomeTitle:function(n){ return 'Welcome ' + n + '!'; }, welcomeSub:'Bismillah! Your adventure starts now! 🚀', welcomeBtn:'Let\'s go! ✨' },
-  es:{ subtitle:'¡Elige una categoría!', collection:'✨ Tu colección', collectionEmpty:'Tu colección te espera ✨', invocation:'súplica', invocations:'súplicas',
-       bravoTitle:'¡Bravo!', bravoSub:'¡Has escuchado todas las súplicas!', bravoBtn:'Continuar 🎉',
-       who:'👤 ¿Quién es?', addBtn:'＋ Nuevo perfil', back:'Volver',
-       welcomeTitle:function(n){ return '¡Bienvenido ' + n + '!'; }, welcomeSub:'¡Bismillah! ¡Tu aventura empieza ahora! 🚀', welcomeBtn:'¡Vamos! ✨' },
-  de:{ subtitle:'Wähle eine Kategorie!', collection:'✨ Deine Sammlung', collectionEmpty:'Deine Sammlung wartet ✨', invocation:'Bittgebet', invocations:'Bittgebete',
-       bravoTitle:'Bravo!', bravoSub:'Du hast alle Bittgebete gehört!', bravoBtn:'Weiter 🎉',
-       who:'👤 Wer ist das?', addBtn:'＋ Neues Profil', back:'Zurück',
-       welcomeTitle:function(n){ return 'Willkommen ' + n + '!'; }, welcomeSub:'Bismillah! Dein Abenteuer beginnt jetzt! 🚀', welcomeBtn:'Los geht\'s! ✨' },
-  it:{ subtitle:'Scegli una categoria!', collection:'✨ La tua collezione', collectionEmpty:'La tua collezione ti aspetta ✨', invocation:'invocazione', invocations:'invocazioni',
-       bravoTitle:'Bravo!', bravoSub:'Hai ascoltato tutte le invocazioni!', bravoBtn:'Continua 🎉',
-       who:'👤 Chi è?', addBtn:'＋ Nuovo profilo', back:'Indietro',
-       welcomeTitle:function(n){ return 'Benvenuto ' + n + '!'; }, welcomeSub:'Bismillah! La tua avventura inizia ora! 🚀', welcomeBtn:'Si parte! ✨' },
-  nl:{ subtitle:'Kies een categorie!', collection:'✨ Jouw verzameling', collectionEmpty:'Jouw verzameling wacht ✨', invocation:'smeekbede', invocations:'smeekbeden',
-       bravoTitle:'Bravo!', bravoSub:'Je hebt alle smeekbeden beluisterd!', bravoBtn:'Verdergaan 🎉',
-       who:'👤 Wie is het?', addBtn:'＋ Nieuw profiel', back:'Terug',
-       welcomeTitle:function(n){ return 'Welkom ' + n + '!'; }, welcomeSub:'Bismillah! Jouw avontuur begint nu! 🚀', welcomeBtn:'Daar gaan we! ✨' },
-  pt:{ subtitle:'Escolhe uma categoria!', collection:'✨ A tua coleção', collectionEmpty:'A tua coleção espera-te ✨', invocation:'súplica', invocations:'súplicas',
-       bravoTitle:'Muito bem!', bravoSub:'Ouviste todas as súplicas!', bravoBtn:'Continuar 🎉',
-       who:'👤 Quem é?', addBtn:'＋ Novo perfil', back:'Voltar',
-       welcomeTitle:function(n){ return 'Bem-vindo ' + n + '!'; }, welcomeSub:'Bismillah! A tua aventura começa agora! 🚀', welcomeBtn:'Vamos lá! ✨' },
-  tr:{ subtitle:'Bir kategori seç!', collection:'✨ Koleksiyonun', collectionEmpty:'Koleksiyonun seni bekliyor ✨', invocation:'dua', invocations:'dua',
-       bravoTitle:'Aferin!', bravoSub:'Tüm duaları dinledin!', bravoBtn:'Devam 🎉',
-       who:'👤 Bu kim?', addBtn:'＋ Yeni profil', back:'Geri',
-       welcomeTitle:function(n){ return 'Hoş geldin ' + n + '!'; }, welcomeSub:'Bismillah! Maceran şimdi başlıyor! 🚀', welcomeBtn:'Haydi başlayalım! ✨' }
+  fr:{ subtitle:'Choisis une catégorie !', collection:'Ta collection', collectionEmpty:'Ta collection t\'attend', invocation:'invocation', invocations:'invocations',
+       bravoTitle:'Bravo !', bravoSub:'Tu as écouté toutes les invocations !', bravoBtn:'Continuer',
+       who:'C\'est qui ?', addBtn:'＋ Nouveau profil', back:'Retour',
+       welcomeTitle:function(n){ return 'Bienvenue ' + n + ' !'; }, welcomeSub:'Bismillah ! Ton aventure commence maintenant !', welcomeBtn:'C\'est parti !' },
+  en:{ subtitle:'Choose a category!', collection:'Your collection', collectionEmpty:'Your collection awaits', invocation:'prayer', invocations:'prayers',
+       bravoTitle:'Well done!', bravoSub:'You listened to all the prayers!', bravoBtn:'Continue',
+       who:'Who is it?', addBtn:'＋ New profile', back:'Back',
+       welcomeTitle:function(n){ return 'Welcome ' + n + '!'; }, welcomeSub:'Bismillah! Your adventure starts now!', welcomeBtn:'Let\'s go!' },
+  es:{ subtitle:'¡Elige una categoría!', collection:'Tu colección', collectionEmpty:'Tu colección te espera', invocation:'súplica', invocations:'súplicas',
+       bravoTitle:'¡Bravo!', bravoSub:'¡Has escuchado todas las súplicas!', bravoBtn:'Continuar',
+       who:'¿Quién es?', addBtn:'＋ Nuevo perfil', back:'Volver',
+       welcomeTitle:function(n){ return '¡Bienvenido ' + n + '!'; }, welcomeSub:'¡Bismillah! ¡Tu aventura empieza ahora!', welcomeBtn:'¡Vamos!' },
+  de:{ subtitle:'Wähle eine Kategorie!', collection:'Deine Sammlung', collectionEmpty:'Deine Sammlung wartet', invocation:'Bittgebet', invocations:'Bittgebete',
+       bravoTitle:'Bravo!', bravoSub:'Du hast alle Bittgebete gehört!', bravoBtn:'Weiter',
+       who:'Wer ist das?', addBtn:'＋ Neues Profil', back:'Zurück',
+       welcomeTitle:function(n){ return 'Willkommen ' + n + '!'; }, welcomeSub:'Bismillah! Dein Abenteuer beginnt jetzt!', welcomeBtn:'Los geht\'s!' },
+  it:{ subtitle:'Scegli una categoria!', collection:'La tua collezione', collectionEmpty:'La tua collezione ti aspetta', invocation:'invocazione', invocations:'invocazioni',
+       bravoTitle:'Bravo!', bravoSub:'Hai ascoltato tutte le invocazioni!', bravoBtn:'Continua',
+       who:'Chi è?', addBtn:'＋ Nuovo profilo', back:'Indietro',
+       welcomeTitle:function(n){ return 'Benvenuto ' + n + '!'; }, welcomeSub:'Bismillah! La tua avventura inizia ora!', welcomeBtn:'Si parte!' },
+  nl:{ subtitle:'Kies een categorie!', collection:'Jouw verzameling', collectionEmpty:'Jouw verzameling wacht', invocation:'smeekbede', invocations:'smeekbeden',
+       bravoTitle:'Bravo!', bravoSub:'Je hebt alle smeekbeden beluisterd!', bravoBtn:'Verdergaan',
+       who:'Wie is het?', addBtn:'＋ Nieuw profiel', back:'Terug',
+       welcomeTitle:function(n){ return 'Welkom ' + n + '!'; }, welcomeSub:'Bismillah! Jouw avontuur begint nu!', welcomeBtn:'Daar gaan we!' },
+  pt:{ subtitle:'Escolhe uma categoria!', collection:'A tua coleção', collectionEmpty:'A tua coleção espera-te', invocation:'súplica', invocations:'súplicas',
+       bravoTitle:'Muito bem!', bravoSub:'Ouviste todas as súplicas!', bravoBtn:'Continuar',
+       who:'Quem é?', addBtn:'＋ Novo perfil', back:'Voltar',
+       welcomeTitle:function(n){ return 'Bem-vindo ' + n + '!'; }, welcomeSub:'Bismillah! A tua aventura começa agora!', welcomeBtn:'Vamos lá!' },
+  tr:{ subtitle:'Bir kategori seç!', collection:'Koleksiyonun', collectionEmpty:'Koleksiyonun seni bekliyor', invocation:'dua', invocations:'dua',
+       bravoTitle:'Aferin!', bravoSub:'Tüm duaları dinledin!', bravoBtn:'Devam',
+       who:'Bu kim?', addBtn:'＋ Yeni profil', back:'Geri',
+       welcomeTitle:function(n){ return 'Hoş geldin ' + n + '!'; }, welcomeSub:'Bismillah! Maceran şimdi başlıyor!', welcomeBtn:'Haydi başlayalım!' }
 };
 
 function kidsHomeGetLang() { return localStorage.getItem('deentag_lang') || KIDS_HOME_LANGS[0]; }
@@ -347,15 +347,14 @@ function renderDuas(catKey) {
     // Bloc conseil islamique
     const conseilHtml = conseil
       ? '<div class="kids-dua-conseil" style="color:' + cat.meta.couleur + '; border-left-color:' + cat.meta.couleur + '">' +
-          '<span class="kids-dua-conseil-icon">💡 ' + (KIDS_ASTUCE[lang] || KIDS_ASTUCE.fr) + '</span>' +
+          '<span class="kids-dua-conseil-icon">' + (KIDS_ASTUCE[lang] || KIDS_ASTUCE.fr) + '</span>' +
           '<span class="kids-dua-conseil-text">' + conseil + '</span>' +
         '</div>'
       : '';
 
     card.innerHTML =
       '<div class="kids-dua-moment">' +
-        '<span class="kids-dua-moment-emoji">' + dua.emoji + '</span>' +
-        '<span class="kids-dua-moment-text">'  + moment + '</span>' +
+                '<span class="kids-dua-moment-text">'  + moment + '</span>' +
       '</div>' +
       '<div class="kids-dua-body">' +
         '<div class="kids-dua-arabe">'      + dua.arabe      + '</div>' +
@@ -487,7 +486,7 @@ function showBravo() {
   if (badgeEl) {
     badgeEl.innerHTML = cat && cat.meta.image
       ? '<div class="kids-coin kids-coin-earned" style="--coin-c:' + cat.meta.couleur + '"><img class="kids-coin-icon" src="' + cat.meta.image + '" alt=""></div>'
-      : '🌟';
+      : '<img src="/images/kids/mascotte.webp" alt="" style="width:96px;height:96px;object-fit:contain">';
   }
   const titleEl = document.querySelector('#bravoModal .kids-bravo-title');
   const subEl   = document.querySelector('#bravoModal .kids-bravo-sub');
@@ -556,7 +555,7 @@ function showWelcomeToast(name) {
   ].join(';');
 
   toast.innerHTML =
-    '<div style="font-size:48px;margin-bottom:8px;">🌟</div>' +
+    '<img src="/images/kids/mascotte.webp" alt="" style="width:96px;height:96px;object-fit:contain">' +
     '<div style="font-family:Baloo 2,cursive;font-size:20px;font-weight:800;color:#2C4A3E;margin-bottom:6px;">' + t.welcomeTitle(name) + '</div>' +
     '<div style="font-family:Baloo 2,cursive;font-size:14px;color:#5a7a6a;line-height:1.5;margin-bottom:20px;">' + t.welcomeSub + '</div>' +
     '<button onclick="document.getElementById(\'kidsWelcomeToast\').remove();if(typeof renderHome===\'function\')renderHome();" style="background:linear-gradient(135deg,#C9A84C,#e8c96d);border:none;border-radius:50px;padding:10px 28px;font-family:Baloo 2,cursive;font-weight:800;font-size:14px;color:#fff;cursor:pointer;">' + t.welcomeBtn + '</button>';

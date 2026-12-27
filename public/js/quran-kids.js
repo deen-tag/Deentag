@@ -15,19 +15,19 @@ const KIDS_LOADING = {
   it:'Caricamento...', nl:'Laden...', pt:'Carregando...', tr:'Yükleniyor...'
 };
 const KIDS_MAIN_TITLE = {
-  fr:'Le Saint Coran 🌟', en:'The Holy Quran 🌟', es:'El Sagrado Corán 🌟',
-  de:'Der Heilige Koran 🌟', it:'Il Sacro Corano 🌟', nl:'De Heilige Koran 🌟',
-  pt:'O Alcorão Sagrado 🌟', tr:'Kutsal Kuran 🌟'
+  fr:'Le Saint Coran', en:'The Holy Quran', es:'El Sagrado Corán',
+  de:'Der Heilige Koran', it:'Il Sacro Corano', nl:'De Heilige Koran',
+  pt:'O Alcorão Sagrado', tr:'Kutsal Kuran'
 };
 const KIDS_COLLECTION_TITLE = {
-  fr:'✨ Ta collection', en:'✨ Your collection', es:'✨ Tu colección',
-  de:'✨ Deine Sammlung', it:'✨ La tua collezione', nl:'✨ Jouw verzameling',
-  pt:'✨ A tua coleção', tr:'✨ Koleksiyonun'
+  fr:'Ta collection', en:'Your collection', es:'Tu colección',
+  de:'Deine Sammlung', it:'La tua collezione', nl:'Jouw verzameling',
+  pt:'A tua coleção', tr:'Koleksiyonun'
 };
 const KIDS_COLLECTION_EMPTY = {
-  fr:'Ta collection t\'attend ✨', en:'Your collection awaits ✨', es:'Tu colección te espera ✨',
-  de:'Deine Sammlung wartet ✨', it:'La tua collezione ti aspetta ✨', nl:'Jouw verzameling wacht ✨',
-  pt:'A tua coleção espera-te ✨', tr:'Koleksiyonun seni bekliyor ✨'
+  fr:'Ta collection t\'attend', en:'Your collection awaits', es:'Tu colección te espera',
+  de:'Deine Sammlung wartet', it:'La tua collezione ti aspetta', nl:'Jouw verzameling wacht',
+  pt:'A tua coleção espera-te', tr:'Koleksiyonun seni bekliyor'
 };
 const KIDS_VERSE_LABEL = {
   fr:'versets', en:'verses', es:'versos', de:'Verse',
@@ -36,9 +36,9 @@ const KIDS_VERSE_LABEL = {
 const KIDS_MECCAN  = { fr:'Mecquoise', en:'Meccan', es:'Meca', de:'Mekkanisch', it:'Meccana', nl:'Mekaans', pt:'Mequense', tr:'Mekki' };
 const KIDS_MEDINAN = { fr:'Médinoise', en:'Medinan', es:'Medina', de:'Medinensisch', it:'Medinese', nl:'Medinees', pt:'Medinense', tr:'Medeni' };
 const KIDS_ALL_QURAN = {
-  fr:'📚 Tout le Coran', en:'📚 Full Quran', es:'📚 Corán completo',
-  de:'📚 Ganzer Koran', it:'📚 Corano completo', nl:'📚 Volledige Koran',
-  pt:'📚 Alcorão completo', tr:'📚 Tüm Kuran'
+  fr:'Tout le Coran', en:'Full Quran', es:'Corán completo',
+  de:'Ganzer Koran', it:'Corano completo', nl:'Volledige Koran',
+  pt:'Alcorão completo', tr:'Tüm Kuran'
 };
 const KIDS_ALL_SUB = {
   fr:'114 sourates', en:'114 surahs', es:'114 suras',
@@ -55,8 +55,8 @@ const KIDS_BRAVO_SUB = {
   pt:'Recitaste toda a sura!', tr:'Tüm sureyi okudun!'
 };
 const KIDS_BRAVO_BTN = {
-  fr:'Continuer 🎉', en:'Continue 🎉', es:'Continuar 🎉', de:'Weiter 🎉',
-  it:'Continua 🎉', nl:'Doorgaan 🎉', pt:'Continuar 🎉', tr:'Devam et 🎉'
+  fr:'Continuer', en:'Continue', es:'Continuar', de:'Weiter',
+  it:'Continua', nl:'Doorgaan', pt:'Continuar', tr:'Devam et'
 };
 const KIDS_VERSET_WORD = {
   fr:'Verset', en:'Verse', es:'Verso', de:'Vers',
@@ -144,7 +144,7 @@ function kidsApplyLang(lang) {
   const mainTitle = document.getElementById('kidsMainTitle');
   if (mainTitle) mainTitle.textContent = KIDS_MAIN_TITLE[lang] || KIDS_MAIN_TITLE.fr;
   const allTitle = document.getElementById('allPageTitle');
-  if (allTitle) allTitle.textContent = KIDS_ALL_QURAN[lang] || '📚 Tout le Coran';
+  if (allTitle) allTitle.textContent = KIDS_ALL_QURAN[lang] || 'Tout le Coran';
   kidsRenderCollection();
 
   const si = KIDS_SETTINGS_I18N[lang] || KIDS_SETTINGS_I18N.fr;
@@ -217,7 +217,7 @@ function kidsRenderGrid() {
     node.style.top  = (i * STEP) + 'px';
     node.onclick = () => surah ? kidsOpenSurah(cardId) : kidsOpenAll();
     const name = surah ? surah.fr : (KIDS_ALL_QURAN[lang] || 'Tout le Coran');
-    node.innerHTML = '<span class="kids-node-coin">' + (surah ? cardId : '📚') + '</span>' +
+    node.innerHTML = '<span class="kids-node-coin">' + (surah ? cardId : '') + '</span>' +
       '<span class="kids-node-name">' + name + (surah ? ' <b>' + (done ? '★' : cardId === next ? '▶\uFE0E' : '☆') + '</b>' : '') + '</span>';
     grid.appendChild(node);
   });
@@ -245,7 +245,7 @@ function kidsOpenSurah(surahId) {
   if (headerEl) {
     const top = headerEl.closest('.kids-topbar');
     if (top) top.style.setProperty('--cat-c', color);
-    headerEl.querySelector('.surah-header-emoji').textContent = '📖';
+    headerEl.querySelector('.surah-header-emoji').textContent = '';
     headerEl.querySelector('.surah-header-title').textContent = surah.fr;
     headerEl.querySelector('.surah-header-ar').textContent    = surah.ar;
   }
@@ -360,7 +360,7 @@ async function kidsLoadSurah(surahId) {
     kidsShowVerse(1, true);
 
   } catch(e) {
-    scroll.innerHTML = `<div class="error-block">😕 Connexion requise pour charger les versets.</div>`;
+    scroll.innerHTML = `<div class="error-block">Connexion requise pour charger les versets.</div>`;
   }
 }
 
@@ -557,7 +557,7 @@ function kidsMarkVerseListened(verseNum) {
 }
 
 // ============================================================
-// RÉCOMPENSE : ÉTOILE QUI TOMBE DU CIEL 🌟
+// RÉCOMPENSE : ÉTOILE QUI TOMBE DU CIEL
 // ============================================================
 
 function kidsAnimateStarReward(verseNum) {
@@ -631,7 +631,7 @@ function kidsShowBravo() {
   if (!modal) return;
   document.getElementById('bravoTitle').textContent = KIDS_BRAVO_TITLE[lang] || 'Bravo !';
   document.getElementById('bravoSub').textContent   = KIDS_BRAVO_SUB[lang]   || 'Tu as récité toute la sourate !';
-  document.getElementById('bravoBtn').textContent   = KIDS_BRAVO_BTN[lang]   || 'Continuer 🎉';
+  document.getElementById('bravoBtn').textContent   = KIDS_BRAVO_BTN[lang]   || 'Continuer';
 
   const badgeEl = document.getElementById('bravoBadge');
   if (badgeEl) {

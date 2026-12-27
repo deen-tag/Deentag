@@ -7,14 +7,14 @@
   var KIDS_MAX_PROFILES = 5; // Même limite que le mode adulte (profils partagés)
 
   var KP_I18N = {
-    fr:{ who:'C\'est qui ?', addBtn:'＋ Nouveau profil', newTitle:'Nouveau profil', editTitle:'Modifier le profil', namePh:'Prénom', cancel:'Annuler', create:'Créer ✓', save:'Sauvegarder ✓', dupName:'Ce prénom existe déjà', onlyOne:'Tu ne peux pas supprimer le seul profil !', confirmDel:function(n){ return 'Supprimer le profil de ' + n + ' ? 😢'; }, deleteBtn:'Supprimer', ok:'Compris', tabLabel:'Profil' },
-    en:{ who:'Who is it?', addBtn:'＋ New profile', newTitle:'New profile', editTitle:'Edit profile', namePh:'First name', cancel:'Cancel', create:'Create ✓', save:'Save ✓', dupName:'This name already exists', onlyOne:'You can\'t delete the only profile!', confirmDel:function(n){ return 'Delete ' + n + '\'s profile? 😢'; }, deleteBtn:'Delete', ok:'Got it', tabLabel:'Profile' },
-    es:{ who:'¿Quién es?', addBtn:'＋ Nuevo perfil', newTitle:'Nuevo perfil', editTitle:'Editar perfil', namePh:'Nombre', cancel:'Cancelar', create:'Crear ✓', save:'Guardar ✓', dupName:'Este nombre ya existe', onlyOne:'¡No puedes eliminar el único perfil!', confirmDel:function(n){ return '¿Eliminar el perfil de ' + n + '? 😢'; }, deleteBtn:'Eliminar', ok:'Entendido', tabLabel:'Perfil' },
-    de:{ who:'Wer ist das?', addBtn:'＋ Neues Profil', newTitle:'Neues Profil', editTitle:'Profil bearbeiten', namePh:'Vorname', cancel:'Abbrechen', create:'Erstellen ✓', save:'Speichern ✓', dupName:'Dieser Name existiert bereits', onlyOne:'Du kannst das einzige Profil nicht löschen!', confirmDel:function(n){ return 'Profil von ' + n + ' löschen? 😢'; }, deleteBtn:'Löschen', ok:'Verstanden', tabLabel:'Profil' },
-    it:{ who:'Chi è?', addBtn:'＋ Nuovo profilo', newTitle:'Nuovo profilo', editTitle:'Modifica profilo', namePh:'Nome', cancel:'Annulla', create:'Crea ✓', save:'Salva ✓', dupName:'Questo nome esiste già', onlyOne:'Non puoi eliminare l\'unico profilo!', confirmDel:function(n){ return 'Eliminare il profilo di ' + n + '? 😢'; }, deleteBtn:'Elimina', ok:'Ho capito', tabLabel:'Profilo' },
-    nl:{ who:'Wie is het?', addBtn:'＋ Nieuw profiel', newTitle:'Nieuw profiel', editTitle:'Profiel bewerken', namePh:'Voornaam', cancel:'Annuleren', create:'Aanmaken ✓', save:'Opslaan ✓', dupName:'Deze naam bestaat al', onlyOne:'Je kan het enige profiel niet verwijderen!', confirmDel:function(n){ return 'Profiel van ' + n + ' verwijderen? 😢'; }, deleteBtn:'Verwijderen', ok:'Begrepen', tabLabel:'Profiel' },
-    pt:{ who:'Quem é?', addBtn:'＋ Novo perfil', newTitle:'Novo perfil', editTitle:'Editar perfil', namePh:'Nome', cancel:'Cancelar', create:'Criar ✓', save:'Guardar ✓', dupName:'Este nome já existe', onlyOne:'Não podes eliminar o único perfil!', confirmDel:function(n){ return 'Eliminar o perfil de ' + n + '? 😢'; }, deleteBtn:'Eliminar', ok:'Entendido', tabLabel:'Perfil' },
-    tr:{ who:'Bu kim?', addBtn:'＋ Yeni profil', newTitle:'Yeni profil', editTitle:'Profili düzenle', namePh:'İsim', cancel:'İptal', create:'Oluştur ✓', save:'Kaydet ✓', dupName:'Bu isim zaten var', onlyOne:'Tek profili silemezsin!', confirmDel:function(n){ return n + ' profili silinsin mi? 😢'; }, deleteBtn:'Sil', ok:'Anladım', tabLabel:'Profil' }
+    fr:{ who:'C\'est qui ?', addBtn:'＋ Nouveau profil', newTitle:'Nouveau profil', editTitle:'Modifier le profil', namePh:'Prénom', cancel:'Annuler', create:'Créer ✓', save:'Sauvegarder ✓', dupName:'Ce prénom existe déjà', onlyOne:'Tu ne peux pas supprimer le seul profil !', confirmDel:function(n){ return 'Supprimer le profil de ' + n + ' ?'; }, deleteBtn:'Supprimer', ok:'Compris', tabLabel:'Profil' },
+    en:{ who:'Who is it?', addBtn:'＋ New profile', newTitle:'New profile', editTitle:'Edit profile', namePh:'First name', cancel:'Cancel', create:'Create ✓', save:'Save ✓', dupName:'This name already exists', onlyOne:'You can\'t delete the only profile!', confirmDel:function(n){ return 'Delete ' + n + '\'s profile?'; }, deleteBtn:'Delete', ok:'Got it', tabLabel:'Profile' },
+    es:{ who:'¿Quién es?', addBtn:'＋ Nuevo perfil', newTitle:'Nuevo perfil', editTitle:'Editar perfil', namePh:'Nombre', cancel:'Cancelar', create:'Crear ✓', save:'Guardar ✓', dupName:'Este nombre ya existe', onlyOne:'¡No puedes eliminar el único perfil!', confirmDel:function(n){ return '¿Eliminar el perfil de ' + n + '?'; }, deleteBtn:'Eliminar', ok:'Entendido', tabLabel:'Perfil' },
+    de:{ who:'Wer ist das?', addBtn:'＋ Neues Profil', newTitle:'Neues Profil', editTitle:'Profil bearbeiten', namePh:'Vorname', cancel:'Abbrechen', create:'Erstellen ✓', save:'Speichern ✓', dupName:'Dieser Name existiert bereits', onlyOne:'Du kannst das einzige Profil nicht löschen!', confirmDel:function(n){ return 'Profil von ' + n + ' löschen?'; }, deleteBtn:'Löschen', ok:'Verstanden', tabLabel:'Profil' },
+    it:{ who:'Chi è?', addBtn:'＋ Nuovo profilo', newTitle:'Nuovo profilo', editTitle:'Modifica profilo', namePh:'Nome', cancel:'Annulla', create:'Crea ✓', save:'Salva ✓', dupName:'Questo nome esiste già', onlyOne:'Non puoi eliminare l\'unico profilo!', confirmDel:function(n){ return 'Eliminare il profilo di ' + n + '?'; }, deleteBtn:'Elimina', ok:'Ho capito', tabLabel:'Profilo' },
+    nl:{ who:'Wie is het?', addBtn:'＋ Nieuw profiel', newTitle:'Nieuw profiel', editTitle:'Profiel bewerken', namePh:'Voornaam', cancel:'Annuleren', create:'Aanmaken ✓', save:'Opslaan ✓', dupName:'Deze naam bestaat al', onlyOne:'Je kan het enige profiel niet verwijderen!', confirmDel:function(n){ return 'Profiel van ' + n + ' verwijderen?'; }, deleteBtn:'Verwijderen', ok:'Begrepen', tabLabel:'Profiel' },
+    pt:{ who:'Quem é?', addBtn:'＋ Novo perfil', newTitle:'Novo perfil', editTitle:'Editar perfil', namePh:'Nome', cancel:'Cancelar', create:'Criar ✓', save:'Guardar ✓', dupName:'Este nome já existe', onlyOne:'Não podes eliminar o único perfil!', confirmDel:function(n){ return 'Eliminar o perfil de ' + n + '?'; }, deleteBtn:'Eliminar', ok:'Entendido', tabLabel:'Perfil' },
+    tr:{ who:'Bu kim?', addBtn:'＋ Yeni profil', newTitle:'Yeni profil', editTitle:'Profili düzenle', namePh:'İsim', cancel:'İptal', create:'Oluştur ✓', save:'Kaydet ✓', dupName:'Bu isim zaten var', onlyOne:'Tek profili silemezsin!', confirmDel:function(n){ return n + ' profili silinsin mi?'; }, deleteBtn:'Sil', ok:'Anladım', tabLabel:'Profil' }
   };
   function kpLang() { return localStorage.getItem('deentag_lang') || 'fr'; }
   function kpT() { return KP_I18N[kpLang()] || KP_I18N.fr; }
@@ -444,7 +444,7 @@
     }
     overlay.innerHTML =
       '<div class="kp-confirm-box" onclick="event.stopPropagation()">' +
-        '<div class="kp-confirm-emoji">🙈</div>' +
+        '<div class="kp-confirm-emoji"><img src="/images/kids/mascotte.webp" alt="" style="width:96px;height:96px;object-fit:contain"></div>' +
         '<div class="kp-confirm-text">' + message + '</div>' +
         '<div class="kp-confirm-actions">' +
           '<button class="kids-profile-btn kids-profile-btn-primary" id="kpAlertOk">' + kpT().ok + '</button>' +
@@ -467,7 +467,7 @@
     }
     overlay.innerHTML =
       '<div class="kp-confirm-box" onclick="event.stopPropagation()">' +
-        '<div class="kp-confirm-emoji">😢</div>' +
+        '<div class="kp-confirm-emoji"><img src="/images/kids/mascotte.webp" alt="" style="width:96px;height:96px;object-fit:contain"></div>' +
         '<div class="kp-confirm-text">' + message + '</div>' +
         '<div class="kp-confirm-actions">' +
           '<button class="kids-profile-btn" id="kpConfirmCancel">' + kpT().cancel + '</button>' +
@@ -654,10 +654,10 @@
       ].join(';');
 
       toast.innerHTML =
-        '<div style="font-size:48px;margin-bottom:8px;">🌟</div>' +
+        '<div style="font-size:48px;margin-bottom:8px;"><img src="/images/kids/mascotte.webp" alt="" style="width:96px;height:96px;object-fit:contain"></div>' +
         '<div style="font-family:Baloo 2,cursive;font-size:20px;font-weight:800;color:#2C4A3E;margin-bottom:6px;">Bienvenue ' + name + ' !</div>' +
-        '<div style="font-family:Baloo 2,cursive;font-size:14px;color:#5a7a6a;line-height:1.5;margin-bottom:20px;">Bismillah ! Ton aventure commence maintenant ! 🚀</div>' +
-        '<button onclick="document.getElementById(\'kidsWelcomeToast\').remove();" style="background:linear-gradient(135deg,#C9A84C,#e8c96d);border:none;border-radius:50px;padding:10px 28px;font-family:Baloo 2,cursive;font-weight:800;font-size:14px;color:#fff;cursor:pointer;">C\'est parti ! ✨</button>';
+        '<div style="font-family:Baloo 2,cursive;font-size:14px;color:#5a7a6a;line-height:1.5;margin-bottom:20px;">Bismillah ! Ton aventure commence maintenant !</div>' +
+        '<button onclick="document.getElementById(\'kidsWelcomeToast\').remove();" style="background:linear-gradient(135deg,#C9A84C,#e8c96d);border:none;border-radius:50px;padding:10px 28px;font-family:Baloo 2,cursive;font-weight:800;font-size:14px;color:#fff;cursor:pointer;">C\'est parti !</button>';
 
       document.body.appendChild(toast);
       fallbackLaunchConfetti();

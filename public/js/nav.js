@@ -34,21 +34,21 @@
 
   var NAV_I18N = {
     fr:{ duas:'Invocations', coran:'Coran', enfants:'Enfants', boutique:'Boutique', adulte:'Adulte',
-         exitTitle:'Aller vers l\'espace Adulte ?', exitSub:'À bientôt sur Deentag Kids ! 👋', exitCancel:'Annuler', exitContinue:'Continuer' },
+         exitTitle:'Aller vers l\'espace Adulte ?', exitSub:'À bientôt sur Deentag Kids !', exitCancel:'Annuler', exitContinue:'Continuer' },
     en:{ duas:'Prayers',     coran:'Quran', enfants:'Kids',    boutique:'Shop',     adulte:'Adult',
-         exitTitle:'Go to the Adult space?', exitSub:'See you soon on Deentag Kids! 👋', exitCancel:'Cancel', exitContinue:'Continue' },
+         exitTitle:'Go to the Adult space?', exitSub:'See you soon on Deentag Kids!', exitCancel:'Cancel', exitContinue:'Continue' },
     es:{ duas:'Súplicas',    coran:'Corán', enfants:'Niños',   boutique:'Tienda',   adulte:'Adulto',
-         exitTitle:'¿Ir al espacio Adulto?', exitSub:'¡Hasta pronto en Deentag Kids! 👋', exitCancel:'Cancelar', exitContinue:'Continuar' },
+         exitTitle:'¿Ir al espacio Adulto?', exitSub:'¡Hasta pronto en Deentag Kids!', exitCancel:'Cancelar', exitContinue:'Continuar' },
     de:{ duas:'Bittgebete',  coran:'Koran', enfants:'Kinder',  boutique:'Shop',     adulte:'Erwachsene',
-         exitTitle:'Zum Erwachsenenbereich wechseln?', exitSub:'Bis bald bei Deentag Kids! 👋', exitCancel:'Abbrechen', exitContinue:'Weiter' },
+         exitTitle:'Zum Erwachsenenbereich wechseln?', exitSub:'Bis bald bei Deentag Kids!', exitCancel:'Abbrechen', exitContinue:'Weiter' },
     it:{ duas:'Invocazioni', coran:'Corano', enfants:'Bambini', boutique:'Negozio', adulte:'Adulto',
-         exitTitle:'Andare nello spazio Adulti?', exitSub:'A presto su Deentag Kids! 👋', exitCancel:'Annulla', exitContinue:'Continua' },
+         exitTitle:'Andare nello spazio Adulti?', exitSub:'A presto su Deentag Kids!', exitCancel:'Annulla', exitContinue:'Continua' },
     nl:{ duas:'Smeekbeden',  coran:'Koran', enfants:'Kinderen', boutique:'Winkel',  adulte:'Volwassene',
-         exitTitle:'Naar de Volwassenenruimte?', exitSub:'Tot snel bij Deentag Kids! 👋', exitCancel:'Annuleren', exitContinue:'Doorgaan' },
+         exitTitle:'Naar de Volwassenenruimte?', exitSub:'Tot snel bij Deentag Kids!', exitCancel:'Annuleren', exitContinue:'Doorgaan' },
     pt:{ duas:'Súplicas',    coran:'Alcorão', enfants:'Crianças', boutique:'Loja',  adulte:'Adulto',
-         exitTitle:'Ir para o espaço Adulto?', exitSub:'Até já no Deentag Kids! 👋', exitCancel:'Cancelar', exitContinue:'Continuar' },
+         exitTitle:'Ir para o espaço Adulto?', exitSub:'Até já no Deentag Kids!', exitCancel:'Cancelar', exitContinue:'Continuar' },
     tr:{ duas:'Dualar',      coran:'Kur\'an', enfants:'Çocuklar', boutique:'Mağaza', adulte:'Yetişkin',
-         exitTitle:'Yetişkin alanına geçilsin mi?', exitSub:'Deentag Kids\'te yakında görüşürüz! 👋', exitCancel:'İptal', exitContinue:'Devam et' }
+         exitTitle:'Yetişkin alanına geçilsin mi?', exitSub:'Deentag Kids\'te yakında görüşürüz!', exitCancel:'İptal', exitContinue:'Devam et' }
   };
   function navGetLang() { return localStorage.getItem('deentag_lang') || 'fr'; }
   // Locale de routage : dérivée de l'URL courante (/fr/..., /en/...), pas du
@@ -100,7 +100,6 @@
     modal.innerHTML =
       '<div class="kids-exit-box" onclick="event.stopPropagation()">' +
         '<img src="/images/kids/mascotte.webp" alt="Deentag Kids" class="kids-exit-logo">' +
-        '<div class="kids-exit-emoji">👋</div>' +
         '<div class="kids-exit-title">' + t.exitTitle + '</div>' +
         '<div class="kids-exit-sub">' + t.exitSub + '</div>' +
         '<div class="kids-exit-actions">' +
