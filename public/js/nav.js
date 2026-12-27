@@ -74,14 +74,14 @@
       '.kids-exit-modal.open{display:flex;}' +
       '.kids-exit-box{width:100%;max-width:320px;background:var(--paper,#fffaf0);border-radius:28px;' +
       'box-shadow:0 20px 60px rgba(0,0,0,.25);padding:26px 22px 22px;text-align:center;position:relative;}' +
-      '.kids-exit-logo{position:absolute;top:14px;right:16px;width:34px;height:34px;object-fit:contain;}' +
+      '.kids-exit-logo{display:block;margin:0 auto 10px;width:104px;height:104px;object-fit:contain;}' +
       '.kids-exit-emoji{font-size:40px;margin-bottom:10px;}' +
       '.kids-exit-title{font-family:"Baloo 2",cursive;font-weight:800;font-size:18px;color:var(--ink,#2C4A3E);margin-bottom:8px;}' +
       '.kids-exit-sub{font-family:"Baloo 2",cursive;font-size:13px;color:#5a7a6a;line-height:1.5;margin-bottom:20px;}' +
       '.kids-exit-actions{display:flex;gap:10px;}' +
       '.kids-exit-cancel,.kids-exit-continue{flex:1;padding:12px;border-radius:50px;border:none;' +
       'font-family:"Baloo 2",cursive;font-weight:800;font-size:14px;cursor:pointer;}' +
-      '.kids-exit-cancel{background:#eee;color:#555;}' +
+      '.kids-exit-cancel.kids-exit-cancel{background:#FFFAF2;color:#1F3D2B;border:2px solid rgba(47,125,79,.35);}' +
       '.kids-exit-continue{background:#2F7D4F;color:#fff;}';
     document.head.appendChild(style);
   }

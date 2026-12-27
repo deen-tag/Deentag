@@ -341,11 +341,11 @@
       .kids-profile-add-btn {
         width: 100%; padding: 14px;
         border-radius: 50px; border: none;
-        background: linear-gradient(135deg, var(--gold), var(--violet));
+        background: #2F7D4F;
         color: white;
         font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 15px;
         cursor: pointer;
-        box-shadow: 0 6px 16px rgba(108,99,255,0.28);
+        box-shadow: 0 6px 16px rgba(47,125,79,0.28);
         transition: transform 0.15s;
       }
       .kids-profile-add-btn:active { transform: scale(0.97); }
@@ -391,8 +391,8 @@
       .kids-profile-btn:active { transform: scale(0.97); }
       .kids-profile-btn-primary {
         flex: 2; border: none; color: white; font-weight: 800;
-        background: linear-gradient(135deg, var(--gold), var(--violet));
-        box-shadow: 0 6px 16px rgba(108,99,255,0.28);
+        background: #2F7D4F;
+        box-shadow: 0 6px 16px rgba(47,125,79,0.28);
       }
 
       /* ── Popup alert/confirm custom (remplace alert()/confirm()) ── */
