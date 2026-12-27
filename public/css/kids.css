@@ -1252,3 +1252,8 @@ body .kids-star-badge.kids-star-badge, body #kidsProgress .kids-star-badge.kids-
 body #kidsProgress .kids-star-badge.kids-star-badge{ width:34px; height:34px; }
 body .kids-star-badge.kids-star-badge.earned, body #kidsProgress .kids-star-badge.kids-star-badge.earned{ background:#F2B01E; }
 body .kids-cat-header-emoji:empty, body .surah-header-emoji:empty, body .kids-bravo-emoji:empty{ display:none; }
+
+/* ===== Cartes d'accueil : fond pastel, grand dessin ===== */
+body .kids-cat-card.kids-cat-card{ background:color-mix(in srgb,var(--cat-c) 18%,#fff)!important; }
+body .kids-cat-card .kids-cat-icon-wrap.kids-cat-icon-wrap{ width:100%; height:auto; aspect-ratio:1/0.92; margin:2px 0 0; padding:0; border:0; border-radius:0; background:transparent!important; box-shadow:none!important; display:flex; align-items:center; justify-content:center; overflow:visible; }
+body .kids-cat-card .kids-cat-img.kids-cat-img{ width:96%!important; height:96%!important; max-width:none; max-height:none; object-fit:contain; border-radius:0; background:transparent; filter:drop-shadow(0 6px 6px rgba(31,61,43,.18)); }
