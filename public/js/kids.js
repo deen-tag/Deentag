@@ -242,7 +242,7 @@ function renderCollection() {
 
   wrap.innerHTML =
     '<div class="kids-trophies">' +
-      '<div class="kids-trophies-head"><span>' + (KIDS_TROPHEES[lang] || KIDS_TROPHEES.fr) + '</span>' +
+      '<div class="kids-trophies-head"><span><img src="/images/kids/trophee.webp" alt="">' + (KIDS_TROPHEES[lang] || KIDS_TROPHEES.fr) + '</span>' +
       '<span>★ ' + earned + ' / ' + total + '</span></div>' +
       '<div class="kids-trophies-grid">' + medals + '</div>' +
     '</div>';
