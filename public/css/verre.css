@@ -199,3 +199,16 @@ body:not(.kids) .surah-topbar::after{background:rgba(53,91,61,.18)!important}
 body:not(.kids) .app-topbar--page ~ div .index-header :is(.section-title,.index-ornament){position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body:not(.kids) .app-topbar--page ~ div .index-header.index-header{padding:0 0 12px}
 body .dt-head .dt-symbol.dt-symbol{width:46px;height:46px;margin:-4px 0}
+
+/* Pied de page resserré + pages légales */
+body .site-footer.site-footer{gap:10px;padding-top:24px}
+body .site-footer .site-footer-tagline{font-style:normal}
+.site-footer-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:6px}
+.site-footer-legal a{font-size:12px;color:var(--text2);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.legal-wrap{max-width:640px;margin:0 auto;padding:24px 22px 36px;color:var(--text);font-family:Inter,sans-serif;font-size:15px;line-height:1.65;overflow-wrap:break-word}
+.legal-wrap h1{font-size:24px;line-height:1.25;margin:0 0 18px}
+.legal-wrap h2{font-size:17px;margin:26px 0 8px}
+.legal-wrap p{margin:0 0 10px}
+.legal-wrap a{color:inherit}
+.legal-wrap mark{background:#f6e3a1;color:#2b2b20;border-radius:4px;padding:0 3px}
+.legal-note{font-size:13px;color:var(--text2)}

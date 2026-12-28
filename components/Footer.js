@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getMessages } from '../lib/get-messages';
 import { SOCIAL_LINKS } from '../lib/social-links';
+import { LEGAL_LINKS, LEGAL_SLUGS } from '../lib/legal';
 
 // Pied de page commun (accueil, invocations, coran, boutique).
 // Les réseaux se règlent dans lib/social-links.js, les textes dans messages/*.json (clé "footer").
@@ -8,11 +9,6 @@ export default async function Footer({ locale }) {
   const t = await getMessages(locale);
   return (
     <footer className="site-footer">
-      <div className="site-footer-ornament" aria-hidden="true">
-        <span className="site-footer-line"></span>
-        <span className="ornament-star">✦</span>
-        <span className="site-footer-line"></span>
-      </div>
       <Link href={`/${locale}`} className="site-footer-brand" aria-label="DEENTAG">
         <img src="/images/logo.webp" className="site-footer-logo logo-day" alt="" />
         <img src="/images/logo-night.webp" className="site-footer-logo logo-night" alt="" />
@@ -32,6 +28,11 @@ export default async function Footer({ locale }) {
           </a>
         ))}
       </div>
+      <nav className="site-footer-legal">
+        {LEGAL_SLUGS.map((slug, i) => (
+          <Link key={slug} href={`/${locale}/${slug}`}>{(LEGAL_LINKS[locale] || LEGAL_LINKS.fr)[i]}</Link>
+        ))}
+      </nav>
       <p className="site-footer-copy">© {new Date().getFullYear()} DEENTAG</p>
     </footer>
   );
